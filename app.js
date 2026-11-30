@@ -1668,10 +1668,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const from = Rules.fromPrice(stay);
       btn.innerHTML = `<span class="stay-chip-name">${esc(stay.name)}</span><span class="stay-chip-meta">${esc(stay.areaName || stay.city || '')}${from ? ` · from ${inr(from)}` : ''}</span>`;
       btn.addEventListener('click', () => {
-        const marker = stayMarkers.get(stay.id);
-        // Opening the pin's pop-up also selects the stay (and leaves room for the pop-up)
-        if (marker && !marker.getPopup().isOpen()) marker.togglePopup();
-        else loadHomestay(stay);
+        if (!isMapFullscreen && typeof toggleMapFullscreen === 'function') {
+          toggleMapFullscreen(true);
+        }
+        setTimeout(() => {
+          const marker = stayMarkers.get(stay.id);
+          if (marker && !marker.getPopup().isOpen()) marker.togglePopup();
+          else loadHomestay(stay);
+        }, 120);
       });
       list.appendChild(btn);
     });
