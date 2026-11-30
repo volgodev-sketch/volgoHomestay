@@ -6626,7 +6626,8 @@ h3 {
 
 @media (min-width: 1025px) {
   .details-pane {
-    align-items: center !important;
+    align-items: flex-start !important;
+    padding-top: 68px !important;
   }
 
   .details-pane .glass-card {
