@@ -1552,6 +1552,9 @@ document.addEventListener('DOMContentLoaded', () => {
           const stay = homestays.find(s => s.id === stayId) || homestays[0];
           const catalogStay = STAYS_MAP_CATALOG.find(c => c.id === stayId);
           if (stay && catalogStay && staysMap) {
+            if (!isMapFullscreen && typeof toggleMapFullscreen === 'function') {
+              toggleMapFullscreen(true);
+            }
             document.querySelectorAll('.mf-dock-card').forEach(c => c.classList.remove('active'));
             dockCard.classList.add('active');
             loadHomestay(stay, { userClicked: true });
@@ -1559,14 +1562,16 @@ document.addEventListener('DOMContentLoaded', () => {
             const isEden = catalogStay.pin === 'eden';
             const curPitch = staysMap.getPitch();
             const curBearing = staysMap.getBearing();
-            staysMap.flyTo({
-              center: isEden ? [79.818, 11.895] : catalogStay.lngLat,
-              zoom: isEden ? 13.5 : 14.2,
-              pitch: curPitch,
-              bearing: curBearing,
-              duration: 700
-            });
-            openStayGlassModal(catalogStay, 0);
+            setTimeout(() => {
+              staysMap.flyTo({
+                center: isEden ? [79.818, 11.895] : catalogStay.lngLat,
+                zoom: isEden ? 13.5 : 14.2,
+                pitch: curPitch,
+                bearing: curBearing,
+                duration: 700
+              });
+              openStayGlassModal(catalogStay, 0);
+            }, 120);
           }
         });
       });
