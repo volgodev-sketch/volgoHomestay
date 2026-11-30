@@ -5809,3 +5809,52 @@ body, button, input, textarea, select {
     padding: 24px 28px 32px;
   }
 }
+
+/* ===== Dark GlassyUI Calendar Modal ===== */
+.calendar-modal-box {
+  background-color: rgba(15, 23, 42, 0.78) !important;
+  background-image:
+    radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.08), transparent 65%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 45%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.22) !important;
+  color: #f8fafc !important;
+}
+.calendar-modal-inner {
+  background: transparent !important;
+  color: #f8fafc !important;
+}
+.calendar-modal-box .calendar-month-year {
+  color: #f8fafc !important;
+}
+.calendar-modal-box .calendar-weekdays {
+  color: #94a3b8 !important;
+}
+.calendar-modal-box .calendar-header button {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #f8fafc !important;
+}
+.calendar-modal-box .calendar-header button:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: #ffc800 !important;
+}
+.calendar-modal-box .calendar-day.available {
+  color: #f8fafc !important;
+}
+.calendar-modal-box .calendar-day.available:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffc800 !important;
+}
+.calendar-modal-box .calendar-day.unavailable,
+.calendar-modal-box .calendar-day.empty-day {
+  color: rgba(148, 163, 184, 0.4) !important;
+}
+.calendar-modal-box .modal-close-btn {
+  color: #f8fafc !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+}
