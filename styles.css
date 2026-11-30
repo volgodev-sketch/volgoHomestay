@@ -872,7 +872,7 @@ body {
   justify-content: center;
   gap: 2px;
   font-size: 12px;
-  border-radius: 50%;
+  border-radius: 8px;
   cursor: default;
   position: relative;
   transition: var(--transition-fast);
@@ -884,7 +884,7 @@ body {
 .cal-day-price {
   font-size: 9px;
   font-weight: 600;
-  color: #16a34a;
+  color: #ffc800;
   line-height: 1;
 }
 .calendar-day.selected-start .cal-day-price,
