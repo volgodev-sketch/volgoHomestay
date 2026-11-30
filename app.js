@@ -92,6 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function initStayMap(homestay) {
     if (!homestay) return;
     const container = document.getElementById('stayMaptilerMap');
+    if (!container) return;
     const iframeFallback = document.getElementById('contactMap');
     const directionsBtn = document.getElementById('stayDirectionsBtn');
 

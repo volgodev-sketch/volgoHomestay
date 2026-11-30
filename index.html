@@ -123,30 +123,6 @@
           </button>
         </div>
       </div>
-
-      <!-- Outside Map: Legend & Stay Selection Cards -->
-      <ul class="legend">
-        <li><i class="dot navy"></i>Our Stays</li>
-        <li><i class="dot red"></i>Beach Destination</li>
-        <li><i class="dash"></i>Walking route</li>
-      </ul>
-
-      <div class="stay-cards" id="stayCards">
-        <button class="stay-card selected" data-pin="heritage" data-id="volgo-homestay-first" type="button">
-          <img src="assets/images/volgo_1.webp" alt="Volgo White Town Stay" class="thumb">
-          <div>
-            <b>Volgo White Town Stay</b>
-            <span>₹2,700</span>
-          </div>
-        </button>
-        <button class="stay-card" data-pin="eden" data-id="volgo-villa-eden-beach" type="button">
-          <img src="assets/images/volgo_5.webp" alt="Eden Villa 3BHK" class="thumb">
-          <div>
-            <b>VolGO 3BHK Villa – Eden</b>
-            <span>from ₹2,700</span>
-          </div>
-        </button>
-      </div>
     </section>
 
     <!-- Right Pane: Interactive Dashboard Card -->
@@ -480,33 +456,6 @@
                 </div>
               </div>
             </div>
-            
-            <div class="map-container" id="stayMapContainer">
-              <div id="stayMaptilerMap" class="maptiler-map-instance"></div>
-              <iframe 
-                id="contactMap" 
-                src="about:blank"
-                width="100%" 
-                height="100%" 
-                style="display:none; border:0;" 
-                allowfullscreen="" 
-                loading="lazy" 
-                referrerpolicy="no-referrer-when-downgrade">
-              </iframe>
-            </div>
-
-            <!-- Map Controls & Directions Bar -->
-            <div class="stay-map-action-bar">
-              <div class="stay-map-style-switches">
-                <button type="button" class="map-style-btn active" data-style="streets" id="mapStyleStreets" title="Street Map">Street</button>
-                <button type="button" class="map-style-btn" data-style="hybrid" id="mapStyleSatellite" title="Satellite & Street Hybrid">Satellite</button>
-                <button type="button" class="map-style-btn" data-style="outdoor" id="mapStyleOutdoor" title="Outdoor Coastal">Outdoor</button>
-              </div>
-              <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="stay-directions-btn" id="stayDirectionsBtn">
-                <span class="material-symbols-outlined" style="font-size: 16px;">directions</span>
-                <span>Get Directions</span>
-              </a>
-            </div>
 
             <!-- Host Note & House Rules (filled per stay by app.js) -->
             <div class="house-rules-card" id="houseRulesCard" hidden>
@@ -530,6 +479,23 @@
       </div>
       </div>
     </section>
+
+    <div class="stay-cards stay-cards-centered" id="stayCards">
+      <button class="stay-card selected" data-pin="heritage" data-id="volgo-homestay-first" type="button">
+        <img src="assets/images/volgo_1.webp" alt="Volgo White Town Stay" class="thumb">
+        <div>
+          <b>Volgo White Town Stay</b>
+          <span>₹2,700</span>
+        </div>
+      </button>
+      <button class="stay-card" data-pin="eden" data-id="volgo-villa-eden-beach" type="button">
+        <img src="assets/images/volgo_5.webp" alt="Eden Villa 3BHK" class="thumb">
+        <div>
+          <b>VolGO 3BHK Villa – Eden</b>
+          <span>from ₹2,700</span>
+        </div>
+      </button>
+    </div>
   </main>
   
   <!-- Large Glossy Movable Glass Modal for Stay & Nearby Area Guidelines -->
