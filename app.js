@@ -2879,11 +2879,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const mapRect = mapFrame.getBoundingClientRect();
     const paneRect = detailsPane.getBoundingClientRect();
     const topOffset = Math.max(0, Math.round(mapRect.top - paneRect.top));
-    detailsPane.style.paddingTop = topOffset + 'px';
-    glassCard.style.height = Math.round(mapRect.height) + 'px';
-    glassCard.style.maxHeight = Math.round(mapRect.height) + 'px';
-    glassCard.style.width = Math.round(mapRect.width) + 'px';
-    glassCard.style.maxWidth = Math.round(mapRect.width) + 'px';
+    detailsPane.style.setProperty('padding-top', topOffset + 'px', 'important');
+    glassCard.style.setProperty('height', Math.round(mapRect.height) + 'px', 'important');
+    glassCard.style.setProperty('max-height', Math.round(mapRect.height) + 'px', 'important');
+    glassCard.style.setProperty('width', Math.round(mapRect.width) + 'px', 'important');
+    glassCard.style.setProperty('max-width', Math.round(mapRect.width) + 'px', 'important');
   }
   window.addEventListener('load', sync);
   window.addEventListener('resize', sync);
