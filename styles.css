@@ -6634,6 +6634,62 @@ h3 {
   }
 }
 
+/* Live / Forecast Weather Pill on Map */
+.map-weather-pill {
+  position: absolute;
+  bottom: 38px;
+  left: 12px;
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+  color: #0f172a;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  max-width: calc(100% - 24px);
+  pointer-events: auto;
+}
+
+.map-weather-pill[hidden] {
+  display: none !important;
+}
+
+.map-weather-pill .weather-icon {
+  font-size: 15px;
+  line-height: 1;
+}
+
+.map-weather-pill .weather-temp {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.map-weather-pill .weather-meta {
+  color: #475569;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 768px) {
+  .map-weather-pill {
+    bottom: 34px;
+    left: 8px;
+    padding: 6px 10px;
+    font-size: 11.5px;
+    max-width: calc(100% - 16px);
+  }
+}
+
 /* ===== White Glossy GlassyUI Calendar Modal ===== */
 .calendar-modal-box {
   background-color: rgba(255, 255, 255, 0.78) !important;

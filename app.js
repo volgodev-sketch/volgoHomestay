@@ -2312,6 +2312,7 @@ document.addEventListener('DOMContentLoaded', () => {
     contactLocation.textContent = homestay.location || '';
     renderHostDetails(homestay);
     initStayMap(homestay);
+    updateMapWeather();
 
     // Booking: whole villa / rooms picker, rates, then availability
     renderUnitPicker();
@@ -2537,6 +2538,74 @@ document.addEventListener('DOMContentLoaded', () => {
     // Keep consistent sunset beach theme background
   }
 
+  const weatherCache = new Map();
+
+  function describeWeatherCode(code) {
+    const c = Number(code);
+    if (c === 0) return { icon: '☀️', label: 'Clear' };
+    if (c <= 3) return { icon: '⛅', label: 'Partly cloudy' };
+    if (c === 45 || c === 48) return { icon: '🌫️', label: 'Foggy' };
+    if (c >= 51 && c <= 67) return { icon: '🌧️', label: 'Rain' };
+    if (c >= 71 && c <= 77) return { icon: '❄️', label: 'Snow' };
+    if (c >= 80 && c <= 82) return { icon: '🌦️', label: 'Showers' };
+    if (c >= 95) return { icon: '⛈️', label: 'Thunderstorm' };
+    return { icon: '🌤️', label: 'Fair' };
+  }
+
+  async function fetchStayWeather(lat, lng) {
+    const key = `${lat.toFixed(3)},${lng.toFixed(3)}`;
+    if (weatherCache.has(key)) return weatherCache.get(key);
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&forecast_days=16&timezone=auto`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('Weather fetch failed');
+    const data = await res.json();
+    weatherCache.set(key, data);
+    return data;
+  }
+
+  async function updateMapWeather() {
+    const pill = document.getElementById('mapWeatherPill');
+    if (!pill || !currentHomestay) return;
+    const lat = Number(currentHomestay.coordinates?.lat) || 11.9348;
+    const lng = Number(currentHomestay.coordinates?.lng) || 79.8298;
+    const areaLabel = currentHomestay.areaName || currentHomestay.city || 'Pondicherry';
+
+    try {
+      const data = await fetchStayWeather(lat, lng);
+      const checkIn = calendarInstance?.checkIn;
+      const checkOut = calendarInstance?.checkOut;
+
+      if (checkIn && checkOut && data.daily?.time) {
+        const ciStr = toDateStr(checkIn);
+        const coStr = toDateStr(checkOut);
+        const idx = data.daily.time.indexOf(ciStr);
+        if (idx >= 0) {
+          const endIdx = data.daily.time.indexOf(coStr);
+          const sliceEnd = endIdx > idx ? endIdx : idx + 1;
+          const maxT = Math.round(Math.max(...data.daily.temperature_2m_max.slice(idx, sliceEnd)));
+          const minT = Math.round(Math.min(...data.daily.temperature_2m_min.slice(idx, sliceEnd)));
+          const { icon, label } = describeWeatherCode(data.daily.weather_code[idx]);
+          const fmt = { month: 'short', day: 'numeric' };
+          const rangeLabel = `${checkIn.toLocaleDateString('en-US', fmt)}–${checkOut.toLocaleDateString('en-US', fmt)}`;
+          pill.innerHTML = `<span class="weather-icon">${icon}</span><span class="weather-temp">${maxT}°/${minT}°C</span><span class="weather-meta">${esc(label)} · ${esc(rangeLabel)} · ${esc(areaLabel)}</span>`;
+          pill.hidden = false;
+          return;
+        }
+      }
+
+      if (data.current && typeof data.current.temperature_2m === 'number') {
+        const temp = Math.round(data.current.temperature_2m);
+        const { icon, label } = describeWeatherCode(data.current.weather_code);
+        pill.innerHTML = `<span class="weather-icon">${icon}</span><span class="weather-temp">${temp}°C</span><span class="weather-meta">${esc(label)} · Live · ${esc(areaLabel)}</span>`;
+        pill.hidden = false;
+      } else {
+        pill.hidden = true;
+      }
+    } catch {
+      pill.hidden = true;
+    }
+  }
+
   // Handle Date Selection from calendar
   function handleDateSelection(selection, { quiet = false } = {}) {
     const { checkIn, checkOut } = selection;
@@ -2551,6 +2620,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.clear-date-btn').forEach(btn => {
       btn.style.display = (checkIn || checkOut) ? 'block' : 'none';
     });
+
+    updateMapWeather();
     
     if (checkIn && checkOut) {
       whatsappBookBtn.disabled = false;
