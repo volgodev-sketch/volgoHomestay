@@ -6870,6 +6870,11 @@ h3 {
     max-width: calc(100% - 20px);
   }
 
+  .stays-map-frame.is-fullscreen .map-weather-pill {
+    bottom: 112px;
+    left: 10px;
+  }
+
   .map-weather-pill .weather-clipart,
   .map-weather-pill .weather-clipart svg {
     width: 30px;
