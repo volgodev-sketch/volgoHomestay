@@ -3451,6 +3451,23 @@ body.map-fullscreen-active #floatingWhatsappBtn {
   .mf-dock-info span {
     font-size: 10px !important;
   }
+  .map-guideline-bar {
+    top: 54px !important;
+    left: 10px !important;
+    right: 10px !important;
+    max-width: calc(100vw - 20px) !important;
+    height: auto !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    padding: 6px 12px !important;
+  }
+  .stays-map-frame.is-fullscreen .map-mode-lock-badge,
+  .map-mode-lock-badge {
+    top: 54px !important;
+    left: 10px !important;
+    font-size: 11px !important;
+    padding: 4px 10px !important;
+  }
 }
 
 .stays-map-frame.is-fullscreen .ctrl-btn {
