@@ -5883,5 +5883,14 @@ body, button, input, textarea, select {
 }
 .calendar-modal-box .calendar-legend { display: none !important; }
 
-.booking-form-title { display: none !important; }
-.card-content-wrapper { padding-top: 10px !important; }
+@media (min-width: 1025px) {
+  .details-pane {
+    align-items: center !important;
+  }
+  .details-pane .glass-card {
+    height: auto !important;
+    max-height: 540px !important;
+    max-width: 560px !important;
+    margin: 0 auto !important;
+  }
+}
