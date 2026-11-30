@@ -4479,11 +4479,16 @@ body.map-fullscreen-active #floatingWhatsappBtn {
 }
 
 @media (max-width: 820px) {
+  .stays-map-frame.is-fullscreen .map-guideline-bar,
+  .map-fullscreen-active .map-guideline-bar,
   .map-guideline-bar {
-    top: auto !important;
-    bottom: 14px !important;
-    left: 14px !important;
-    max-width: calc(100% - 28px) !important;
+    top: 56px !important;
+    bottom: auto !important;
+    left: 12px !important;
+    right: 12px !important;
+    max-width: calc(100vw - 24px) !important;
+    width: auto !important;
+    height: auto !important;
   }
 }
 
