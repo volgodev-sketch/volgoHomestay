@@ -5882,22 +5882,3 @@ body, button, input, textarea, select {
   background: rgba(255, 255, 255, 0.75) !important;
 }
 .calendar-modal-box .calendar-legend { display: none !important; }
-
-/* Move Booking/Overview/Gallery/Contact tabs to bottom of booking box */
-.border-glow-inner {
-  display: flex !important;
-  flex-direction: column !important;
-  height: 100% !important;
-  min-height: 0 !important;
-}
-.card-content-wrapper {
-  order: 1 !important;
-  flex: 1 1 auto !important;
-  min-height: 0 !important;
-}
-.card-nav {
-  order: 2 !important;
-  border-radius: 0 0 32px 32px !important;
-  border-bottom: none !important;
-  border-top: 1px solid rgba(15, 23, 42, 0.1) !important;
-}
