@@ -424,6 +424,10 @@ const priceSchema = z.object({ weekday: z.number().nonnegative(), weekend: z.num
 const pricingSchema = z.object({
   weekday: z.number().nonnegative(),
   weekend: z.number().nonnegative(),
+  minWeekday: z.number().nonnegative().optional().nullable(),
+  minWeekend: z.number().nonnegative().optional().nullable(),
+  minWeekly: z.number().nonnegative().optional().nullable(),
+  dateOverrides: z.record(z.string(), z.number().nonnegative()).optional().nullable(),
   promos: z.array(z.object({
     code: z.string().min(1),
     discount: z.number().min(1).max(100),
@@ -1227,14 +1231,21 @@ app.post('/api/homestay/:id/pricing', authMiddleware, async (req, res) => {
   if (!parsed.success) {
     return res.status(400).json({ error: 'Invalid input formatting: ' + parsed.error.issues.map(i => i.message).join(', ') });
   }
-  const { weekday, weekend, promos, roomPrices, allowRoomsOnWeekends, seasons } = parsed.data;
-  await logAdminAction(req.adminUser, req.ip || req.socket.remoteAddress, 'UPDATE_PRICING', { propertyId: req.params.id, weekday, weekend, promosCount: promos ? promos.length : 0, seasonsCount: seasons ? seasons.length : 0, allowRoomsOnWeekends });
+  const { weekday, weekend, minWeekday, minWeekend, minWeekly, dateOverrides, promos, roomPrices, allowRoomsOnWeekends, seasons } = parsed.data;
+  await logAdminAction(req.adminUser, req.ip || req.socket.remoteAddress, 'UPDATE_PRICING', { propertyId: req.params.id, weekday, weekend, minWeekday, minWeekend, minWeekly, overridesCount: dateOverrides ? Object.keys(dateOverrides).length : 0, promosCount: promos ? promos.length : 0, seasonsCount: seasons ? seasons.length : 0, allowRoomsOnWeekends });
 
   if (true) {
     const data = (await getBlob('HOMESTAYS_FILE'));
     const record = data.find(b => b.id === req.params.id);
     if (record) {
-      record.pricing = { weekday, weekend };
+      record.pricing = {
+        weekday,
+        weekend,
+        minWeekday: Number(minWeekday) || 0,
+        minWeekend: Number(minWeekend) || 0,
+        minWeekly: Number(minWeekly) || 0
+      };
+      record.dateOverrides = (dateOverrides && typeof dateOverrides === 'object') ? dateOverrides : {};
       record.promos = Array.isArray(promos) ? promos : [];
       if (roomPrices && Array.isArray(record.rooms)) {
         record.rooms.forEach(room => {
@@ -2346,6 +2357,58 @@ app.get('/admin', async (req, res) => {
             </div>
           </div>
 
+          <!-- Minimum Price Floors -->
+          <div class="border-t border-zinc-800/80 pt-5 mb-6">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-3">Minimum Price Floors (Never drop below)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label for="minWeekdayPrice">Min Weekday Price (₹)</label>
+                <input type="number" id="minWeekdayPrice" placeholder="e.g. 2500">
+              </div>
+              <div>
+                <label for="minWeekendPrice">Min Weekend Price (₹)</label>
+                <input type="number" id="minWeekendPrice" placeholder="e.g. 3200">
+              </div>
+              <div>
+                <label for="minWeeklyPrice">Min Weekly Price (₹ / 7 nights)</label>
+                <input type="number" id="minWeeklyPrice" placeholder="e.g. 16000">
+              </div>
+            </div>
+          </div>
+
+          <!-- Future Date Multi-Select Pricing Calendar -->
+          <div class="border-t border-zinc-800/80 pt-5 mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">Future Date Custom Pricing</h3>
+                <p class="text-[11px] text-zinc-400 mt-0.5">Click one or multiple future dates on the calendar, then assign a custom nightly price.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="shiftPricingCalMonth(-1)" class="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold">◀</button>
+                <span id="pricingCalMonthLabel" class="text-xs font-bold text-zinc-200 min-w-[120px] text-center">Month</span>
+                <button type="button" onclick="shiftPricingCalMonth(1)" class="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold">▶</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold text-zinc-500 mb-2">
+              <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+            <div id="pricingCalendarGrid" class="grid grid-cols-7 gap-1.5 mb-4"></div>
+
+            <div class="flex flex-wrap items-end gap-3 bg-zinc-900/60 border border-zinc-800/80 rounded-xl p-4">
+              <div class="flex-1 min-w-[160px]">
+                <label for="customDatePrice">Price for Selected Dates (₹)</label>
+                <input type="number" id="customDatePrice" placeholder="e.g. 4500">
+              </div>
+              <button type="button" onclick="applySelectedDatesPrice()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs transition-all">
+                Apply to Selected (<span id="selectedDatesCount">0</span>)
+              </button>
+              <button type="button" onclick="clearSelectedDatesPrice()" class="px-3.5 py-2.5 rounded-xl border border-zinc-700 hover:bg-zinc-800 text-zinc-300 font-semibold text-xs transition-all">
+                Clear Overrides
+              </button>
+            </div>
+          </div>
+
           <!-- Active Promo Codes -->
           <div class="border-t border-zinc-800/80 pt-6 mb-6">
             <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-4">Active Promo Codes</h3>
@@ -2836,6 +2899,93 @@ app.get('/admin', async (req, res) => {
 
   let currentPromos = [];
 
+  let currentDateOverrides = {};
+  let selectedPricingDates = new Set();
+  let pricingCalDate = new Date();
+  pricingCalDate.setDate(1);
+
+  function shiftPricingCalMonth(delta) {
+    pricingCalDate.setMonth(pricingCalDate.getMonth() + delta);
+    renderPricingCalendar();
+  }
+  window.shiftPricingCalMonth = shiftPricingCalMonth;
+
+  function togglePricingDate(dateStr) {
+    if (selectedPricingDates.has(dateStr)) selectedPricingDates.delete(dateStr);
+    else selectedPricingDates.add(dateStr);
+    const cnt = document.getElementById('selectedDatesCount');
+    if (cnt) cnt.textContent = selectedPricingDates.size;
+    renderPricingCalendar();
+  }
+  window.togglePricingDate = togglePricingDate;
+
+  function applySelectedDatesPrice() {
+    if (selectedPricingDates.size === 0) return showToast('Select at least one date on the calendar', 'error');
+    const val = parseFloat(document.getElementById('customDatePrice').value);
+    if (isNaN(val) || val < 0) return showToast('Enter a valid price', 'error');
+    selectedPricingDates.forEach(d => { currentDateOverrides[d] = val; });
+    selectedPricingDates.clear();
+    const cnt = document.getElementById('selectedDatesCount');
+    if (cnt) cnt.textContent = '0';
+    renderPricingCalendar();
+    updatePricing();
+  }
+  window.applySelectedDatesPrice = applySelectedDatesPrice;
+
+  function clearSelectedDatesPrice() {
+    if (selectedPricingDates.size === 0) return showToast('Select dates to clear their overrides', 'error');
+    selectedPricingDates.forEach(d => { delete currentDateOverrides[d]; });
+    selectedPricingDates.clear();
+    const cnt = document.getElementById('selectedDatesCount');
+    if (cnt) cnt.textContent = '0';
+    renderPricingCalendar();
+    updatePricing();
+  }
+  window.clearSelectedDatesPrice = clearSelectedDatesPrice;
+
+  function renderPricingCalendar() {
+    const grid = document.getElementById('pricingCalendarGrid');
+    const label = document.getElementById('pricingCalMonthLabel');
+    if (!grid || !label) return;
+
+    const year = pricingCalDate.getFullYear();
+    const month = pricingCalDate.getMonth();
+    label.textContent = pricingCalDate.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const todayStr = new Date().toISOString().split('T')[0];
+
+    let html = '';
+    for (let i = 0; i < firstDay; i++) {
+      html += '<div class="h-14 rounded-xl bg-zinc-900/20"></div>';
+    }
+    for (let d = 1; d <= daysInMonth; d++) {
+      const mm = String(month + 1).padStart(2, '0');
+      const dd = String(d).padStart(2, '0');
+      const dateStr = year + '-' + mm + '-' + dd;
+      const isPast = dateStr < todayStr;
+      const isSelected = selectedPricingDates.has(dateStr);
+      const overridePrice = currentDateOverrides[dateStr];
+
+      let cls = 'h-14 rounded-xl border p-1.5 flex flex-col justify-between text-left transition-all ';
+      if (isPast) {
+        cls += 'border-zinc-800/40 bg-zinc-900/30 text-zinc-600 cursor-not-allowed opacity-50';
+      } else if (isSelected) {
+        cls += 'border-amber-400 bg-amber-500/20 text-amber-200 cursor-pointer ring-1 ring-amber-400';
+      } else if (overridePrice !== undefined) {
+        cls += 'border-emerald-500/50 bg-emerald-500/10 text-emerald-300 cursor-pointer hover:border-emerald-400';
+      } else {
+        cls += 'border-zinc-800 bg-zinc-900/60 text-zinc-300 cursor-pointer hover:border-zinc-600';
+      }
+
+      const onclick = isPast ? '' : 'onclick="togglePricingDate(\\'' + dateStr + '\\')"';
+      const priceTag = overridePrice !== undefined ? '<span class="text-[10px] font-bold truncate">₹' + Number(overridePrice).toLocaleString('en-IN') + '</span>' : '<span class="text-[10px] text-zinc-500">—</span>';
+      html += '<button type="button" ' + onclick + ' class="' + cls + '"><span class="text-xs font-bold">' + d + '</span>' + priceTag + '</button>';
+    }
+    grid.innerHTML = html;
+  }
+
   function loadPricing() {
     if (window.homestaysData) {
       const pid = getPropertyId();
@@ -2843,7 +2993,15 @@ app.get('/admin', async (req, res) => {
       if (prop && prop.pricing) {
         document.getElementById('weekdayPrice').value = prop.pricing.weekday;
         document.getElementById('weekendPrice').value = prop.pricing.weekend;
+        document.getElementById('minWeekdayPrice').value = prop.pricing.minWeekday || '';
+        document.getElementById('minWeekendPrice').value = prop.pricing.minWeekend || '';
+        document.getElementById('minWeeklyPrice').value = prop.pricing.minWeekly || '';
       }
+      currentDateOverrides = (prop && prop.dateOverrides) ? JSON.parse(JSON.stringify(prop.dateOverrides)) : {};
+      selectedPricingDates.clear();
+      const cnt = document.getElementById('selectedDatesCount');
+      if (cnt) cnt.textContent = '0';
+      renderPricingCalendar();
       currentPromos = [];
       if (prop && prop.promos) {
         currentPromos = JSON.parse(JSON.stringify(prop.promos)).map(p => ({
@@ -2924,6 +3082,9 @@ app.get('/admin', async (req, res) => {
     const pid = getPropertyId();
     const weekday = parseFloat(document.getElementById('weekdayPrice').value);
     const weekend = parseFloat(document.getElementById('weekendPrice').value);
+    const minWeekday = parseFloat(document.getElementById('minWeekdayPrice').value) || 0;
+    const minWeekend = parseFloat(document.getElementById('minWeekendPrice').value) || 0;
+    const minWeekly = parseFloat(document.getElementById('minWeeklyPrice').value) || 0;
     
     if (isNaN(weekday) || isNaN(weekend)) {
       return showToast('Please enter valid numeric prices', 'error');
@@ -2931,7 +3092,7 @@ app.get('/admin', async (req, res) => {
     let extra = {};
     try { extra = window.collectExtraPricing ? window.collectExtraPricing() : {}; }
     catch (err) { return showToast(err.message, 'error'); }
-    const pricingBody = { weekday, weekend, promos: currentPromos, ...extra };
+    const pricingBody = { weekday, weekend, minWeekday, minWeekend, minWeekly, dateOverrides: currentDateOverrides, promos: currentPromos, ...extra };
     
     const res = await fetch('/api/homestay/' + pid + '/pricing', {
       method: 'POST',
@@ -2945,7 +3106,8 @@ app.get('/admin', async (req, res) => {
       // Update local data so it stays in sync
       const prop = window.homestaysData.find(p => p.id === pid);
       if (prop) {
-        prop.pricing = { weekday, weekend };
+        prop.pricing = { weekday, weekend, minWeekday, minWeekend, minWeekly };
+        prop.dateOverrides = JSON.parse(JSON.stringify(currentDateOverrides));
         prop.promos = JSON.parse(JSON.stringify(currentPromos));
       }
     } else {
