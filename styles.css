@@ -6630,9 +6630,10 @@ h3 {
   }
 
   .details-pane .glass-card {
-    height: 450px !important;
-    max-height: 450px !important;
-    max-width: 560px !important;
+    height: 520px !important;
+    max-height: 520px !important;
+    max-width: 100% !important;
+    width: 100% !important;
     margin: 0 auto !important;
   }
 }
