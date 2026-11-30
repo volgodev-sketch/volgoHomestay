@@ -2860,3 +2860,37 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
 });
+
+// Sync booking box exact height, width, and top offset to match #staysMapFrame on desktop
+(function syncBookingBoxToMap() {
+  function sync() {
+    const mapFrame = document.getElementById('staysMapFrame');
+    const detailsPane = document.querySelector('.details-pane');
+    const glassCard = document.querySelector('.details-pane .glass-card');
+    if (!mapFrame || !detailsPane || !glassCard) return;
+    if (window.innerWidth < 1025) {
+      detailsPane.style.paddingTop = '';
+      glassCard.style.height = '';
+      glassCard.style.maxHeight = '';
+      glassCard.style.width = '';
+      glassCard.style.maxWidth = '';
+      return;
+    }
+    const mapRect = mapFrame.getBoundingClientRect();
+    const paneRect = detailsPane.getBoundingClientRect();
+    const topOffset = Math.max(0, Math.round(mapRect.top - paneRect.top));
+    detailsPane.style.paddingTop = topOffset + 'px';
+    glassCard.style.height = Math.round(mapRect.height) + 'px';
+    glassCard.style.maxHeight = Math.round(mapRect.height) + 'px';
+    glassCard.style.width = Math.round(mapRect.width) + 'px';
+    glassCard.style.maxWidth = Math.round(mapRect.width) + 'px';
+  }
+  window.addEventListener('load', sync);
+  window.addEventListener('resize', sync);
+  if (typeof ResizeObserver !== 'undefined') {
+    const mf = document.getElementById('staysMapFrame');
+    if (mf) new ResizeObserver(sync).observe(mf);
+  }
+  setTimeout(sync, 200);
+  setTimeout(sync, 800);
+})();
