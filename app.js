@@ -2540,16 +2540,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const weatherCache = new Map();
 
+  const WEATHER_SVGS = {
+    clear: `<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="10" fill="#FBBF24"/><g stroke="#FDE047" stroke-width="3" stroke-linecap="round"><line x1="24" y1="4" x2="24" y2="9"/><line x1="24" y1="39" x2="24" y2="44"/><line x1="4" y1="24" x2="9" y2="24"/><line x1="39" y1="24" x2="44" y2="24"/><line x1="9.86" y1="9.86" x2="13.4" y2="13.4"/><line x1="34.6" y1="34.6" x2="38.14" y2="38.14"/><line x1="38.14" y1="9.86" x2="34.6" y2="13.4"/><line x1="13.4" y1="34.6" x2="9.86" y2="38.14"/></g></svg>`,
+    partlyCloudy: `<svg viewBox="0 0 48 48" fill="none"><circle cx="19" cy="18" r="8" fill="#FBBF24"/><g stroke="#FDE047" stroke-width="2.4" stroke-linecap="round"><line x1="19" y1="5" x2="19" y2="8"/><line x1="6" y1="18" x2="9" y2="18"/><line x1="9.8" y1="8.8" x2="12" y2="11"/><line x1="28.2" y1="8.8" x2="26" y2="11"/></g><path d="M16 36h18a8 8 0 0 0 1.4-15.88A10 10 0 0 0 16.3 18 7.5 7.5 0 0 0 16 36Z" fill="#E2E8F0"/><path d="M16 36h18a8 8 0 0 0 1.4-15.88A10 10 0 0 0 16.3 18 7.5 7.5 0 0 0 16 36Z" fill="url(#wg1)"/><defs><linearGradient id="wg1" x1="16" y1="14" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#CBD5E1"/></linearGradient></defs></svg>`,
+    fog: `<svg viewBox="0 0 48 48" fill="none"><path d="M14 29h20a7 7 0 0 0 1.2-13.9A9 9 0 0 0 18 13.5 6.5 6.5 0 0 0 14 29Z" fill="#CBD5E1"/><line x1="10" y1="34" x2="38" y2="34" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/><line x1="14" y1="40" x2="34" y2="40" stroke="#64748B" stroke-width="3" stroke-linecap="round"/></svg>`,
+    rain: `<svg viewBox="0 0 48 48" fill="none"><path d="M14 29h20a7 7 0 0 0 1.2-13.9A9 9 0 0 0 18 13.5 6.5 6.5 0 0 0 14 29Z" fill="#E2E8F0"/><path d="M17 34l-2 6M24 34l-2 6M31 34l-2 6" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/></svg>`,
+    showers: `<svg viewBox="0 0 48 48" fill="none"><circle cx="17" cy="15" r="6.5" fill="#FBBF24"/><path d="M14 30h20a6.5 6.5 0 0 0 1.1-12.9A8.5 8.5 0 0 0 18 15.5 6 6 0 0 0 14 30Z" fill="#E2E8F0"/><path d="M18 35l-1.8 5.5M25 35l-1.8 5.5M32 35l-1.8 5.5" stroke="#38BDF8" stroke-width="2.8" stroke-linecap="round"/></svg>`,
+    storm: `<svg viewBox="0 0 48 48" fill="none"><path d="M13 28h22a7 7 0 0 0 1.2-13.9A9 9 0 0 0 18 12.5 6.5 6.5 0 0 0 13 28Z" fill="#94A3B8"/><path d="M25 26l-5 9h5l-2 8 8-11h-5l3-6h-4Z" fill="#FACC15"/></svg>`,
+    snow: `<svg viewBox="0 0 48 48" fill="none"><path d="M14 28h20a7 7 0 0 0 1.2-13.9A9 9 0 0 0 18 12.5 6.5 6.5 0 0 0 14 28Z" fill="#E2E8F0"/><circle cx="17" cy="36" r="2.2" fill="#BAE6FD"/><circle cx="24" cy="38" r="2.2" fill="#BAE6FD"/><circle cx="31" cy="36" r="2.2" fill="#BAE6FD"/></svg>`
+  };
+
   function describeWeatherCode(code) {
     const c = Number(code);
-    if (c === 0) return { icon: '☀️', label: 'Clear' };
-    if (c <= 3) return { icon: '⛅', label: 'Partly cloudy' };
-    if (c === 45 || c === 48) return { icon: '🌫️', label: 'Foggy' };
-    if (c >= 51 && c <= 67) return { icon: '🌧️', label: 'Rain' };
-    if (c >= 71 && c <= 77) return { icon: '❄️', label: 'Snow' };
-    if (c >= 80 && c <= 82) return { icon: '🌦️', label: 'Showers' };
-    if (c >= 95) return { icon: '⛈️', label: 'Thunderstorm' };
-    return { icon: '🌤️', label: 'Fair' };
+    if (c === 0) return { svg: WEATHER_SVGS.clear, label: 'Clear Sky' };
+    if (c <= 3) return { svg: WEATHER_SVGS.partlyCloudy, label: 'Partly Cloudy' };
+    if (c === 45 || c === 48) return { svg: WEATHER_SVGS.fog, label: 'Foggy' };
+    if (c >= 51 && c <= 67) return { svg: WEATHER_SVGS.rain, label: 'Rain' };
+    if (c >= 71 && c <= 77) return { svg: WEATHER_SVGS.snow, label: 'Snow' };
+    if (c >= 80 && c <= 82) return { svg: WEATHER_SVGS.showers, label: 'Showers' };
+    if (c >= 95) return { svg: WEATHER_SVGS.storm, label: 'Thunderstorm' };
+    return { svg: WEATHER_SVGS.partlyCloudy, label: 'Fair' };
   }
 
   async function fetchStayWeather(lat, lng) {
@@ -2584,10 +2594,10 @@ document.addEventListener('DOMContentLoaded', () => {
           const sliceEnd = endIdx > idx ? endIdx : idx + 1;
           const maxT = Math.round(Math.max(...data.daily.temperature_2m_max.slice(idx, sliceEnd)));
           const minT = Math.round(Math.min(...data.daily.temperature_2m_min.slice(idx, sliceEnd)));
-          const { icon, label } = describeWeatherCode(data.daily.weather_code[idx]);
+          const { svg, label } = describeWeatherCode(data.daily.weather_code[idx]);
           const fmt = { month: 'short', day: 'numeric' };
           const rangeLabel = `${checkIn.toLocaleDateString('en-US', fmt)}–${checkOut.toLocaleDateString('en-US', fmt)}`;
-          pill.innerHTML = `<span class="weather-icon">${icon}</span><span class="weather-temp">${maxT}°/${minT}°C</span><span class="weather-meta">${esc(label)} · ${esc(rangeLabel)} · ${esc(areaLabel)}</span>`;
+          pill.innerHTML = `<span class="weather-clipart">${svg}</span><div class="weather-body"><div class="weather-top-row"><span class="weather-temp">${maxT}° / ${minT}°C</span><span class="weather-cond">${esc(label)}</span></div><div class="weather-meta">${esc(rangeLabel)} · ${esc(areaLabel)}</div></div>`;
           pill.hidden = false;
           return;
         }
@@ -2595,8 +2605,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (data.current && typeof data.current.temperature_2m === 'number') {
         const temp = Math.round(data.current.temperature_2m);
-        const { icon, label } = describeWeatherCode(data.current.weather_code);
-        pill.innerHTML = `<span class="weather-icon">${icon}</span><span class="weather-temp">${temp}°C</span><span class="weather-meta">${esc(label)} · Live · ${esc(areaLabel)}</span>`;
+        const { svg, label } = describeWeatherCode(data.current.weather_code);
+        pill.innerHTML = `<span class="weather-clipart">${svg}</span><div class="weather-body"><div class="weather-top-row"><span class="weather-temp">${temp}°C</span><span class="weather-cond">${esc(label)}</span></div><div class="weather-meta">Live Weather · ${esc(areaLabel)}</div></div>`;
         pill.hidden = false;
       } else {
         pill.hidden = true;

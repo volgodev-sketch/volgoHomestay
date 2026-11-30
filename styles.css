@@ -6634,27 +6634,25 @@ h3 {
   }
 }
 
-/* Live / Forecast Weather Pill on Map */
+/* Live / Forecast Weather Card on Map */
 .map-weather-pill {
   position: absolute;
-  bottom: 38px;
-  left: 12px;
+  bottom: 42px;
+  left: 14px;
   z-index: 15;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 13px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.88);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
-  backdrop-filter: blur(12px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
-  color: #0f172a;
-  font-size: 12.5px;
-  font-weight: 600;
-  line-height: 1.2;
-  max-width: calc(100% - 24px);
+  gap: 12px;
+  padding: 10px 16px 10px 12px;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, 0.88);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.32), 0 2px 8px rgba(0, 0, 0, 0.18);
+  color: #ffffff;
+  line-height: 1.25;
+  max-width: calc(100% - 28px);
   pointer-events: auto;
 }
 
@@ -6662,18 +6660,51 @@ h3 {
   display: none !important;
 }
 
-.map-weather-pill .weather-icon {
-  font-size: 15px;
-  line-height: 1;
+.map-weather-pill .weather-clipart {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
+}
+
+.map-weather-pill .weather-clipart svg {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+
+.map-weather-pill .weather-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.map-weather-pill .weather-top-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
 }
 
 .map-weather-pill .weather-temp {
-  font-weight: 700;
-  color: #0f172a;
+  font-size: 18px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.3px;
+}
+
+.map-weather-pill .weather-cond {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fde68a;
 }
 
 .map-weather-pill .weather-meta {
-  color: #475569;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.84);
   font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
@@ -6682,11 +6713,30 @@ h3 {
 
 @media (max-width: 768px) {
   .map-weather-pill {
-    bottom: 34px;
-    left: 8px;
-    padding: 6px 10px;
-    font-size: 11.5px;
-    max-width: calc(100% - 16px);
+    bottom: 36px;
+    left: 10px;
+    padding: 8px 12px 8px 10px;
+    gap: 9px;
+    border-radius: 14px;
+    max-width: calc(100% - 20px);
+  }
+
+  .map-weather-pill .weather-clipart,
+  .map-weather-pill .weather-clipart svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .map-weather-pill .weather-temp {
+    font-size: 15px;
+  }
+
+  .map-weather-pill .weather-cond {
+    font-size: 12px;
+  }
+
+  .map-weather-pill .weather-meta {
+    font-size: 11px;
   }
 }
 
