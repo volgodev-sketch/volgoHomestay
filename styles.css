@@ -10,7 +10,7 @@
   /* Theme tokens from Marigold Crown / Sunset Beach */
   --navy: #12456b;
   --navy-2: #0f3a5c;
-  --red: #c4472e;
+  --red: #ffc800;
   --coral: #f07650;
   --gold: #f1a41b;
   --olive: #5f5e2c;
@@ -33,9 +33,9 @@
   --color-peach-200: #e8d5be;
   --color-peach-300: #dfc2a3;
   --color-accent: var(--red);
-  /* #c4472e */
-  --color-accent-hover: #a83821;
-  --color-accent-rgb: 196, 71, 46;
+  /* #ffc800 */
+  --color-accent-hover: #e6b400;
+  --color-accent-rgb: 255, 200, 0;
   --color-gold: var(--gold);
   --color-navy: var(--navy);
   --color-olive: var(--olive);
