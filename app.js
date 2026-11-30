@@ -2563,17 +2563,66 @@ document.addEventListener('DOMContentLoaded', () => {
       
       const proceedContainer = document.getElementById('mobileProceedContainer');
       if (proceedContainer) proceedContainer.classList.remove('show');
-      
-      // Auto-scroll down to show the "Request Booking" form
-      setTimeout(() => {
-        if (whatsappBookBtn) whatsappBookBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 300);
     } else {
       whatsappBookBtn.disabled = true;
       whatsappBookBtn.classList.remove('active');
       const priceContainer = document.getElementById('priceSummaryContainer');
       if (priceContainer) priceContainer.style.display = 'none';
     }
+  }
+
+  // Two-step booking flow inside the same booking card (Step 1: Stay/Dates/Guests -> Step 2: Guest Details & Submit)
+  const bookingStep1 = document.getElementById('bookingStep1');
+  const bookingStep2 = document.getElementById('bookingStep2');
+  const bookingNextBtn = document.getElementById('bookingNextBtn');
+  const bookingBackBtn = document.getElementById('bookingBackBtn');
+  const bookingStep2Summary = document.getElementById('bookingStep2Summary');
+
+  function showBookingStep(step) {
+    if (!bookingStep1 || !bookingStep2) return;
+    bookingStep1.hidden = step !== 1;
+    bookingStep2.hidden = step !== 2;
+    const wrapper = document.querySelector('#overviewCard .card-content-wrapper');
+    if (wrapper) wrapper.scrollTop = 0;
+  }
+
+  if (bookingNextBtn) {
+    bookingNextBtn.addEventListener('click', () => {
+      const citySelect = document.getElementById('locationCitySelect');
+      const city = citySelect ? citySelect.value : 'Pondicherry';
+      if (city !== 'Pondicherry') {
+        alert(`Stays in ${city} are coming soon! Please select Pondicherry to book.`);
+        return;
+      }
+      if (!calendarInstance || !calendarInstance.checkIn || !calendarInstance.checkOut) {
+        alert('Please select your Check-In and Check-Out dates first.');
+        if (checkInInput) checkInInput.click();
+        return;
+      }
+      const sel = Rules.normalizeSelection(currentHomestay, bookingSelection);
+      const checkInDate = toDateStr(calendarInstance.checkIn);
+      const checkOutDate = toDateStr(calendarInstance.checkOut);
+      const problem = Rules.validateBooking(currentHomestay, currentPeriods, sel, checkInDate, checkOutDate);
+      if (problem) {
+        alert(problem);
+        return;
+      }
+      if (bookingStep2Summary && currentHomestay) {
+        const fmt = { month: 'short', day: 'numeric' };
+        const ci = calendarInstance.checkIn.toLocaleDateString('en-US', fmt);
+        const co = calendarInstance.checkOut.toLocaleDateString('en-US', fmt);
+        const guestsTxt = `${bookingAdults} Adult${bookingAdults > 1 ? 's' : ''}${bookingChildren > 0 ? `, ${bookingChildren} Child${bookingChildren > 1 ? 'ren' : ''}` : ''}`;
+        bookingStep2Summary.textContent = `${currentHomestay.name} • ${ci}–${co} • ${guestsTxt}`;
+      }
+      if (window.updatePriceDisplay) window.updatePriceDisplay();
+      showBookingStep(2);
+    });
+  }
+
+  if (bookingBackBtn) {
+    bookingBackBtn.addEventListener('click', () => {
+      showBookingStep(1);
+    });
   }
 
   // Send the booking request (dates, rooms and guests are read when clicked)
@@ -2653,6 +2702,7 @@ document.addEventListener('DOMContentLoaded', () => {
         calendarInstance._drawGrid();
         calendarInstance._notify();
         refreshAvailability(); // the held dates now show as taken
+        showBookingStep(1);
         setTimeout(() => { label.textContent = originalText; }, 1000);
       } else {
         const errData = await res.json().catch(() => ({}));

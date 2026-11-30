@@ -266,165 +266,175 @@
               <!-- Calendar Modal Trigger Info -->
               
               <div class="booking-action-bar" style="background: transparent; border: none; padding: 0;">
-                <div class="booking-contact-inputs">
-                  <div class="input-group full-width" style="grid-column: 1 / -1;">
-                    <label for="locationCitySelect">Location</label>
-                    <select id="locationCitySelect" class="location-city-select">
-                      <option value="Pondicherry" selected>Pondicherry</option>
-                      <option value="Chennai">Chennai</option>
-                      <option value="Madurai">Madurai</option>
-                    </select>
-                  </div>
+                <!-- STEP 1: Stay, Dates, Guests -->
+                <div id="bookingStep1">
+                  <div class="booking-contact-inputs">
+                    <div class="input-group full-width" style="grid-column: 1 / -1;">
+                      <label for="locationCitySelect">Location</label>
+                      <select id="locationCitySelect" class="location-city-select">
+                        <option value="Pondicherry" selected>Pondicherry</option>
+                        <option value="Chennai">Chennai</option>
+                        <option value="Madurai">Madurai</option>
+                      </select>
+                    </div>
 
-                  <div class="input-group location-input-group full-width" style="grid-column: 1 / -1;">
-                    <label for="pondicherryToggleBtn">Stay</label>
-                    <div class="pondicherry-location-card" id="pondicherryLocationCard">
-                      <!-- Main Clickable Stay Header -->
-                      <div class="pondicherry-header-btn" id="pondicherryToggleBtn" tabindex="0" role="button" aria-expanded="false" aria-controls="pondicherryStaysPanel">
-                        <div class="p-header-left">
-                          <span class="material-symbols-outlined p-pin-icon">location_on</span>
-                          <div class="p-header-text">
-                            <div class="p-city-line" style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px;">
-                              <span class="p-city-name" id="selectedStayHeaderName" style="font-weight: 600; font-size: 14.5px; color: #0f172a;">Volgo White Town Stay</span>
-                              <span class="p-count-pill" id="selectedStayHeaderArea" style="font-size: 11.5px; color: #64748b; background: transparent; padding: 0; border: none;">Heritage Town, Pondicherry</span>
+                    <div class="input-group location-input-group full-width" style="grid-column: 1 / -1;">
+                      <label for="pondicherryToggleBtn">Stay</label>
+                      <div class="pondicherry-location-card" id="pondicherryLocationCard">
+                        <!-- Main Clickable Stay Header -->
+                        <div class="pondicherry-header-btn" id="pondicherryToggleBtn" tabindex="0" role="button" aria-expanded="false" aria-controls="pondicherryStaysPanel">
+                          <div class="p-header-left">
+                            <span class="material-symbols-outlined p-pin-icon">location_on</span>
+                            <div class="p-header-text">
+                              <div class="p-city-line" style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px;">
+                                <span class="p-city-name" id="selectedStayHeaderName" style="font-weight: 600; font-size: 14.5px; color: #0f172a;">Volgo White Town Stay</span>
+                                <span class="p-count-pill" id="selectedStayHeaderArea" style="font-size: 11.5px; color: #64748b; background: transparent; padding: 0; border: none;">Heritage Town, Pondicherry</span>
+                              </div>
                             </div>
                           </div>
+                          <div class="p-header-right">
+                            <span class="p-click-hint" style="font-size: 11.5px; color: var(--color-accent); font-weight: 600;">Change Stay</span>
+                            <span class="material-symbols-outlined p-chevron" id="pondicherryChevron">expand_more</span>
+                          </div>
                         </div>
-                        <div class="p-header-right">
-                          <span class="p-click-hint" style="font-size: 11.5px; color: var(--color-accent); font-weight: 600;">Change Stay</span>
-                          <span class="material-symbols-outlined p-chevron" id="pondicherryChevron">expand_more</span>
-                        </div>
-                      </div>
 
-                      <!-- Stays that appear below on click -->
-                      <div class="pondicherry-stays-panel" id="pondicherryStaysPanel">
-                        <div class="stays-panel-header">
-                          <span class="material-symbols-outlined">hotel</span>
-                          <span id="staysPanelCityTitle">Stays in Pondicherry:</span>
-                        </div>
-                        <div class="pondicherry-stays-list" id="pondicherryStaysList">
-                          <!-- Populated dynamically via JS with label below -->
-                        </div>
-                      </div>
-                    </div>
-                    <input type="hidden" id="bookingLocation" value="Heritage Town, Pondicherry" />
-                  </div>
-
-                  <div class="booking-rates-banner full-width" id="bookingRatesBanner" style="grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; background: #fff4ec; border: 1px solid #fed7c3; border-radius: 8px; padding: 10px 14px; font-size: 13px;">
-                    <span style="color: #9a3412; display: flex; align-items: center; gap: 6px;">
-                      <span class="material-symbols-outlined" style="font-size: 16px; color: var(--color-accent);">payments</span>
-                      <span>Rates per night:</span>
-                    </span>
-                    <span id="bookingRatesDisplay" style="font-weight: 500; color: #0f172a;">
-                      <span style="color: var(--color-accent); font-weight: 600;">₹2,700</span> <span style="font-size: 11px; opacity: 0.8;">weekday</span> &bull; <span style="color: var(--color-accent); font-weight: 600;">₹3,700</span> <span style="font-size: 11px; opacity: 0.8;">weekend</span>
-                    </span>
-                  </div>
-                  
-                  <div class="input-group">
-                    <label for="checkInDate">Check In</label>
-                    <div style="position: relative;">
-                      <input type="text" id="checkInDate" placeholder="Select Date" readonly style="cursor: pointer; padding-right: 28px; width: 100%; box-sizing: border-box;" class="date-trigger" />
-                      <button type="button" class="clear-date-btn" style="display: none; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: var(--color-text-muted); cursor: pointer; padding: 0; align-items: center; justify-content: center;">
-                        <span class="material-symbols-outlined" style="font-size: 16px;">close</span>
-                      </button>
-                    </div>
-                  </div>
-                  <div class="input-group">
-                    <label for="checkOutDate">Check Out</label>
-                    <div style="position: relative;">
-                      <input type="text" id="checkOutDate" placeholder="Select Date" readonly style="cursor: pointer; padding-right: 28px; width: 100%; box-sizing: border-box;" class="date-trigger" />
-                      <button type="button" class="clear-date-btn" style="display: none; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: var(--color-text-muted); cursor: pointer; padding: 0; align-items: center; justify-content: center;">
-                        <span class="material-symbols-outlined" style="font-size: 16px;">close</span>
-                      </button>
-                    </div>
-                  </div>
-                  
-                  <div class="input-group full-width" style="grid-column: 1 / -1; margin-top: 4px;">
-                    <label>Guests (Adjustable)</label>
-                    <div class="guest-counter-box">
-                      <div class="guest-counter-item">
-                        <div class="guest-counter-label">
-                          <span class="guest-title">Adults</span>
-                          <span class="guest-subtitle">Age 13+</span>
-                        </div>
-                        <div class="guest-controls">
-                          <button type="button" class="guest-btn btn-adult-dec" id="btnAdultDec" aria-label="Decrease adults" disabled>−</button>
-                          <span class="guest-count" id="countAdults">2</span>
-                          <button type="button" class="guest-btn btn-adult-inc" id="btnAdultInc" aria-label="Increase adults">+</button>
+                        <!-- Stays that appear below on click -->
+                        <div class="pondicherry-stays-panel" id="pondicherryStaysPanel">
+                          <div class="stays-panel-header">
+                            <span class="material-symbols-outlined">hotel</span>
+                            <span id="staysPanelCityTitle">Stays in Pondicherry:</span>
+                          </div>
+                          <div class="pondicherry-stays-list" id="pondicherryStaysList">
+                            <!-- Populated dynamically via JS with label below -->
+                          </div>
                         </div>
                       </div>
-                      <div class="guest-counter-divider"></div>
-                      <div class="guest-counter-item">
-                        <div class="guest-counter-label">
-                          <span class="guest-title">Children</span>
-                          <span class="guest-subtitle">Ages 0–12</span>
+                      <input type="hidden" id="bookingLocation" value="Heritage Town, Pondicherry" />
+                    </div>
+                    
+                    <div class="input-group">
+                      <label for="checkInDate">Check In</label>
+                      <div style="position: relative;">
+                        <input type="text" id="checkInDate" placeholder="Select Date" readonly style="cursor: pointer; padding-right: 28px; width: 100%; box-sizing: border-box;" class="date-trigger" />
+                        <button type="button" class="clear-date-btn" style="display: none; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: var(--color-text-muted); cursor: pointer; padding: 0; align-items: center; justify-content: center;">
+                          <span class="material-symbols-outlined" style="font-size: 16px;">close</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="input-group">
+                      <label for="checkOutDate">Check Out</label>
+                      <div style="position: relative;">
+                        <input type="text" id="checkOutDate" placeholder="Select Date" readonly style="cursor: pointer; padding-right: 28px; width: 100%; box-sizing: border-box;" class="date-trigger" />
+                        <button type="button" class="clear-date-btn" style="display: none; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: var(--color-text-muted); cursor: pointer; padding: 0; align-items: center; justify-content: center;">
+                          <span class="material-symbols-outlined" style="font-size: 16px;">close</span>
+                        </button>
+                      </div>
+                    </div>
+                    
+                    <div class="input-group full-width" style="grid-column: 1 / -1; margin-top: 4px;">
+                      <label>Guests (Adjustable)</label>
+                      <div class="guest-counter-box">
+                        <div class="guest-counter-item">
+                          <div class="guest-counter-label">
+                            <span class="guest-title">Adults</span>
+                            <span class="guest-subtitle">Age 13+</span>
+                          </div>
+                          <div class="guest-controls">
+                            <button type="button" class="guest-btn btn-adult-dec" id="btnAdultDec" aria-label="Decrease adults" disabled>−</button>
+                            <span class="guest-count" id="countAdults">2</span>
+                            <button type="button" class="guest-btn btn-adult-inc" id="btnAdultInc" aria-label="Increase adults">+</button>
+                          </div>
                         </div>
-                        <div class="guest-controls">
-                          <button type="button" class="guest-btn btn-child-dec" id="btnChildDec" aria-label="Decrease children" disabled>−</button>
-                          <span class="guest-count" id="countChildren">0</span>
-                          <button type="button" class="guest-btn btn-child-inc" id="btnChildInc" aria-label="Increase children">+</button>
+                        <div class="guest-counter-divider"></div>
+                        <div class="guest-counter-item">
+                          <div class="guest-counter-label">
+                            <span class="guest-title">Children</span>
+                            <span class="guest-subtitle">Ages 0–12</span>
+                          </div>
+                          <div class="guest-controls">
+                            <button type="button" class="guest-btn btn-child-dec" id="btnChildDec" aria-label="Decrease children" disabled>−</button>
+                            <span class="guest-count" id="countChildren">0</span>
+                            <button type="button" class="guest-btn btn-child-inc" id="btnChildInc" aria-label="Increase children">+</button>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
 
-                  <div class="unit-picker full-width" id="unitPicker" hidden style="grid-column: 1 / -1;">
-                    <label>What would you like to book?</label>
-                    <div class="unit-options" id="unitOptions" role="group" aria-label="Whole villa or single rooms"></div>
-                    <p class="unit-rule" id="unitRule"></p>
-                  </div>
+                    <div class="unit-picker full-width" id="unitPicker" hidden style="grid-column: 1 / -1;">
+                      <label>What would you like to book?</label>
+                      <div class="unit-options" id="unitOptions" role="group" aria-label="Whole villa or single rooms"></div>
+                      <p class="unit-rule" id="unitRule"></p>
+                    </div>
 
-                  <!-- Morning Breakfast Add-on (Only for Ariyankuppam Stay) -->
-                  <div class="input-group full-width" id="breakfastOptionGroup" style="display: none; grid-column: 1 / -1; margin-top: 4px;">
-                    <label style="display: flex; align-items: center; justify-content: space-between; background: #fff8f3; border: 1px solid #fed7aa; border-radius: 10px; padding: 10px 14px; cursor: pointer; user-select: none;">
-                      <span style="display: flex; align-items: center; gap: 10px; font-weight: 500; color: #1e293b; font-size: 13.5px;">
-                        <input type="checkbox" id="includeBreakfast" style="width: 18px; height: 18px; accent-color: var(--color-accent, #ea580c); cursor: pointer;" />
-                        <span>Add Morning Breakfast</span>
-                      </span>
-                      <span style="color: var(--color-accent, #ea580c); font-weight: 600; font-size: 13px;">₹200 / person</span>
-                    </label>
-                  </div>
-                  
-                  <div class="input-group full-width" style="margin-top: 8px;">
-                    <label for="guestName">Your Full Name</label>
-                    <input type="text" id="guestName" placeholder="May We Know Your Name?" required class="highlight-input" />
-                  </div>
-                  <div class="input-group full-width">
-                    <label for="guestPhone">WhatsApp Number</label>
-                    <input type="tel" id="guestPhone" placeholder="Enter your WhatsApp number" pattern="^\+?[0-9]{10,15}$" title="Please enter a valid phone number (10-15 digits), optionally starting with +" required class="highlight-input" />
-                  </div>
-                  <div class="input-group full-width">
-                    <label for="promoCode">Promo Code</label>
-                    <div style="display: flex; gap: 8px;">
-                      <input type="text" id="promoCode" placeholder="Enter Promo Code (Optional)" style="flex: 1; text-transform: uppercase;" oninput="this.value = this.value.toUpperCase()" />
-                      <button id="applyPromoBtn" class="btn-primary" type="button" style="padding: 0 16px; font-size: 14px; border-radius: 8px; width: auto; margin: 0; min-width: 80px;">Apply</button>
+                    <!-- Morning Breakfast Add-on (Only for Ariyankuppam Stay) -->
+                    <div class="input-group full-width" id="breakfastOptionGroup" style="display: none; grid-column: 1 / -1; margin-top: 4px;">
+                      <label style="display: flex; align-items: center; justify-content: space-between; background: #fff8f3; border: 1px solid #fed7aa; border-radius: 10px; padding: 10px 14px; cursor: pointer; user-select: none;">
+                        <span style="display: flex; align-items: center; gap: 10px; font-weight: 500; color: #1e293b; font-size: 13.5px;">
+                          <input type="checkbox" id="includeBreakfast" style="width: 18px; height: 18px; accent-color: var(--color-accent, #ea580c); cursor: pointer;" />
+                          <span>Add Morning Breakfast</span>
+                        </span>
+                        <span style="color: var(--color-accent, #ea580c); font-weight: 600; font-size: 13px;">₹200 / person</span>
+                      </label>
                     </div>
                   </div>
+
+                  <button type="button" class="btn-primary btn-book active" id="bookingNextBtn" style="width: 100%; margin-top: 10px;">
+                    <span>Book Now</span>
+                  </button>
                 </div>
-                
-                <div class="booking-note-container">
-                  <label for="bookingNote" class="booking-note-label">Request Note (Optional)</label>
-                  <textarea id="bookingNote" class="booking-note-input" placeholder="Any special requests? (Optional)"></textarea>
-                </div>
-                
-                <div id="priceSummaryContainer" style="display: none; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 16px;">
-                  <div id="priceBreakdownList" style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px;">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                      <span style="color: var(--color-text-muted); font-size: 14px;" id="priceBreakdownText">0 Nights</span>
-                      <span style="color: var(--color-text-primary); font-size: 15px; font-weight: 500;" id="priceBreakdownAmount">₹0</span>
+
+                <!-- STEP 2: Guest Details & Submit (same booking box) -->
+                <div id="bookingStep2" hidden>
+                  <div class="booking-step2-header" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;">
+                    <button type="button" id="bookingBackBtn" class="booking-back-btn" style="display: inline-flex; align-items: center; gap: 4px; background: #fff9f3; border: 1px solid #e8ddd0; color: #0f172a; font-weight: 600; font-size: 13px; padding: 6px 12px; border-radius: 8px; cursor: pointer;">
+                      <span class="material-symbols-outlined" style="font-size: 16px;">arrow_back</span>
+                      <span>Back</span>
+                    </button>
+                    <div id="bookingStep2Summary" style="font-size: 12px; font-weight: 600; color: #1e293b; background: rgba(255,255,255,0.75); padding: 6px 10px; border-radius: 8px; text-align: right; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></div>
+                  </div>
+
+                  <div class="booking-contact-inputs">
+                    <div class="input-group full-width" style="margin-top: 2px;">
+                      <label for="guestName">Your Full Name</label>
+                      <input type="text" id="guestName" placeholder="May We Know Your Name?" required class="highlight-input" />
+                    </div>
+                    <div class="input-group full-width">
+                      <label for="guestPhone">WhatsApp Number</label>
+                      <input type="tel" id="guestPhone" placeholder="Enter your WhatsApp number" pattern="^\+?[0-9]{10,15}$" title="Please enter a valid phone number (10-15 digits), optionally starting with +" required class="highlight-input" />
+                    </div>
+                    <div class="input-group full-width">
+                      <label for="promoCode">Promo Code</label>
+                      <div style="display: flex; gap: 8px;">
+                        <input type="text" id="promoCode" placeholder="Enter Promo Code (Optional)" style="flex: 1; text-transform: uppercase;" oninput="this.value = this.value.toUpperCase()" />
+                        <button id="applyPromoBtn" class="btn-primary" type="button" style="padding: 0 16px; font-size: 14px; border-radius: 8px; width: auto; margin: 0; min-width: 80px;">Apply</button>
+                      </div>
                     </div>
                   </div>
-                  <div style="border-top: 1px dashed #cbd5e1; margin: 8px 0; padding-top: 8px; display: flex; justify-content: space-between; align-items: center;">
-                    <span style="font-weight: 600; font-size: 16px;">Total Amount</span>
-                    <span style="font-weight: 700; font-size: 20px; color: var(--color-accent);" id="priceTotalAmount">₹0</span>
+
+                  <div class="booking-note-container">
+                    <label for="bookingNote" class="booking-note-label">Request Note (Optional)</label>
+                    <textarea id="bookingNote" class="booking-note-input" placeholder="Any special requests? (Optional)"></textarea>
                   </div>
-                </div>
-                
-                <button class="btn-primary btn-book" id="whatsappBookBtn" disabled style="width: 100%; margin-top: 16px;">
-                  <span>Request Booking</span>
-                </button>
-                <div class="calendar-rules" style="color:var(--muted); font-weight:500; text-align:center; margin-top:16px; font-size:13px;">
-                  Check-in: 2 PM &nbsp;|&nbsp; Check-out: 10 AM (Late checkout is chargeable subject to availability)
+
+                  <div id="priceSummaryContainer" style="display: none; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 16px;">
+                    <div id="priceBreakdownList" style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px;">
+                      <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="color: var(--color-text-muted); font-size: 14px;" id="priceBreakdownText">0 Nights</span>
+                        <span style="color: var(--color-text-primary); font-size: 15px; font-weight: 500;" id="priceBreakdownAmount">₹0</span>
+                      </div>
+                    </div>
+                    <div style="border-top: 1px dashed #cbd5e1; margin: 8px 0; padding-top: 8px; display: flex; justify-content: space-between; align-items: center;">
+                      <span style="font-weight: 600; font-size: 16px;">Total Amount</span>
+                      <span style="font-weight: 700; font-size: 20px; color: var(--color-accent);" id="priceTotalAmount">₹0</span>
+                    </div>
+                  </div>
+
+                  <button class="btn-primary btn-book" id="whatsappBookBtn" disabled style="width: 100%; margin-top: 10px;">
+                    <span>Submit</span>
+                  </button>
+                  <div class="calendar-rules" style="color:var(--muted); font-weight:500; text-align:center; margin-top:12px; font-size:13px;">
+                    Check-in: 2 PM &nbsp;|&nbsp; Check-out: 10 AM (Late checkout is chargeable subject to availability)
+                  </div>
                 </div>
               </div>
             </div>
