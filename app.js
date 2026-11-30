@@ -119,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <span class="stay-popup-badge">VolGO Stay</span>
             <h4>${esc(homestay.name)}</h4>
             <p>${esc(homestay.location)}</p>
-            <a href="https://www.google.com/maps/search/?api=1&query=${lat},${lng}" target="_blank" rel="noopener noreferrer" style="color: #9a3412; font-weight: 600; font-size: 11px; text-decoration: underline;">Open in Google Maps ↗</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=${lat},${lng}" target="_blank" rel="noopener noreferrer" style="color: #ffc800; font-weight: 600; font-size: 11px; text-decoration: underline;">Open in Google Maps ↗</a>
           </div>
         `;
 
@@ -710,7 +710,7 @@ document.addEventListener('DOMContentLoaded', () => {
         type: 'line',
         source: 'stay-walk-route',
         paint: {
-          'line-color': '#ea580c',
+          'line-color': '#ffc800',
           'line-width': 8,
           'line-opacity': 0.35,
           'line-blur': 4
@@ -854,7 +854,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="gm-areas-section">
         <div class="gm-areas-head">
           <div class="gm-areas-title">
-            <span class="material-symbols-outlined" style="font-size:18px;color:#ea580c;">explore</span>
+            <span class="material-symbols-outlined" style="font-size:18px;color:#ffc800;">explore</span>
             <span>Nearby Areas & Proximity Guidelines</span>
           </div>
           <span class="gm-areas-count">${places.length} Key Spots</span>

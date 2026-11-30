@@ -197,7 +197,7 @@ body {
 }
 
 .left h1 .accent {
-  background: linear-gradient(135deg, #fbbf24 0%, #ea580c 100%);
+  background: linear-gradient(135deg, #fbbf24 0%, #ffc800 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -227,7 +227,7 @@ body {
   background: rgba(253, 246, 238, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(196, 71, 46, 0.15);
+  border-bottom: 1px solid rgba(255, 200, 0, 0.15);
   box-shadow: 0 4px 20px rgba(30, 20, 10, 0.08);
 }
 
@@ -511,7 +511,7 @@ body {
 }
 
 .nav-tab.active {
-  color: #ea580c;
+  color: #ffc800;
   background: #ffffff;
 }
 
@@ -523,7 +523,7 @@ body {
   bottom: -1px;
   height: 3px;
   border-radius: 3px;
-  background: #ea580c;
+  background: #ffc800;
 }
 
 /* Scrollable Content */
@@ -1109,7 +1109,7 @@ body {
 
 .calendar-day.in-range {
   background: #fef3c7 !important;
-  color: #9a3412 !important;
+  color: #ffc800 !important;
   border-radius: 0;
 }
 
@@ -1327,9 +1327,9 @@ body {
 }
 
 .guest-btn:hover:not(:disabled) {
-  background: #ea580c;
+  background: #ffc800;
   color: #ffffff;
-  border-color: #ea580c;
+  border-color: #ffc800;
 }
 
 .guest-btn:disabled {
@@ -1372,7 +1372,7 @@ body {
 .input-group input.highlight-input:focus {
   background: #ffffff;
   border-color: var(--color-accent);
-  box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.15);
+  box-shadow: 0 0 0 4px rgba(255, 200, 0, 0.15);
 }
 
 .input-group input {
@@ -1392,7 +1392,7 @@ body {
 .input-group input:focus {
   border-color: var(--color-accent);
   background: #ffffff;
-  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.15);
+  box-shadow: 0 0 0 3px rgba(255, 200, 0, 0.15);
 }
 
 .booking-note-container {
@@ -1429,7 +1429,7 @@ body {
 .booking-note-input:focus {
   border-color: var(--color-accent);
   background: #ffffff;
-  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.15);
+  box-shadow: 0 0 0 3px rgba(255, 200, 0, 0.15);
 }
 
 .booking-notice {
@@ -1546,7 +1546,7 @@ a.contact-value:hover {
 
 .map-style-btn.active {
   background: #ffffff;
-  color: #9a3412;
+  color: #ffc800;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
 
@@ -1556,7 +1556,7 @@ a.contact-value:hover {
   gap: 6px;
   font-size: 12px;
   font-weight: 600;
-  color: #9a3412;
+  color: #ffc800;
   background: #fff4ec;
   border: 1px solid #fed7c3;
   padding: 5px 14px;
@@ -1567,7 +1567,7 @@ a.contact-value:hover {
 
 .stay-directions-btn:hover {
   background: #fef3c7;
-  color: #9a3412;
+  color: #ffc800;
   border-color: #fcd34d;
   transform: translateY(-1px);
 }
@@ -1577,7 +1577,7 @@ a.contact-value:hover {
   cursor: pointer;
   width: 36px;
   height: 36px;
-  background: linear-gradient(135deg, #c2410c, #9a3412);
+  background: linear-gradient(135deg, #ffc800, #ffc800);
   border: 2px solid #ffffff;
   border-radius: 50% 50% 50% 0;
   transform: rotate(-45deg);
@@ -1630,7 +1630,7 @@ a.contact-value:hover {
   display: inline-block;
   padding: 2px 8px;
   background: #fff4ec;
-  color: #9a3412;
+  color: #ffc800;
   border-radius: 999px;
   font-size: 10px;
   font-weight: 700;
@@ -2328,8 +2328,8 @@ a.contact-value:hover {
 }
 
 .pondicherry-beach-map-card:hover {
-  border-color: rgba(194, 65, 12, 0.35);
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.1), 0 0 20px rgba(194, 65, 12, 0.08);
+  border-color: rgba(255, 200, 0, 0.35);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.1), 0 0 20px rgba(255, 200, 0, 0.08);
 }
 
 .p-map-header {
@@ -2375,7 +2375,7 @@ a.contact-value:hover {
   gap: 4px;
   font-size: 11px;
   font-weight: 600;
-  color: #9a3412;
+  color: #ffc800;
   text-decoration: none;
   background: #fff4ec;
   border: 1px solid #fed7c3;
@@ -2674,14 +2674,14 @@ a.contact-value:hover {
   background: #fffbf7;
   border-color: #fdba74;
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.08);
+  box-shadow: 0 4px 12px rgba(255, 200, 0, 0.08);
 }
 
 .overview-area-btn.active {
   background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
-  border-color: #ea580c;
-  color: #9a3412;
-  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.18);
+  border-color: #ffc800;
+  color: #ffc800;
+  box-shadow: 0 4px 14px rgba(255, 200, 0, 0.18);
 }
 
 .overview-area-btn .btn-area-name {
@@ -2697,7 +2697,7 @@ a.contact-value:hover {
 }
 
 .overview-area-btn.active .btn-area-meta {
-  color: #c2410c;
+  color: #ffc800;
   font-weight: 600;
 }
 
@@ -2753,7 +2753,7 @@ a.contact-value:hover {
 .pondicherry-location-card.open {
   border-color: var(--color-accent);
   background: #ffffff;
-  box-shadow: 0 4px 16px rgba(194, 65, 12, 0.12);
+  box-shadow: 0 4px 16px rgba(255, 200, 0, 0.12);
 }
 
 /* Header button: The City bar */
@@ -2811,7 +2811,7 @@ a.contact-value:hover {
   padding: 2px 7px;
   border-radius: 10px;
   background: #fff4ec;
-  color: #9a3412;
+  color: #ffc800;
   border: 1px solid #fed7c3;
 }
 
@@ -2824,7 +2824,7 @@ a.contact-value:hover {
 }
 
 .p-stay-name {
-  color: #9a3412;
+  color: #ffc800;
   font-weight: 600;
 }
 
@@ -2940,9 +2940,9 @@ a.contact-value:hover {
 
 .p-stay-item.active {
   background: linear-gradient(135deg, #fffbf7 0%, #fff7ed 100%);
-  border-color: #ea580c;
-  border-left: 5px solid #ea580c;
-  box-shadow: 0 8px 24px rgba(234, 88, 12, 0.12);
+  border-color: #ffc800;
+  border-left: 5px solid #ffc800;
+  box-shadow: 0 8px 24px rgba(255, 200, 0, 0.12);
 }
 
 .p-stay-thumb {
@@ -2985,7 +2985,7 @@ a.contact-value:hover {
 }
 
 .p-stay-item.active .p-stay-title {
-  color: #9a3412;
+  color: #ffc800;
 }
 
 .p-stay-badge {
@@ -3001,7 +3001,7 @@ a.contact-value:hover {
 
 .p-stay-badge.dummy-badge {
   background: #ffedd5;
-  color: #c2410c;
+  color: #ffc800;
 }
 
 .p-stay-item.active .p-stay-badge {
@@ -3032,7 +3032,7 @@ a.contact-value:hover {
 }
 
 .p-stay-item.active .p-stay-price-line .p-price {
-  color: #9a3412;
+  color: #ffc800;
 }
 
 .p-stay-radio {
@@ -3372,13 +3372,13 @@ a.contact-value:hover {
 }
 
 .ctrl-btn:hover {
-  background: rgba(194, 65, 12, 0.95);
+  background: rgba(255, 200, 0, 0.95);
   border-color: #ffffff;
   transform: translateY(-1px);
 }
 
 .ctrl-btn.active {
-  background: #c2410c;
+  background: #ffc800;
   border-color: #ffffff;
 }
 
@@ -3421,9 +3421,9 @@ a.contact-value:hover {
   }
 
   .mobile-map-lock-badge.active {
-    background: #ea580c !important;
+    background: #ffc800 !important;
     border-color: #ffffff !important;
-    box-shadow: 0 4px 18px rgba(234, 88, 12, 0.5) !important;
+    box-shadow: 0 4px 18px rgba(255, 200, 0, 0.5) !important;
   }
 
   .mobile-map-lock-badge.flash {
@@ -3542,9 +3542,9 @@ body.map-fullscreen-active #floatingWhatsappBtn {
 }
 
 .mf-dock-card.active {
-  background: #ea580c;
+  background: #ffc800;
   border-color: #fdba74;
-  box-shadow: 0 4px 16px rgba(234, 88, 12, 0.5);
+  box-shadow: 0 4px 16px rgba(255, 200, 0, 0.5);
 }
 
 .mf-dock-card img {
@@ -3668,15 +3668,15 @@ body.map-fullscreen-active #floatingWhatsappBtn {
 }
 
 .stays-map-frame.is-fullscreen #btn3dToggle:hover {
-  background: rgba(234, 88, 12, 0.95);
+  background: rgba(255, 200, 0, 0.95);
   border-color: #ffffff;
 }
 
 .stays-map-frame.is-fullscreen #btn3dToggle.active {
-  background: linear-gradient(135deg, #ea580c, #c2410c) !important;
+  background: linear-gradient(135deg, #ffc800, #ffc800) !important;
   border-color: #fdba74 !important;
   color: #ffffff !important;
-  box-shadow: 0 0 18px rgba(234, 88, 12, 0.65) !important;
+  box-shadow: 0 0 18px rgba(255, 200, 0, 0.65) !important;
 }
 
 /* Zoom in / out micro-buttons in Fullscreen */
@@ -3695,21 +3695,21 @@ body.map-fullscreen-active #floatingWhatsappBtn {
 }
 
 .stays-map-frame.is-fullscreen .ctrl-btn-icon:hover {
-  background: rgba(234, 88, 12, 0.95) !important;
+  background: rgba(255, 200, 0, 0.95) !important;
   border-color: #ffffff !important;
 }
 
 /* Exit Full View Button in Fullscreen */
 .stays-map-frame.is-fullscreen #btnResetView {
   padding: 8px 16px !important;
-  background: rgba(234, 88, 12, 0.95) !important;
+  background: rgba(255, 200, 0, 0.95) !important;
   border: 1.5px solid #ffffff !important;
   color: #ffffff !important;
-  box-shadow: 0 4px 16px rgba(234, 88, 12, 0.45) !important;
+  box-shadow: 0 4px 16px rgba(255, 200, 0, 0.45) !important;
 }
 
 .stays-map-frame.is-fullscreen #btnResetView:hover {
-  background: #c2410c !important;
+  background: #ffc800 !important;
 }
 
 /* Guideline Bar in Fullscreen - Positioned cleanly at top-left */
@@ -3803,7 +3803,7 @@ body.map-fullscreen-active #floatingWhatsappBtn {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: #c2410c;
+  color: #ffc800;
   background: rgba(255, 237, 213, 0.85);
   padding: 2px 7px;
   border-radius: 999px;
@@ -3823,7 +3823,7 @@ body.map-fullscreen-active #floatingWhatsappBtn {
 .popup-price {
   font-size: 13px;
   font-weight: 700;
-  color: #c2410c;
+  color: #ffc800;
 }
 
 .popup-price-sub {
@@ -3879,15 +3879,15 @@ body.map-fullscreen-active #floatingWhatsappBtn {
 
 .popup-place-row:hover {
   background: rgba(255, 255, 255, 0.95);
-  border-color: rgba(234, 88, 12, 0.45);
+  border-color: rgba(255, 200, 0, 0.45);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.14);
+  box-shadow: 0 4px 12px rgba(255, 200, 0, 0.14);
 }
 
 .popup-place-row.active {
   background: rgba(255, 247, 237, 0.95);
-  border-color: #ea580c;
-  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.18);
+  border-color: #ffc800;
+  box-shadow: 0 4px 14px rgba(255, 200, 0, 0.18);
 }
 
 .p-left {
@@ -3934,7 +3934,7 @@ body.map-fullscreen-active #floatingWhatsappBtn {
 .p-km {
   font-size: 11px;
   font-weight: 800;
-  color: #c2410c;
+  color: #ffc800;
   letter-spacing: -0.2px;
 }
 
@@ -3951,8 +3951,8 @@ body.map-fullscreen-active #floatingWhatsappBtn {
   width: 22px;
   height: 22px;
   border-radius: 6px;
-  background: rgba(234, 88, 12, 0.08);
-  color: #c2410c;
+  background: rgba(255, 200, 0, 0.08);
+  color: #ffc800;
   text-decoration: none;
   font-size: 11px;
   font-weight: 700;
@@ -3961,7 +3961,7 @@ body.map-fullscreen-active #floatingWhatsappBtn {
 }
 
 .p-map-redir:hover {
-  background: #ea580c;
+  background: #ffc800;
   color: #ffffff;
 }
 
@@ -3979,9 +3979,9 @@ body.map-fullscreen-active #floatingWhatsappBtn {
   gap: 6px;
   padding: 7px 12px;
   background: rgba(255, 255, 255, 0.85);
-  border: 1px solid rgba(234, 88, 12, 0.35);
+  border: 1px solid rgba(255, 200, 0, 0.35);
   border-radius: 9px;
-  color: #c2410c;
+  color: #ffc800;
   font-size: 11.5px;
   font-weight: 700;
   text-decoration: none;
@@ -3991,29 +3991,29 @@ body.map-fullscreen-active #floatingWhatsappBtn {
 
 .popup-gmaps-btn:hover {
   background: #fff7ed;
-  border-color: #ea580c;
-  color: #9a3412;
-  box-shadow: 0 3px 10px rgba(234, 88, 12, 0.15);
+  border-color: #ffc800;
+  color: #ffc800;
+  box-shadow: 0 3px 10px rgba(255, 200, 0, 0.15);
 }
 
 .popup-book-btn {
   width: 100%;
   padding: 8px 12px;
-  background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+  background: linear-gradient(135deg, #ffc800 0%, #ffc800 100%);
   color: #ffffff;
   border: none;
   border-radius: 9px;
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(194, 65, 12, 0.35);
+  box-shadow: 0 4px 14px rgba(255, 200, 0, 0.35);
   transition: all 0.18s ease;
 }
 
 .popup-book-btn:hover {
   filter: brightness(1.08);
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(194, 65, 12, 0.45);
+  box-shadow: 0 6px 18px rgba(255, 200, 0, 0.45);
 }
 
 /* ===== Large Ultra-Glossy Movable Glass Modal ===== */
@@ -4054,7 +4054,7 @@ body.map-fullscreen-active #floatingWhatsappBtn {
     inset 0 2px 4px rgba(255, 255, 255, 0.95),
     inset 0 -2px 4px rgba(255, 255, 255, 0.35),
     0 24px 64px rgba(15, 23, 42, 0.32),
-    0 0 35px rgba(234, 88, 12, 0.18);
+    0 0 35px rgba(255, 200, 0, 0.18);
   padding: 20px 24px;
   font-family: var(--font-sans);
   color: #0f172a;
@@ -4066,7 +4066,7 @@ body.map-fullscreen-active #floatingWhatsappBtn {
   box-shadow:
     inset 0 2px 4px rgba(255, 255, 255, 0.95),
     0 36px 90px rgba(15, 23, 42, 0.45),
-    0 0 45px rgba(234, 88, 12, 0.3);
+    0 0 45px rgba(255, 200, 0, 0.3);
   cursor: grabbing !important;
 }
 
@@ -4111,7 +4111,7 @@ body.map-fullscreen-active #floatingWhatsappBtn {
     inset 0 2px 4px rgba(255, 255, 255, 0.95),
     inset 0 -2px 4px rgba(255, 255, 255, 0.35),
     0 24px 60px rgba(15, 23, 42, 0.35),
-    0 0 35px rgba(234, 88, 12, 0.2);
+    0 0 35px rgba(255, 200, 0, 0.2);
 }
 
 @media (max-width: 768px) {
@@ -4226,7 +4226,7 @@ body.map-fullscreen-active #floatingWhatsappBtn {
 .stay-glass-modal-box.is-dragging .glass-drag-bar {
   cursor: grabbing;
   background: #ffffff;
-  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.2);
+  box-shadow: 0 4px 14px rgba(255, 200, 0, 0.2);
 }
 
 .drag-grip-dots {
@@ -4268,11 +4268,11 @@ body.map-fullscreen-active #floatingWhatsappBtn {
 }
 
 .glass-modal-close:hover {
-  background: #ea580c;
+  background: #ffc800;
   color: #ffffff;
-  border-color: #ea580c;
+  border-color: #ffc800;
   transform: scale(1.1);
-  box-shadow: 0 6px 20px rgba(234, 88, 12, 0.4);
+  box-shadow: 0 6px 20px rgba(255, 200, 0, 0.4);
 }
 
 /* Header inside Modal */
@@ -4312,7 +4312,7 @@ body.map-fullscreen-active #floatingWhatsappBtn {
   left: 6px;
   font-size: 10px;
   font-weight: 700;
-  color: #9a3412;
+  color: #ffc800;
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(6px);
   padding: 2px 7px;
@@ -4346,7 +4346,7 @@ body.map-fullscreen-active #floatingWhatsappBtn {
 .gm-stay-price {
   font-size: 19px;
   font-weight: 800;
-  color: #c2410c;
+  color: #ffc800;
   white-space: nowrap;
 }
 
@@ -4405,7 +4405,7 @@ body.map-fullscreen-active #floatingWhatsappBtn {
 .gm-areas-count {
   font-size: 11px;
   font-weight: 700;
-  color: #ea580c;
+  color: #ffc800;
   background: rgba(255, 237, 213, 0.9);
   padding: 2px 8px;
   border-radius: 999px;
@@ -4476,15 +4476,15 @@ body.map-fullscreen-active #floatingWhatsappBtn {
 
 .gm-area-card:hover {
   background: rgba(255, 255, 255, 0.95);
-  border-color: rgba(234, 88, 12, 0.5);
+  border-color: rgba(255, 200, 0, 0.5);
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(234, 88, 12, 0.15);
+  box-shadow: 0 8px 20px rgba(255, 200, 0, 0.15);
 }
 
 .gm-area-card.active {
   background: rgba(255, 247, 237, 0.96);
-  border-color: #ea580c;
-  box-shadow: 0 8px 24px rgba(234, 88, 12, 0.22), 0 0 0 1px #ea580c inset;
+  border-color: #ffc800;
+  box-shadow: 0 8px 24px rgba(255, 200, 0, 0.22), 0 0 0 1px #ffc800 inset;
 }
 
 .gm-card-icon {
@@ -4535,7 +4535,7 @@ body.map-fullscreen-active #floatingWhatsappBtn {
   gap: 5px;
   font-size: 10px;
   font-weight: 700;
-  color: #c2410c;
+  color: #ffc800;
   margin-top: 4px;
 }
 
@@ -4543,7 +4543,7 @@ body.map-fullscreen-active #floatingWhatsappBtn {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #ea580c;
+  background: #ffc800;
   animation: pulseDot 1.4s infinite;
 }
 
@@ -4602,9 +4602,9 @@ body.map-fullscreen-active #floatingWhatsappBtn {
   gap: 7px;
   padding: 11px 16px;
   background: rgba(255, 255, 255, 0.9);
-  border: 1.5px solid rgba(234, 88, 12, 0.4);
+  border: 1.5px solid rgba(255, 200, 0, 0.4);
   border-radius: 12px;
-  color: #c2410c;
+  color: #ffc800;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
@@ -4614,8 +4614,8 @@ body.map-fullscreen-active #floatingWhatsappBtn {
 
 .gm-btn-view-map:hover {
   background: #fff7ed;
-  border-color: #ea580c;
-  color: #9a3412;
+  border-color: #ffc800;
+  color: #ffc800;
   transform: translateY(-1px);
 }
 
@@ -4652,21 +4652,21 @@ body.map-fullscreen-active #floatingWhatsappBtn {
   justify-content: center;
   gap: 7px;
   padding: 11px 18px;
-  background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+  background: linear-gradient(135deg, #ffc800 0%, #ffc800 100%);
   border: none;
   border-radius: 12px;
   color: #ffffff;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(194, 65, 12, 0.35);
+  box-shadow: 0 4px 14px rgba(255, 200, 0, 0.35);
   transition: all 0.18s ease;
 }
 
 .gm-btn-book:hover {
   filter: brightness(1.08);
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(194, 65, 12, 0.45);
+  box-shadow: 0 6px 18px rgba(255, 200, 0, 0.45);
 }
 
 /* Map Guideline Floating Bar - Stays fixed at top-left once user clicks */
@@ -4731,7 +4731,7 @@ body.map-fullscreen-active #floatingWhatsappBtn {
 
 .mgb-btn {
   padding: 4px 10px;
-  background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+  background: linear-gradient(135deg, #ffc800 0%, #ffc800 100%);
   color: #ffffff;
   border: none;
   border-radius: 999px;
@@ -4848,7 +4848,7 @@ body.map-fullscreen-active #floatingWhatsappBtn {
 .node-3d:hover .card-3d-photo {
   background: #ffffff;
   border-color: var(--color-accent);
-  box-shadow: 0 10px 28px rgba(194, 65, 12, 0.3);
+  box-shadow: 0 10px 28px rgba(255, 200, 0, 0.3);
 }
 
 .node-3d.active .card-3d-name {
@@ -4943,7 +4943,7 @@ body.map-fullscreen-active #floatingWhatsappBtn {
 }
 
 .legend .dot.red {
-  background: #c2410c;
+  background: #ffc800;
 }
 
 .legend .dot.olive {
@@ -5469,7 +5469,7 @@ body.map-fullscreen-active #floatingWhatsappBtn {
 
 /* Calendar: nights closed by the weekend rule, and check-out-only days */
 .calendar-day.unavailable.restricted {
-  background: repeating-linear-gradient(135deg, transparent 0 4px, rgba(194, 65, 12, 0.08) 4px 8px);
+  background: repeating-linear-gradient(135deg, transparent 0 4px, rgba(255, 200, 0, 0.08) 4px 8px);
   text-decoration: none;
   cursor: help;
 }
@@ -5575,7 +5575,7 @@ body.festive-christmas .brand-product::after {
 }
 
 body.festive-diwali {
-  --color-accent: #c2410c;
+  --color-accent: #ffc800;
 }
 
 body.festive-diwali .site-header::after {
@@ -5599,7 +5599,7 @@ body.festive-pongal .brand-product::after {
 }
 
 body.festive-newyear .site-header::after {
-  background: linear-gradient(90deg, #c2410c, #db2777, #7c3aed, #0ea5e9);
+  background: linear-gradient(90deg, #ffc800, #db2777, #7c3aed, #0ea5e9);
 }
 
 body.festive-newyear .brand-product::after {
@@ -5801,15 +5801,15 @@ body.icons-missing .material-symbols-outlined {
 .popup-place-btn:hover {
   background: #fed7aa;
   border-color: #f97316;
-  color: #9a3412;
+  color: #ffc800;
 }
 
 .popup-place-btn.active {
-  background: #ea580c;
-  border-color: #c2410c;
+  background: #ffc800;
+  border-color: #ffc800;
   color: #ffffff;
   font-weight: 700;
-  box-shadow: 0 2px 6px rgba(234, 88, 12, 0.35);
+  box-shadow: 0 2px 6px rgba(255, 200, 0, 0.35);
 }
 
 /* ==========================================================================
@@ -6030,7 +6030,7 @@ h3 {
 .booking-rates-banner {
   background: rgba(255, 247, 237, 0.9) !important;
   border-color: #fed7aa !important;
-  color: #9a3412 !important;
+  color: #ffc800 !important;
 }
 
 #bookingRatesDisplay {
@@ -6039,7 +6039,7 @@ h3 {
 }
 
 #bookingRatesDisplay span {
-  color: #ea580c !important;
+  color: #ffc800 !important;
 }
 
 /* Top Navigation Bar: Solid Crisp White Header */
@@ -6067,7 +6067,7 @@ h3 {
 .stay-chip.active {
   border-color: var(--red) !important;
   background: #fff8f1 !important;
-  box-shadow: 0 6px 18px rgba(196, 71, 46, 0.22) !important;
+  box-shadow: 0 6px 18px rgba(255, 200, 0, 0.22) !important;
 }
 
 /* Map frame & controls */
@@ -6309,9 +6309,9 @@ h3 {
 }
 
 .stay-card.selected {
-  border-color: #ea580c;
+  border-color: #ffc800;
   background: #ffffff;
-  box-shadow: 0 6px 20px rgba(234, 88, 12, 0.28);
+  box-shadow: 0 6px 20px rgba(255, 200, 0, 0.28);
 }
 
 .stay-card .thumb {
@@ -6333,7 +6333,7 @@ h3 {
 
 .stay-card span {
   font-size: 13px;
-  color: #ea580c;
+  color: #ffc800;
   font-weight: 700;
 }
 
@@ -6363,7 +6363,7 @@ h3 {
   background: var(--red);
   color: #fff;
   border-color: var(--red);
-  box-shadow: 0 8px 20px rgba(196, 71, 46, 0.35);
+  box-shadow: 0 8px 20px rgba(255, 200, 0, 0.35);
 }
 
 .pill.ghost-red {
@@ -6395,7 +6395,7 @@ h3 {
 .stay-map-pin:hover,
 .stay-map-pin.hot {
   transform: scale(1.08);
-  box-shadow: 0 10px 28px rgba(196, 71, 46, 0.38);
+  box-shadow: 0 10px 28px rgba(255, 200, 0, 0.38);
 }
 
 .stay-map-pin .stay-pin-ic {
@@ -6509,7 +6509,7 @@ h3 {
 .dest-sub {
   font-size: 10px;
   font-weight: 700;
-  color: #ea580c;
+  color: #ffc800;
 }
 
 .dest-pin-base {
