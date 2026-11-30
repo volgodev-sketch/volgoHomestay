@@ -5878,3 +5878,4 @@ body, button, input, textarea, select {
   color: #0f172a !important;
   background: rgba(255, 255, 255, 0.75) !important;
 }
+.calendar-modal-box .calendar-legend { display: none !important; }
