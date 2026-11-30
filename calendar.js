@@ -91,7 +91,7 @@ class HomestayCalendar {
           </button>
         </div>
 
-        <div class="calendar-legend-bar">
+        <div class="calendar-legend-bar" style="display: none;">
           <span class="cal-legend-item"><span class="cal-legend-dot cal-dot-avail"></span> Available</span>
           <span class="cal-legend-item"><span class="cal-legend-dot cal-dot-booked"></span> Booked</span>
           <span class="cal-legend-item cal-legend-restricted" style="display: none;"><span class="cal-legend-dot cal-dot-restricted"></span> Villa Only</span>
