@@ -5882,3 +5882,6 @@ body, button, input, textarea, select {
   background: rgba(255, 255, 255, 0.75) !important;
 }
 .calendar-modal-box .calendar-legend { display: none !important; }
+
+.booking-form-title { display: none !important; }
+.card-content-wrapper { padding-top: 10px !important; }
