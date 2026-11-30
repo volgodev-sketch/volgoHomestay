@@ -5810,51 +5810,71 @@ body, button, input, textarea, select {
   }
 }
 
-/* ===== Dark GlassyUI Calendar Modal ===== */
+/* ===== White Glossy GlassyUI Calendar Modal ===== */
 .calendar-modal-box {
-  background-color: rgba(15, 23, 42, 0.78) !important;
+  background-color: rgba(255, 255, 255, 0.78) !important;
   background-image:
-    radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.08), transparent 65%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 45%) !important;
+    radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.45), transparent 65%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3), transparent 45%) !important;
   -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
   backdrop-filter: blur(20px) saturate(180%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
   box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.55),
-    inset 0 1px 1px rgba(255, 255, 255, 0.22) !important;
-  color: #f8fafc !important;
+    0 24px 60px rgba(15, 23, 42, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9) !important;
+  color: #0f172a !important;
 }
 .calendar-modal-inner {
   background: transparent !important;
-  color: #f8fafc !important;
+  color: #0f172a !important;
 }
 .calendar-modal-box .calendar-month-year {
-  color: #f8fafc !important;
+  color: #0f172a !important;
+  font-weight: 700 !important;
 }
 .calendar-modal-box .calendar-weekdays {
-  color: #94a3b8 !important;
+  color: #475569 !important;
 }
 .calendar-modal-box .calendar-header button {
-  background: rgba(255, 255, 255, 0.1) !important;
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
-  color: #f8fafc !important;
+  background: rgba(255, 255, 255, 0.75) !important;
+  border: 1px solid rgba(15, 23, 42, 0.15) !important;
+  color: #0f172a !important;
 }
 .calendar-modal-box .calendar-header button:hover {
-  background: rgba(255, 255, 255, 0.2) !important;
-  color: #ffc800 !important;
+  background: #ffffff !important;
+  color: #0f172a !important;
 }
 .calendar-modal-box .calendar-day.available {
-  color: #f8fafc !important;
+  color: #0f172a !important;
+  font-weight: 700 !important;
+}
+.calendar-modal-box .calendar-day.available .cal-day-num {
+  font-weight: 700 !important;
 }
 .calendar-modal-box .calendar-day.available:hover {
-  background: rgba(255, 255, 255, 0.14) !important;
-  color: #ffc800 !important;
+  background: rgba(255, 200, 0, 0.25) !important;
+  color: #0f172a !important;
+}
+.calendar-modal-box .calendar-day.selected-start,
+.calendar-modal-box .calendar-day.selected-end {
+  background: #ffc800 !important;
+  color: #0f172a !important;
+  border-radius: 8px !important;
+}
+.calendar-modal-box .calendar-day.selected-start .cal-day-price,
+.calendar-modal-box .calendar-day.selected-end .cal-day-price {
+  color: #0f172a !important;
+}
+.calendar-modal-box .calendar-day.in-range {
+  background: rgba(255, 200, 0, 0.28) !important;
+  color: #0f172a !important;
+  border-radius: 8px !important;
 }
 .calendar-modal-box .calendar-day.unavailable,
 .calendar-modal-box .calendar-day.empty-day {
-  color: rgba(148, 163, 184, 0.4) !important;
+  color: rgba(100, 116, 139, 0.45) !important;
 }
 .calendar-modal-box .modal-close-btn {
-  color: #f8fafc !important;
-  background: rgba(255, 255, 255, 0.1) !important;
+  color: #0f172a !important;
+  background: rgba(255, 255, 255, 0.75) !important;
 }
