@@ -6856,39 +6856,36 @@ h3 {
   text-overflow: ellipsis;
 }
 
-@media (max-width: 900px) {
-  .hero-pane {
-    gap: 10px !important;
+@media (max-width: 768px) {
+  .stays-map-frame {
+    min-height: 390px !important;
   }
 
   .map-weather-pill {
-    position: static;
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    padding: 10px 14px;
-    gap: 12px;
-    border-radius: 16px;
+    bottom: 34px;
+    left: 10px;
+    padding: 6px 11px 6px 9px;
+    gap: 8px;
+    border-radius: 14px;
+    max-width: calc(100% - 20px);
   }
-}
 
-@media (max-width: 768px) {
   .map-weather-pill .weather-clipart,
   .map-weather-pill .weather-clipart svg {
-    width: 38px;
-    height: 38px;
+    width: 30px;
+    height: 30px;
   }
 
   .map-weather-pill .weather-temp {
-    font-size: 17px;
+    font-size: 14.5px;
   }
 
   .map-weather-pill .weather-cond {
-    font-size: 13px;
+    font-size: 11.5px;
   }
 
   .map-weather-pill .weather-meta {
-    font-size: 11.5px;
+    font-size: 10.5px;
   }
 }
 
