@@ -2050,6 +2050,32 @@ document.addEventListener('DOMContentLoaded', () => {
         toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       };
 
+      const citySelect = document.getElementById('locationCitySelect');
+      if (citySelect) {
+        citySelect.addEventListener('change', () => {
+          const city = citySelect.value || 'Pondicherry';
+          const panelTitle = document.getElementById('staysPanelCityTitle');
+          const stayNameHeader = document.getElementById('selectedStayHeaderName');
+          const stayAreaHeader = document.getElementById('selectedStayHeaderArea');
+          if (panelTitle) panelTitle.textContent = `Stays in ${city}:`;
+
+          if (city === 'Pondicherry') {
+            setupAreaSwitcher();
+            if (currentHomestay) updateAreaSwitcherActiveState(currentHomestay.id);
+            if (card && toggleBtn) {
+              card.classList.remove('open');
+              toggleBtn.setAttribute('aria-expanded', 'false');
+            }
+          } else {
+            if (pStaysList) {
+              pStaysList.innerHTML = `<div class="p-stay-empty">Stays in ${esc(city)} are coming soon! Select Pondicherry to book available stays.</div>`;
+            }
+            if (stayNameHeader) stayNameHeader.textContent = `${city} — Coming Soon`;
+            if (stayAreaHeader) stayAreaHeader.textContent = `No stays available in ${city} yet`;
+          }
+        });
+      }
+
       document.addEventListener('click', (e) => {
         if (!card.contains(e.target)) {
           card.classList.remove('open');
@@ -2131,7 +2157,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const headerWa = document.getElementById('headerWhatsapp');
     if (headerWa) headerWa.href = waHref;
 
-    // Reflect stay name in Location header
+    // Ensure Location dropdown reflects Pondicherry when a Pondicherry stay is loaded
+    const citySelect = document.getElementById('locationCitySelect');
+    if (citySelect && citySelect.value !== 'Pondicherry') {
+      citySelect.value = 'Pondicherry';
+      const panelTitle = document.getElementById('staysPanelCityTitle');
+      if (panelTitle) panelTitle.textContent = 'Stays in Pondicherry:';
+      setupAreaSwitcher();
+    }
+
+    // Reflect stay name in Stay header
     const stayNameHeader = document.getElementById('selectedStayHeaderName');
     const stayAreaHeader = document.getElementById('selectedStayHeaderArea');
     if (stayNameHeader) stayNameHeader.textContent = homestay.name;

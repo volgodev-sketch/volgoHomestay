@@ -267,10 +267,19 @@
               
               <div class="booking-action-bar" style="background: transparent; border: none; padding: 0;">
                 <div class="booking-contact-inputs">
+                  <div class="input-group full-width" style="grid-column: 1 / -1;">
+                    <label for="locationCitySelect">Location</label>
+                    <select id="locationCitySelect" class="location-city-select">
+                      <option value="Pondicherry" selected>Pondicherry</option>
+                      <option value="Chennai">Chennai</option>
+                      <option value="Madurai">Madurai</option>
+                    </select>
+                  </div>
+
                   <div class="input-group location-input-group full-width" style="grid-column: 1 / -1;">
-                    <label for="pondicherryToggleBtn">Location</label>
+                    <label for="pondicherryToggleBtn">Stay</label>
                     <div class="pondicherry-location-card" id="pondicherryLocationCard">
-                      <!-- Main Clickable Pondicherry Header -->
+                      <!-- Main Clickable Stay Header -->
                       <div class="pondicherry-header-btn" id="pondicherryToggleBtn" tabindex="0" role="button" aria-expanded="false" aria-controls="pondicherryStaysPanel">
                         <div class="p-header-left">
                           <span class="material-symbols-outlined p-pin-icon">location_on</span>
@@ -287,11 +296,11 @@
                         </div>
                       </div>
 
-                      <!-- Stays in Pondicherry that appear below on click -->
+                      <!-- Stays that appear below on click -->
                       <div class="pondicherry-stays-panel" id="pondicherryStaysPanel">
                         <div class="stays-panel-header">
                           <span class="material-symbols-outlined">hotel</span>
-                          <span>Stays in Pondicherry:</span>
+                          <span id="staysPanelCityTitle">Stays in Pondicherry:</span>
                         </div>
                         <div class="pondicherry-stays-list" id="pondicherryStaysList">
                           <!-- Populated dynamically via JS with label below -->
