@@ -6638,3 +6638,13 @@ h3 {
     margin: 0 auto !important;
   }
 }
+
+@media (min-width: 1025px) {
+  .details-pane {
+    padding-top: 80px !important;
+  }
+  .details-pane .glass-card {
+    height: 580px !important;
+    max-height: 580px !important;
+  }
+}
