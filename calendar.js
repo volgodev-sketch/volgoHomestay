@@ -102,7 +102,7 @@ class HomestayCalendar {
 
         <div class="calendar-grid"></div>
 
-        <div class="selection-summary">
+        <div class="selection-summary" style="display: none;">
           <div class="date-summary-box">
             <div class="summary-label">Check-in</div>
             <div class="summary-value checkin-val">Select date</div>
