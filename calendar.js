@@ -11,26 +11,27 @@ class HomestayCalendar {
     this.container = document.getElementById(containerId);
     if (!this.container) return;
 
-    this.bookedDates   = new Set(options.bookedDates || []);
+    this.bookedDates = new Set(options.bookedDates || []);
+    this.getDayPrice = options.getDayPrice || null;
     // Nights closed by a booking rule rather than a booking (e.g. Fri/Sat when
     // booking single rooms). Shown differently, with an explanation on hover.
     this.isRestricted = options.isRestricted || (() => false); // (dateStr) => boolean
     this.restrictedLabel = options.restrictedLabel || 'Not available for this booking';
-    this.onSelectionChange = options.onSelectionChange || (() => {});
+    this.onSelectionChange = options.onSelectionChange || (() => { });
 
     // Show current month
     const now = new Date();
-    this.viewYear   = now.getFullYear();
-    this.viewMonth  = now.getMonth();
+    this.viewYear = now.getFullYear();
+    this.viewMonth = now.getMonth();
     // Lock: cannot navigate before this month
-    this.minYear    = now.getFullYear();
-    this.minMonth   = now.getMonth();
+    this.minYear = now.getFullYear();
+    this.minMonth = now.getMonth();
 
-    this.checkIn   = null; // Date object
-    this.checkOut  = null; // Date object
+    this.checkIn = null; // Date object
+    this.checkOut = null; // Date object
     this.hoverDate = null; // Date object (for range preview)
-    this.adults    = 2;
-    this.children  = 0;
+    this.adults = 2;
+    this.children = 0;
     this.maxGuests = options.maxGuests || 6;
 
     this._build();
@@ -123,10 +124,10 @@ class HomestayCalendar {
 
   _drawGrid() {
     const label = this.container.querySelector('.calendar-month-year');
-    const grid  = this.container.querySelector('.calendar-grid');
+    const grid = this.container.querySelector('.calendar-grid');
 
-    const MONTHS = ['January','February','March','April','May','June',
-                    'July','August','September','October','November','December'];
+    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'];
 
     label.textContent = `${MONTHS[this.viewMonth]} ${this.viewYear}`;
     grid.innerHTML = '';
@@ -136,15 +137,15 @@ class HomestayCalendar {
       const atMin = this.viewYear === this.minYear && this.viewMonth === this.minMonth;
       this._btnPrev.disabled = atMin;
       this._btnPrev.style.opacity = atMin ? '0.25' : '1';
-      this._btnPrev.style.cursor  = atMin ? 'not-allowed' : 'pointer';
+      this._btnPrev.style.cursor = atMin ? 'not-allowed' : 'pointer';
     }
 
-    const today   = this._midnight(new Date());
+    const today = this._midnight(new Date());
     const firstWd = new Date(this.viewYear, this.viewMonth, 1).getDay();
-    const daysIn  = new Date(this.viewYear, this.viewMonth + 1, 0).getDate();
+    const daysIn = new Date(this.viewYear, this.viewMonth + 1, 0).getDate();
     const prevEnd = new Date(this.viewYear, this.viewMonth, 0).getDate();
 
-    const ciMs = this.checkIn  ? this.checkIn.getTime()  : null;
+    const ciMs = this.checkIn ? this.checkIn.getTime() : null;
     const coMs = this.checkOut ? this.checkOut.getTime() : null;
     const hvMs = this.hoverDate ? this.hoverDate.getTime() : null;
 
@@ -169,11 +170,11 @@ class HomestayCalendar {
 
     // Actual day cells
     for (let d = 1; d <= daysIn; d++) {
-      const date   = this._midnight(new Date(this.viewYear, this.viewMonth, d));
-      const ms     = date.getTime();
+      const date = this._midnight(new Date(this.viewYear, this.viewMonth, d));
+      const ms = date.getTime();
       const dateStr = this._fmt(date);
       // Disable past dates, today, and dates > 365 days in future
-      const isPast   = ms <= today.getTime();
+      const isPast = ms <= today.getTime();
       const isTooFar = ms > today.getTime() + (365 * 24 * 60 * 60 * 1000);
       const isBooked = this.bookedDates.has(dateStr);
       const isRestricted = !isBooked && this.isRestricted(dateStr);
@@ -181,9 +182,16 @@ class HomestayCalendar {
 
       const el = document.createElement('div');
       el.className = 'calendar-day';
-      el.textContent = d;
+      const dayPrice = (!isPast && !isTooFar && !isBooked && !isRestricted && typeof this.getDayPrice === 'function')
+        ? this.getDayPrice(dateStr)
+        : 0;
+      if (dayPrice > 0) {
+        el.innerHTML = `<span class="cal-day-num">${d}</span><span class="cal-day-price">${Number(dayPrice).toLocaleString('en-IN')}</span>`;
+      } else {
+        el.textContent = d;
+      }
       el.dataset.date = dateStr;
-      el.dataset.ms   = ms;
+      el.dataset.ms = ms;
 
       if (isCheckoutOnly) {
         // Booked/closed night, but fine as a check-out morning
@@ -210,8 +218,8 @@ class HomestayCalendar {
         el.classList.add('available');
 
         // Apply selection highlights
-        if (ciMs && ms === ciMs)  el.classList.add('selected-start');
-        if (coMs && ms === coMs)  el.classList.add('selected-end');
+        if (ciMs && ms === ciMs) el.classList.add('selected-start');
+        if (coMs && ms === coMs) el.classList.add('selected-end');
         if (ciMs && coMs && ms > ciMs && ms < coMs) el.classList.add('in-range');
         if (ciMs && !coMs) {
           if (hvMs && ms > ciMs && ms < hvMs) el.classList.add('hover-range');
@@ -229,7 +237,7 @@ class HomestayCalendar {
   _drawSummary() {
     const ci = this.container.querySelector('.checkin-val');
     const co = this.container.querySelector('.checkout-val');
-    if (ci) ci.textContent = this.checkIn  ? this._display(this.checkIn)  : 'Select date';
+    if (ci) ci.textContent = this.checkIn ? this._display(this.checkIn) : 'Select date';
     if (co) co.textContent = this.checkOut ? this._display(this.checkOut) : 'Select date';
   }
 
@@ -268,22 +276,22 @@ class HomestayCalendar {
       }
       if (cell.classList.contains('unavailable')) return;
 
-      const ms   = Number(cell.dataset.ms);
+      const ms = Number(cell.dataset.ms);
       const date = new Date(ms);
 
       if (!this.checkIn || (this.checkIn && this.checkOut)) {
         // State A → No selection or both selected: start fresh
-        this.checkIn  = date;
+        this.checkIn = date;
         this.checkOut = null;
       } else {
         // State B → Check-in set, picking check-out
         if (ms <= this.checkIn.getTime()) {
           // Clicked same or earlier date: move check-in
-          this.checkIn  = date;
+          this.checkIn = date;
           this.checkOut = null;
         } else if (this._hasBookedBetween(this.checkIn, date)) {
           // Booked gap in range: reset check-in to clicked date
-          this.checkIn  = date;
+          this.checkIn = date;
           this.checkOut = null;
         } else {
           // Valid check-out
@@ -348,7 +356,7 @@ class HomestayCalendar {
   _hasBookedBetween(start, end) {
     // Checks for any closed night from start (inclusive) to end (exclusive)
     const startMs = start.getTime();
-    const endMs   = end.getTime();
+    const endMs = end.getTime();
     // Nights from check-in up to (not including) check-out must all be open.
     const d = new Date(startMs);
     while (d.getTime() < endMs) {
@@ -360,9 +368,9 @@ class HomestayCalendar {
 
   _notify() {
     this.onSelectionChange({
-      checkIn:  this.checkIn,
+      checkIn: this.checkIn,
       checkOut: this.checkOut,
-      adults:   this.adults,
+      adults: this.adults,
       children: this.children
     });
   }

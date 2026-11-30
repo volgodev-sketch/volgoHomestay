@@ -2458,6 +2458,7 @@ document.addEventListener('DOMContentLoaded', () => {
         isRestricted: isRestricted || undefined,
         restrictedLabel: label,
         maxGuests: Rules.capacityFor(stay, sel),
+        getDayPrice: (dateStr) => Rules.nightPrice(stay, sel, dateStr),
         onSelectionChange: handleDateSelection
       });
     }

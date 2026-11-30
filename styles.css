@@ -867,8 +867,24 @@ body {
 .calendar-day {
   aspect-ratio: 1;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 2px;
+}
+.cal-day-num {
+  line-height: 1;
+}
+.cal-day-price {
+  font-size: 9px;
+  font-weight: 600;
+  color: #16a34a;
+  line-height: 1;
+}
+.calendar-day.selected-start .cal-day-price,
+.calendar-day.selected-end .cal-day-price {
+  color: #ffffff;
+}
   font-size: 12px;
   border-radius: 50%;
   cursor: default;
