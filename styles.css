@@ -871,6 +871,12 @@ body {
   align-items: center;
   justify-content: center;
   gap: 2px;
+  font-size: 12px;
+  border-radius: 50%;
+  cursor: default;
+  position: relative;
+  transition: var(--transition-fast);
+  font-weight: 400;
 }
 .cal-day-num {
   line-height: 1;
@@ -884,13 +890,6 @@ body {
 .calendar-day.selected-start .cal-day-price,
 .calendar-day.selected-end .cal-day-price {
   color: #ffffff;
-}
-  font-size: 12px;
-  border-radius: 50%;
-  cursor: default;
-  position: relative;
-  transition: var(--transition-fast);
-  font-weight: 400;
 }
 
 /* Calendar Legend */
