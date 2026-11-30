@@ -1602,18 +1602,23 @@ document.addEventListener('DOMContentLoaded', () => {
           const id = card.dataset.id;
           const stay = homestays.find(s => s.id === id) || homestays[0];
           if (stay) {
+            if (!isMapFullscreen && typeof toggleMapFullscreen === 'function') {
+              toggleMapFullscreen(true);
+            }
             loadHomestay(stay, { userClicked: true });
             updateVectorMapSelection(stay);
             const catalogStay = STAYS_MAP_CATALOG.find(c => c.id === stay.id) || STAYS_MAP_CATALOG[0];
-            if (staysMap && catalogStay) {
-              const isEden = catalogStay.pin === 'eden';
-              staysMap.flyTo({
-                center: isEden ? [79.818, 11.895] : catalogStay.lngLat,
-                zoom: isEden ? 13.5 : 14.2,
-                duration: 700
-              });
-            }
-            openStayGlassModal(catalogStay, 0);
+            setTimeout(() => {
+              if (staysMap && catalogStay) {
+                const isEden = catalogStay.pin === 'eden';
+                staysMap.flyTo({
+                  center: isEden ? [79.818, 11.895] : catalogStay.lngLat,
+                  zoom: isEden ? 13.5 : 14.2,
+                  duration: 700
+                });
+              }
+              openStayGlassModal(catalogStay, 0);
+            }, 120);
           }
         });
       });
