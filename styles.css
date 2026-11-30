@@ -3425,14 +3425,21 @@ body.map-fullscreen-active #floatingWhatsappBtn {
     font-size: 11px !important;
   }
   .map-fullscreen-dock {
-    bottom: max(14px, env(safe-area-inset-bottom, 14px)) !important;
+    bottom: max(42px, env(safe-area-inset-bottom, 42px)) !important;
     padding: 6px 10px !important;
     gap: 8px !important;
     max-width: calc(100vw - 24px) !important;
+    overflow-x: auto !important;
+    justify-content: flex-start !important;
+    scrollbar-width: none;
+  }
+  .map-fullscreen-dock::-webkit-scrollbar {
+    display: none;
   }
   .mf-dock-card {
     padding: 5px 10px 5px 6px !important;
     gap: 8px !important;
+    flex-shrink: 0 !important;
   }
   .mf-dock-card img {
     width: 32px !important;
