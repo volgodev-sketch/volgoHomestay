@@ -885,7 +885,7 @@ app.post('/api/request-booking', applyRateLimit, async (req, res) => {
 
       const siteUrl = process.env.SITE_URL || 'http://localhost:3000'; // #13: Use SITE_URL in production
       const mailOptions = {
-        from: '"Volgo Booking Alert" <' + process.env.EMAIL_USER + '>',
+        from: '"VolGO Booking Alert" <' + process.env.EMAIL_USER + '>',
         to: process.env.EMAIL_RECEIVER || process.env.EMAIL_USER,
         subject: "\uD83C\uDF89 New Booking Request - " + sanitizeHtml(payload.homestayName),
         html: "<h2>New Booking Request Received!</h2>" +
@@ -935,9 +935,9 @@ async function sendOtpEmail(otpCode) {
     });
 
     const mailOptions = {
-      from: '"Volgo Admin Security" <' + process.env.EMAIL_USER + '>',
+      from: '"VolGO Admin Security" <' + process.env.EMAIL_USER + '>',
       to: process.env.EMAIL_RECEIVER || process.env.EMAIL_USER,
-      subject: "🔒 Volgo Admin MFA Verification Code",
+      subject: "🔒 VolGO Admin MFA Verification Code",
       html: "<h2>Admin Panel Login Request</h2>" +
             "<p>Your 6-digit Multi-Factor Authentication code is:</p>" +
             "<h1 style='font-size:32px; letter-spacing:5px; background:#f4f4f4; padding:10px 20px; display:inline-block; border-radius:5px; color:#222;'>" + otpCode + "</h1>" +
@@ -1815,7 +1815,7 @@ app.get('/admin', async (req, res) => {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Volgo Homestay — Booking Admin</title>
+  <title>VolGO Homestay — Booking Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -2198,7 +2198,7 @@ app.get('/admin', async (req, res) => {
     <header class="h-16 px-6 bg-[#10121a]/90 backdrop-blur-md border-b border-zinc-800/80 sticky top-0 z-20 flex items-center justify-between gap-4">
       <div>
         <h1 id="currentTabTitle" class="text-sm lg:text-base font-bold text-zinc-100 tracking-tight">Executive Dashboard & Overview</h1>
-        <p class="text-[11px] text-zinc-500 hidden sm:block">Volgo Homestay Booking & Availability Operations</p>
+        <p class="text-[11px] text-zinc-500 hidden sm:block">VolGO Homestay Booking & Availability Operations</p>
       </div>
 
       <!-- Header Actions -->

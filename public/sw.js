@@ -13,7 +13,7 @@ self.addEventListener('push', (event) => {
     try {
       data = event.data.json();
     } catch (e) {
-      data = { title: 'Volgo Home Stay', body: event.data.text() };
+      data = { title: 'VolGO Home Stay', body: event.data.text() };
     }
   }
 

@@ -369,7 +369,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const tourStops = [
       {
-        name: 'Heritage Town — Volgo White Town Stay',
+        name: 'Heritage Town — VolGO White Town Stay',
         stayId: 'volgo-homestay-first',
         center: [79.8298, 11.9348],
         zoom: 15.0,
@@ -512,7 +512,7 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       id: 'volgo-homestay-first',
       pin: 'heritage',
-      name: 'Volgo White Town Stay',
+      name: 'VolGO White Town Stay',
       areaName: 'Heritage Town',
       price: '2,700',
       thumb: 'assets/images/volgo_1.webp',
