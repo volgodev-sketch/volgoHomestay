@@ -5866,9 +5866,12 @@ body, button, input, textarea, select {
   color: #0f172a !important;
 }
 .calendar-modal-box .calendar-day.in-range {
-  background: rgba(255, 200, 0, 0.28) !important;
+  background: #ffc800 !important;
   color: #0f172a !important;
   border-radius: 8px !important;
+}
+.calendar-modal-box .calendar-day.in-range .cal-day-price {
+  color: #0f172a !important;
 }
 .calendar-modal-box .calendar-day.unavailable,
 .calendar-modal-box .calendar-day.empty-day {
