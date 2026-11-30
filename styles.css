@@ -169,6 +169,32 @@ body {
   text-align: center;
   width: 100%;
   margin: 4px 0 2px 0;
+  background: linear-gradient(
+    110deg,
+    #ffffff 0%,
+    #ffffff 38%,
+    #fde68a 47%,
+    #f59e0b 50%,
+    #fde68a 53%,
+    #ffffff 62%,
+    #ffffff 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.42));
+  animation: goldenShimmer 4.5s ease-in-out infinite;
+}
+
+@keyframes goldenShimmer {
+  0% {
+    background-position: 160% center;
+  }
+  100% {
+    background-position: -160% center;
+  }
 }
 
 .left h1 .accent {
