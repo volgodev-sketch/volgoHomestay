@@ -5200,11 +5200,19 @@ body, button, input, textarea, select {
 .booking-form-title {
   color: #090d16 !important;
   font-weight: 700 !important;
+  font-size: 24px !important;
   text-shadow: none !important;
-  margin-top: 10px !important;
-  margin-bottom: 22px !important;
-  line-height: 1.3 !important;
+  margin-top: 2px !important;
+  margin-bottom: 10px !important;
+  line-height: 1.25 !important;
   display: block !important;
+}
+.booking-form-inline .input-group {
+  margin-bottom: 10px !important;
+}
+.booking-form-inline .input-group input,
+.booking-form-inline .booking-note-input {
+  padding: 9px 12px !important;
 }
 
 .input-group label {
