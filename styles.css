@@ -7147,6 +7147,19 @@ h3 {
   color: #0f172a !important;
 }
 
+/* Crisp dark text & clean containment inside .villa-guest-note white card */
+#overviewCard .villa-guest-note,
+#overviewCard .villa-guest-note * {
+  color: #0f172a !important;
+  text-shadow: none !important;
+  box-sizing: border-box !important;
+}
+
+#overviewCard .villa-guest-note {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
 .villa-rooms {
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)) !important;
 }
