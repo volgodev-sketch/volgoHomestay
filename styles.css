@@ -7147,6 +7147,20 @@ h3 {
   color: #0f172a !important;
 }
 
+/* Crisp white OR SINGLE ROOMS divider */
+.unit-divider span {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* Black CHANGE STAY, location/hotel icons, and Contact tab icons/email */
+.p-click-hint,
+.p-pin-icon,
+.stays-panel-header .material-symbols-outlined,
+.contact-icon,
+.contact-value {
+  color: #0f172a !important;
+}
+
 /* Crisp dark text & clean containment inside .villa-guest-note white card */
 #overviewCard .villa-guest-note,
 #overviewCard .villa-guest-note * {
@@ -7158,6 +7172,45 @@ h3 {
 #overviewCard .villa-guest-note {
   width: 100% !important;
   max-width: 100% !important;
+}
+
+/* Tighten vertical gap between AMENITIES heading and first category */
+#overviewCard .section-subtitle {
+  margin-bottom: 10px !important;
+}
+
+#overviewCard .amenity-category-title {
+  margin: 14px 0 4px !important;
+}
+
+#overviewCard .amenity-category-title:first-child {
+  margin-top: 0 !important;
+}
+
+/* Crisp dark text & clean containment inside .villa-guest-note white card */
+#overviewCard .villa-guest-note,
+#overviewCard .villa-guest-note * {
+  color: #0f172a !important;
+  text-shadow: none !important;
+  box-sizing: border-box !important;
+}
+
+#overviewCard .villa-guest-note {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Tighten vertical gap between AMENITIES heading and first category */
+#overviewCard .section-subtitle {
+  margin-bottom: 10px !important;
+}
+
+#overviewCard .amenity-category-title {
+  margin: 14px 0 4px !important;
+}
+
+#overviewCard .amenity-category-title:first-child {
+  margin-top: 0 !important;
 }
 
 .villa-rooms {
