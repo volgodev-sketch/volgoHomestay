@@ -3248,7 +3248,7 @@ app.get('/admin', async (req, res) => {
           </div>
           <label class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-amber-400 text-zinc-950 font-semibold text-xs cursor-pointer hover:bg-amber-300 transition">
             <span>📤 Upload Background Image</span>
-            <input id="bgImageUploadInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" onchange="uploadBackgroundImage(this)">
+            <input id="bgImageUploadInput" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="hidden" onchange="uploadBackgroundImage(this)">
           </label>
         </div>
 
