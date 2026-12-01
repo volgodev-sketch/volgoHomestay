@@ -7117,6 +7117,20 @@ h3 {
   color: #0f172a !important;
 }
 
+#overviewCard .villa-room-price,
+.stay-card span {
+  color: #0f172a !important;
+}
+
+.villa-rooms {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)) !important;
+}
+
+.villa-room {
+  min-width: 0 !important;
+  overflow-wrap: break-word !important;
+}
+
 /* Active Explore Area button: solid #ffc800 with crisp black text */
 .overview-area-btn.active {
   background: #ffc800 !important;
