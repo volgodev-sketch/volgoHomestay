@@ -7082,6 +7082,18 @@ h3 {
   color: #0f172a !important;
 }
 
+/* Active Explore Area button: solid #ffc800 with crisp black text */
+.overview-area-btn.active {
+  background: #ffc800 !important;
+  border-color: #e6b400 !important;
+  color: #0f172a !important;
+}
+
+.overview-area-btn.active .btn-area-name,
+.overview-area-btn.active .btn-area-meta {
+  color: #0f172a !important;
+}
+
 #overviewCard .description-text,
 #overviewCard .pane-subtitle,
 #overviewCard .unit-rule,
