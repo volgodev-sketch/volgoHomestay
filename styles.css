@@ -7221,6 +7221,12 @@ h3 {
   overflow: hidden !important;
 }
 
+/* Crisp black text for price summary total & breakfast line */
+#priceTotalAmount,
+#priceSummaryContainer span {
+  color: #0f172a !important;
+}
+
 /* Crisp dark text & clean containment inside .villa-guest-note white card */
 #overviewCard .villa-guest-note,
 #overviewCard .villa-guest-note * {
@@ -7279,6 +7285,12 @@ h3 {
 #stayGlassModal .gm-area-card {
   min-width: 0 !important;
   overflow: hidden !important;
+}
+
+/* Crisp black text for price summary total & breakfast line */
+#priceTotalAmount,
+#priceSummaryContainer span {
+  color: #0f172a !important;
 }
 
 .villa-rooms {
