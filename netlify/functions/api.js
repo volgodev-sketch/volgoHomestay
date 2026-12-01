@@ -3189,15 +3189,15 @@ app.get('/admin', async (req, res) => {
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
         <div>
           <label class="block text-xs font-semibold text-zinc-400 uppercase mb-1">Phone</label>
-          <input id="settingPhone" type="text" value="\${escapeHtml(c.phone || '')}" class="w-full px-3 py-2 rounded-lg bg-[#0c0e14] border border-zinc-700 text-zinc-100 text-sm" placeholder="+91 95005 08790">
+          <input id="settingPhone" type="text" value="\${esc(c.phone || '')}" class="w-full px-3 py-2 rounded-lg bg-[#0c0e14] border border-zinc-700 text-zinc-100 text-sm" placeholder="+91 95005 08790">
         </div>
         <div>
           <label class="block text-xs font-semibold text-zinc-400 uppercase mb-1">WhatsApp</label>
-          <input id="settingWhatsapp" type="text" value="\${escapeHtml(c.whatsapp || '')}" class="w-full px-3 py-2 rounded-lg bg-[#0c0e14] border border-zinc-700 text-zinc-100 text-sm" placeholder="+91 95005 08790">
+          <input id="settingWhatsapp" type="text" value="\${esc(c.whatsapp || '')}" class="w-full px-3 py-2 rounded-lg bg-[#0c0e14] border border-zinc-700 text-zinc-100 text-sm" placeholder="+91 95005 08790">
         </div>
         <div>
           <label class="block text-xs font-semibold text-zinc-400 uppercase mb-1">Email</label>
-          <input id="settingEmail" type="email" value="\${escapeHtml(c.email || '')}" class="w-full px-3 py-2 rounded-lg bg-[#0c0e14] border border-zinc-700 text-zinc-100 text-sm" placeholder="chandru.volgo@gmail.com">
+          <input id="settingEmail" type="email" value="\${esc(c.email || '')}" class="w-full px-3 py-2 rounded-lg bg-[#0c0e14] border border-zinc-700 text-zinc-100 text-sm" placeholder="chandru.volgo@gmail.com">
         </div>
       </div>
 
@@ -3216,7 +3216,7 @@ app.get('/admin', async (req, res) => {
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 pt-2">
           \${imgs.length === 0 ? '<div class="col-span-full text-xs text-zinc-500 py-4 text-center border border-dashed border-zinc-800 rounded-xl">No custom background images uploaded yet (using default theme background).</div>' : imgs.map((url, idx) => \`
             <div class="relative group rounded-xl overflow-hidden border border-zinc-800 bg-zinc-900 aspect-video">
-              <img src="\${escapeHtml(url)}" alt="Background \${idx + 1}" class="w-full h-full object-cover">
+              <img src="\${esc(url)}" alt="Background \${idx + 1}" class="w-full h-full object-cover">
               <button type="button" onclick="removeBackgroundImage(\${idx})" class="absolute top-1.5 right-1.5 px-2 py-1 rounded-md bg-red-600/90 text-white text-[11px] font-semibold hover:bg-red-500">✕ Remove</button>
             </div>
           \`).join('')}
