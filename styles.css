@@ -7185,6 +7185,24 @@ h3 {
   margin-top: 0 !important;
 }
 
+/* Hide MapTiler attribution & logo, and place Weather card cleanly at bottom-left */
+.maplibregl-ctrl-attrib,
+.maptiler-ctrl-attrib,
+.maplibregl-ctrl-logo {
+  display: none !important;
+}
+
+.map-weather-pill {
+  bottom: 12px !important;
+  left: 12px !important;
+}
+
+@media (max-width: 768px) {
+  .stays-map-frame.is-fullscreen .map-weather-pill {
+    bottom: 108px !important;
+  }
+}
+
 /* Crisp dark text & clean containment inside .villa-guest-note white card */
 #overviewCard .villa-guest-note,
 #overviewCard .villa-guest-note * {
@@ -7209,6 +7227,24 @@ h3 {
 
 #overviewCard .amenity-category-title:first-child {
   margin-top: 0 !important;
+}
+
+/* Hide MapTiler attribution & logo, and place Weather card cleanly at bottom-left */
+.maplibregl-ctrl-attrib,
+.maptiler-ctrl-attrib,
+.maplibregl-ctrl-logo {
+  display: none !important;
+}
+
+.map-weather-pill {
+  bottom: 12px !important;
+  left: 12px !important;
+}
+
+@media (max-width: 768px) {
+  .stays-map-frame.is-fullscreen .map-weather-pill {
+    bottom: 108px !important;
+  }
 }
 
 .villa-rooms {
