@@ -7037,14 +7037,25 @@ h3 {
   text-shadow: none !important;
 }
 
-/* Active header tab (Booking / Overview / Gallery / Contact) in dark grey */
+/* Active header tab (Booking / Overview / Gallery / Contact): #ffc800 yellow background + black text */
 .card-nav .nav-tab.active {
-  color: #374151 !important;
-  border-bottom-color: #374151 !important;
+  background: #ffc800 !important;
+  color: #0f172a !important;
+  border-bottom-color: #e6b400 !important;
 }
 
-.card-nav .nav-tab.active .tab-icon {
-  color: #374151 !important;
+.card-nav .nav-tab.active .tab-icon,
+.card-nav .nav-tab.active span {
+  color: #0f172a !important;
+}
+
+/* Light glossy frosted glass top header */
+.site-header {
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(18px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55) !important;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08) !important;
 }
 
 /* Slightly darker frosted glass box for better contrast */
