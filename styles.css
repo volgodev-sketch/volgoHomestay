@@ -7049,7 +7049,7 @@ h3 {
   color: #0f172a !important;
 }
 
-/* Header matches booking box frosted glass, with crisp pill behind logo */
+/* Header matches booking box frosted glass */
 .site-header {
   background-color: rgba(15, 23, 42, 0.38) !important;
   background-image: none !important;
@@ -7057,13 +7057,6 @@ h3 {
   backdrop-filter: blur(16px) saturate(1.6) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.22) !important;
   box-shadow: 0 4px 20px rgba(15, 23, 42, 0.18) !important;
-}
-
-.site-header .brand {
-  background: rgba(255, 255, 255, 0.92) !important;
-  padding: 5px 14px !important;
-  border-radius: 999px !important;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15) !important;
 }
 
 .header-contact {
