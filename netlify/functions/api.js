@@ -3157,8 +3157,140 @@ app.get('/admin', async (req, res) => {
     if (tabKey === 'audit') loadAuditLogs();
     if (tabKey === 'requests') loadPendingRequests();
     if (tabKey === 'blocks') loadPeriods();
+    if (tabKey === 'settings') loadSiteSettings();
   }
   window.switchAdminTab = switchAdminTab;
+
+  let siteSettingsState = { contact: { phone: '', whatsapp: '', email: '' }, backgroundImages: [] };
+
+  async function loadSiteSettings() {
+    const body = document.getElementById('siteSettingsBody');
+    if (!body) return;
+    try {
+      const res = await fetch('/api/admin/site-settings');
+      if (!res.ok) throw new Error('Failed to load settings');
+      const data = await res.json();
+      siteSettingsState = {
+        contact: { phone: '', whatsapp: '', email: '', ...(data.contact || {}) },
+        backgroundImages: Array.isArray(data.backgroundImages) ? data.backgroundImages : []
+      };
+      renderSiteSettings();
+    } catch (e) {
+      body.innerHTML = '<div class="empty-state">Could not load settings.</div>';
+    }
+  }
+
+  function renderSiteSettings() {
+    const body = document.getElementById('siteSettingsBody');
+    if (!body) return;
+    const c = siteSettingsState.contact || {};
+    const imgs = siteSettingsState.backgroundImages || [];
+    body.innerHTML = \`
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div>
+          <label class="block text-xs font-semibold text-zinc-400 uppercase mb-1">Phone</label>
+          <input id="settingPhone" type="text" value="\${escapeHtml(c.phone || '')}" class="w-full px-3 py-2 rounded-lg bg-[#0c0e14] border border-zinc-700 text-zinc-100 text-sm" placeholder="+91 95005 08790">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-zinc-400 uppercase mb-1">WhatsApp</label>
+          <input id="settingWhatsapp" type="text" value="\${escapeHtml(c.whatsapp || '')}" class="w-full px-3 py-2 rounded-lg bg-[#0c0e14] border border-zinc-700 text-zinc-100 text-sm" placeholder="+91 95005 08790">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-zinc-400 uppercase mb-1">Email</label>
+          <input id="settingEmail" type="email" value="\${escapeHtml(c.email || '')}" class="w-full px-3 py-2 rounded-lg bg-[#0c0e14] border border-zinc-700 text-zinc-100 text-sm" placeholder="chandru.volgo@gmail.com">
+        </div>
+      </div>
+
+      <div class="border-t border-zinc-800 pt-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-zinc-100">Hero Background Images (\${imgs.length}/10)</h3>
+            <p class="text-xs text-zinc-400">Upload JPG, PNG, or WebP photos (max 4 MB) for the website background.</p>
+          </div>
+          <label class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-amber-400 text-zinc-950 font-semibold text-xs cursor-pointer hover:bg-amber-300 transition">
+            <span>📤 Upload Background Image</span>
+            <input id="bgImageUploadInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" onchange="uploadBackgroundImage(this)">
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 pt-2">
+          \${imgs.length === 0 ? '<div class="col-span-full text-xs text-zinc-500 py-4 text-center border border-dashed border-zinc-800 rounded-xl">No custom background images uploaded yet (using default theme background).</div>' : imgs.map((url, idx) => \`
+            <div class="relative group rounded-xl overflow-hidden border border-zinc-800 bg-zinc-900 aspect-video">
+              <img src="\${escapeHtml(url)}" alt="Background \${idx + 1}" class="w-full h-full object-cover">
+              <button type="button" onclick="removeBackgroundImage(\${idx})" class="absolute top-1.5 right-1.5 px-2 py-1 rounded-md bg-red-600/90 text-white text-[11px] font-semibold hover:bg-red-500">✕ Remove</button>
+            </div>
+          \`).join('')}
+        </div>
+      </div>
+
+      <div class="pt-5 flex justify-end">
+        <button type="button" onclick="saveSiteSettings()" class="px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs">💾 Save Settings</button>
+      </div>
+    \`;
+  }
+
+  async function uploadBackgroundImage(input) {
+    const file = input && input.files && input.files[0];
+    if (!file) return;
+    if ((siteSettingsState.backgroundImages || []).length >= 10) {
+      showToast('Maximum 10 background images allowed.', 'error');
+      input.value = '';
+      return;
+    }
+    if (file.size > 4 * 1024 * 1024) {
+      showToast('Please choose an image under 4 MB.', 'error');
+      input.value = '';
+      return;
+    }
+    try {
+      showToast('Uploading background image...');
+      const res = await fetch('/api/admin/images', {
+        method: 'POST',
+        headers: { 'Content-Type': file.type || 'image/jpeg' },
+        body: file
+      });
+      const data = await res.json();
+      if (!res.ok || !data.url) throw new Error(data.error || 'Upload failed');
+      siteSettingsState.backgroundImages = [...(siteSettingsState.backgroundImages || []), data.url];
+      await saveSiteSettings(true);
+      renderSiteSettings();
+      showToast('Background image uploaded!');
+    } catch (e) {
+      showToast(e.message || 'Could not upload background image.', 'error');
+    } finally {
+      input.value = '';
+    }
+  }
+  window.uploadBackgroundImage = uploadBackgroundImage;
+
+  async function removeBackgroundImage(idx) {
+    siteSettingsState.backgroundImages = (siteSettingsState.backgroundImages || []).filter((_, i) => i !== idx);
+    await saveSiteSettings(true);
+    renderSiteSettings();
+    showToast('Background image removed.');
+  }
+  window.removeBackgroundImage = removeBackgroundImage;
+
+  async function saveSiteSettings(silent = false) {
+    const phoneEl = document.getElementById('settingPhone');
+    const waEl = document.getElementById('settingWhatsapp');
+    const emailEl = document.getElementById('settingEmail');
+    if (phoneEl) siteSettingsState.contact.phone = phoneEl.value.trim();
+    if (waEl) siteSettingsState.contact.whatsapp = waEl.value.trim();
+    if (emailEl) siteSettingsState.contact.email = emailEl.value.trim();
+    try {
+      const res = await fetch('/api/admin/site-settings', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(siteSettingsState)
+      });
+      if (!res.ok) throw new Error('Failed to save settings');
+      if (!silent) showToast('Settings saved!');
+    } catch (e) {
+      showToast(e.message || 'Could not save settings.', 'error');
+    }
+  }
+  window.saveSiteSettings = saveSiteSettings;
 
   // ─────────────────────────────────────────────────────────────────────────────
   //  PUSH NOTIFICATIONS (Web Push Service Worker & Expo Mobile App Integration)
