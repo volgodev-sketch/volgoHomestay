@@ -7101,24 +7101,48 @@ h3 {
 .mf-dock-card.active .mf-dock-info,
 .stay-pin.active,
 .stay-pin.active *,
-.stay-pin-pill.active,
-.stay-pin-pill.active *,
+.stay-pin.active .stay-pin-txt,
+.stay-pin.active .stay-pin-txt b,
 .stays-map-frame.is-fullscreen #btnResetView,
 .stays-map-frame.is-fullscreen #btnResetView *,
 .ctrl-btn.active,
 .ctrl-btn.active *,
+.gm-btn-book,
+.gm-btn-book *,
 .btn-book-stay,
 .btn-book-stay * {
   color: #0f172a !important;
 }
 
-/* Crisp dark text on white/cream cards inside Stay Glass Modal */
-#stayGlassModal .sgm-price,
-#stayGlassModal .sgm-count-pill,
-#stayGlassModal .sgm-spot-cta,
-#stayGlassModal .sgm-view-map-btn,
-#stayGlassModal .sgm-spot-dist {
+/* Active area card (e.g. French Quarter) -> #ffc800 background with black text */
+#stayGlassModal .gm-area-card.active {
+  background: #ffc800 !important;
+  border-color: #e6b400 !important;
   color: #0f172a !important;
+}
+
+#stayGlassModal .gm-area-card.active * {
+  color: #0f172a !important;
+}
+
+#stayGlassModal .gm-area-card.active .gm-cue-dot {
+  background: #0f172a !important;
+}
+
+/* Crisp dark text on white/cream cards inside Stay Glass Modal */
+#stayGlassModal .gm-areas-count,
+#stayGlassModal .gm-card-guideline-cue,
+#stayGlassModal .gm-card-guideline-cue span,
+#stayGlassModal .gm-btn-view-map,
+#stayGlassModal .gm-btn-view-map *,
+#stayGlassModal .gm-card-dist,
+#stayGlassModal .gm-price,
+#stayGlassModal .gm-stay-price {
+  color: #0f172a !important;
+}
+
+#stayGlassModal .gm-cue-dot {
+  background: #0f172a !important;
 }
 
 #overviewCard .description-text,
