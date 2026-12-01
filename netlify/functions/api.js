@@ -1747,6 +1747,30 @@ app.post('/api/admin/images', authMiddleware, express.raw({ type: Object.keys(IM
     return res.status(400).json({ error: 'Please upload a JPG, PNG or WebP photo under 4 MB.' });
   }
   const key = `img-${Date.now()}-${randomUUID().slice(0, 8)}.${IMAGE_TYPES[type]}`;
+  if (useSupabaseProd()) {
+    try {
+      await ensureSupabaseBucket();
+      const upRes = await fetch(`${SUPABASE_URL}/storage/v1/object/${SUPABASE_BUCKET}/images/${key}`, {
+        method: 'POST',
+        headers: {
+          apikey: SUPABASE_KEY,
+          Authorization: `Bearer ${SUPABASE_KEY}`,
+          'Content-Type': type,
+          'x-upsert': 'true'
+        },
+        body: req.body
+      });
+      if (!upRes.ok) {
+        const errText = await upRes.text().catch(() => '');
+        console.error('Supabase image upload failed:', upRes.status, errText);
+        return res.status(500).json({ error: 'Could not save the photo to storage.' });
+      }
+      return res.json({ success: true, url: `/api/images/${key}` });
+    } catch (e) {
+      console.error('Supabase image upload error:', e.message);
+      return res.status(500).json({ error: 'Could not save the photo.' });
+    }
+  }
   try {
     const bytes = req.body.buffer.slice(req.body.byteOffset, req.body.byteOffset + req.body.byteLength);
     await getBlobStore('images').set(key, bytes, { metadata: { contentType: type } });
@@ -1767,6 +1791,21 @@ app.post('/api/admin/images', authMiddleware, express.raw({ type: Object.keys(IM
 app.get('/api/images/:key', async (req, res) => {
   const key = req.params.key;
   if (!/^img-[\w-]+\.(webp|jpg|png)$/.test(key)) return res.status(404).end();
+  if (useSupabaseProd()) {
+    try {
+      const imgRes = await fetch(`${SUPABASE_URL}/storage/v1/object/${SUPABASE_BUCKET}/images/${key}`, {
+        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
+      });
+      if (!imgRes.ok) return res.status(404).end();
+      const ct = imgRes.headers.get('content-type') || 'image/webp';
+      const buf = Buffer.from(await imgRes.arrayBuffer());
+      res.setHeader('Content-Type', ct);
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      return res.send(buf);
+    } catch (e) {
+      return res.status(404).end();
+    }
+  }
   try {
     const found = await getBlobStore('images').getWithMetadata(key, { type: 'arrayBuffer' });
     if (!found) return res.status(404).end();
