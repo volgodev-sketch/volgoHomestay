@@ -557,6 +557,14 @@ document.addEventListener('DOMContentLoaded', () => {
           lngLat: [79.8310, 11.9335],
           distance: '0.3 km',
           time: '4 min walk'
+        },
+        {
+          name: 'Auroville (Matrimandir)',
+          icon: '🌐',
+          type: 'International Township',
+          lngLat: [79.8106, 12.0069],
+          distance: '9.5 km',
+          time: '22 min drive'
         }
       ]
     },
@@ -609,6 +617,22 @@ document.addEventListener('DOMContentLoaded', () => {
           lngLat: [79.8250, 11.8985],
           distance: '1.2 km',
           time: '14 min walk'
+        },
+        {
+          name: 'White Town (French Quarter)',
+          icon: '🥐',
+          type: 'Heritage Cafes',
+          lngLat: [79.8335, 11.9300],
+          distance: '4.8 km',
+          time: '12 min drive'
+        },
+        {
+          name: 'Auroville (Matrimandir)',
+          icon: '🌐',
+          type: 'International Township',
+          lngLat: [79.8106, 12.0069],
+          distance: '14 km',
+          time: '30 min drive'
         }
       ]
     }
