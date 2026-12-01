@@ -7021,7 +7021,7 @@ h3 {
 #overviewCard .amenity-category-title,
 #overviewCard .input-group label,
 #overviewCard .booking-note-label,
-#overviewCard .unit-picker > label,
+#overviewCard .unit-picker>label,
 #overviewCard .unit-rule,
 #overviewCard .calendar-rules,
 #overviewCard .villa-layout,
@@ -7056,6 +7056,16 @@ h3 {
   -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.55) !important;
   box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Pure white background for booking form boxes */
+.pondicherry-location-card,
+.input-group input,
+.input-group select,
+.booking-note-input,
+.input-clean,
+.guest-counter-box {
+  background: #ffffff !important;
 }
 
 /* Slightly darker frosted glass box for better contrast */
