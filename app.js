@@ -2348,7 +2348,7 @@ document.addEventListener('DOMContentLoaded', () => {
     roomsEl.innerHTML = roomsMode ? stay.rooms.map(r => `
       <div class="villa-room">
         <div class="villa-room-name">${esc(r.name)}</div>
-        <div class="villa-room-meta">${esc(r.description || '')}${r.description ? ' · ' : ''}sleeps ${Number(r.capacity) || 2}</div>
+        <div class="villa-room-meta">${esc(r.description || '')}${r.description ? ((r.description || '').toLowerCase().includes('sleeps') ? '' : ` · sleeps ${Number(r.capacity) || 2}`) : `sleeps ${Number(r.capacity) || 2}`}</div>
         ${Number(r.price?.weekday) > 0 ? `<div class="villa-room-price">${inr(r.price.weekday)} <span>/ night, Sun–Thu</span></div>` : ''}
       </div>`).join('') + (Number(stay.pricing?.weekday) > 0 ? `
       <div class="villa-room villa-room-whole">
@@ -2402,7 +2402,7 @@ document.addEventListener('DOMContentLoaded', () => {
     optionsEl.innerHTML =
       opt('whole', stay.wholeLabel || 'Whole villa', `All ${stay.rooms.length} bedrooms · up to ${stay.capacity} guests`, stay.pricing?.weekday, sel.type === 'whole', 'radio') +
       '<div class="unit-divider"><span>or single rooms</span></div>' +
-      stay.rooms.map(r => opt(r.id, r.name, `${r.description ? r.description + ' · ' : ''}sleeps ${r.capacity}`,
+      stay.rooms.map(r => opt(r.id, r.name, `${r.description ? r.description + ((r.description || '').toLowerCase().includes('sleeps') ? '' : ` · sleeps ${r.capacity}`) : `sleeps ${r.capacity}`}`,
         r.price?.weekday, sel.type === 'rooms' && sel.rooms.includes(r.id), 'checkbox')).join('');
 
     optionsEl.querySelectorAll('.unit-option').forEach(btn => {

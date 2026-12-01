@@ -7133,6 +7133,20 @@ h3 {
   color: #0f172a !important;
 }
 
+/* Crisp white OR SINGLE ROOMS divider */
+.unit-divider span {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* Black CHANGE STAY, location/hotel icons, and Contact tab icons/email */
+.p-click-hint,
+.p-pin-icon,
+.stays-panel-header .material-symbols-outlined,
+.contact-icon,
+.contact-value {
+  color: #0f172a !important;
+}
+
 .villa-rooms {
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)) !important;
 }
