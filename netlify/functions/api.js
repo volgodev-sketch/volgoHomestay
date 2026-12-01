@@ -620,7 +620,7 @@ app.get('/api/homestays', async (req, res) => {
 
 // GET /api/site-settings – public contact details and background images.
 app.get('/api/site-settings', async (req, res) => {
-  res.setHeader('Cache-Control', 'public, max-age=300');
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
   try {
     const settings = await getBlob('SETTINGS_FILE');
     res.json({
