@@ -7211,6 +7211,36 @@ h3 {
   color: #0f172a !important;
 }
 
+/* Curve outer corners of .card-nav tabs (Booking / Contact) to match glass card */
+.card-nav {
+  overflow: hidden !important;
+}
+
+.card-nav .nav-tab:first-child {
+  border-top-left-radius: 22px !important;
+}
+
+.card-nav .nav-tab:last-child {
+  border-top-right-radius: 22px !important;
+}
+
+/* Keep each spec item on one clean line */
+.residence-specs {
+  flex-wrap: wrap !important;
+  gap: 8px 12px !important;
+}
+
+.residence-specs .spec-item {
+  white-space: nowrap !important;
+}
+
+/* Mobile: keep "A stay worth remembering" at the very top above booking card */
+@media (max-width: 900px) {
+  .site-hero-title {
+    order: -2 !important;
+  }
+}
+
 /* Prevent 2-column .gm-areas-grid from clipping on the right */
 #stayGlassModal .gm-areas-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -7275,6 +7305,36 @@ h3 {
 .amenity-card .material-symbols-outlined,
 .amenity-icon {
   color: #0f172a !important;
+}
+
+/* Curve outer corners of .card-nav tabs (Booking / Contact) to match glass card */
+.card-nav {
+  overflow: hidden !important;
+}
+
+.card-nav .nav-tab:first-child {
+  border-top-left-radius: 22px !important;
+}
+
+.card-nav .nav-tab:last-child {
+  border-top-right-radius: 22px !important;
+}
+
+/* Keep each spec item on one clean line */
+.residence-specs {
+  flex-wrap: wrap !important;
+  gap: 8px 12px !important;
+}
+
+.residence-specs .spec-item {
+  white-space: nowrap !important;
+}
+
+/* Mobile: keep "A stay worth remembering" at the very top above booking card */
+@media (max-width: 900px) {
+  .site-hero-title {
+    order: -2 !important;
+  }
 }
 
 /* Prevent 2-column .gm-areas-grid from clipping on the right */
