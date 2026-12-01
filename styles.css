@@ -7049,15 +7049,15 @@ h3 {
   color: #0f172a !important;
 }
 
-/* Header: white frosted glass matching booking box glass physics */
+/* Header: light-frosted GlassyUI matching booking box without being too dark */
 .site-header {
-  background-color: rgba(255, 255, 255, 0.75) !important;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.25), transparent 55%) !important;
+  background-color: rgba(255, 255, 255, 0.58) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent 60%) !important;
   -webkit-backdrop-filter: blur(16px) saturate(1.6) !important;
   backdrop-filter: blur(16px) saturate(1.6) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.65) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
     0 4px 20px rgba(15, 23, 42, 0.10) !important;
 }
 
