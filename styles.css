@@ -7118,13 +7118,15 @@ h3 {
 }
 
 /* Active area card (e.g. French Quarter) -> #ffc800 background with black text */
-#stayGlassModal .gm-area-card.active {
+#stayGlassModal .gm-area-card.active,
+.p-stay-item.active {
   background: #ffc800 !important;
   border-color: #e6b400 !important;
   color: #0f172a !important;
 }
 
-#stayGlassModal .gm-area-card.active * {
+#stayGlassModal .gm-area-card.active *,
+.p-stay-item.active * {
   color: #0f172a !important;
 }
 
