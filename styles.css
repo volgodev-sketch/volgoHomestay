@@ -7094,6 +7094,16 @@ h3 {
   color: #0f172a !important;
 }
 
+/* Crisp black text on #ffc800 yellow map dock & active map pins */
+.mf-dock-card.active,
+.mf-dock-card.active b,
+.mf-dock-card.active span,
+.mf-dock-card.active .mf-dock-info,
+.stay-pin.active,
+.stay-pin.active * {
+  color: #0f172a !important;
+}
+
 #overviewCard .description-text,
 #overviewCard .pane-subtitle,
 #overviewCard .unit-rule,
