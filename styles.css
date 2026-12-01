@@ -7145,6 +7145,11 @@ h3 {
   background: #0f172a !important;
 }
 
+/* Monochrome black icons inside Stay Glass Modal */
+#stayGlassModal .gm-card-icon {
+  filter: grayscale(100%) brightness(0.15) contrast(1.4) !important;
+}
+
 #overviewCard .description-text,
 #overviewCard .pane-subtitle,
 #overviewCard .unit-rule,
