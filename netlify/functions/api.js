@@ -148,7 +148,7 @@ function syncFromRepo(liveStays, deletedIds) {
 // Production-only Supabase Storage persistence (used on Vercel where local disk is ephemeral)
 const IS_VERCEL_PROD = Boolean(process.env.VERCEL || process.env.VERCEL_ENV);
 const SUPABASE_URL = (process.env.SUPABASE_URL || 'https://fxzaxavtwvnkrsyacpyg.supabase.co').replace(/\/$/, '');
-const SUPABASE_KEY = process.env.SUPABASE_SECRET_KEY || '';
+const SUPABASE_KEY = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_KEY || '';
 const SUPABASE_BUCKET = 'volgo-data';
 let supabaseBucketReady = false;
 
