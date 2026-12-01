@@ -7049,16 +7049,16 @@ h3 {
   color: #0f172a !important;
 }
 
-/* Header: dark-grey glossy GlassyUI matching booking box, with crisp glow behind logo */
+/* Header: bright airy glossy GlassyUI */
 .site-header {
-  background-color: rgba(15, 23, 42, 0.38) !important;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent 55%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
-  backdrop-filter: blur(18px) saturate(1.6) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.22) !important;
+  background-color: rgba(255, 255, 255, 0.35) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.25), transparent 60%) !important;
+  -webkit-backdrop-filter: blur(18px) brightness(1.12) saturate(1.6) !important;
+  backdrop-filter: blur(18px) brightness(1.12) saturate(1.6) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    0 4px 20px rgba(15, 23, 42, 0.22) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 4px 20px rgba(15, 23, 42, 0.12) !important;
 }
 
 .site-header .brand .logo {
