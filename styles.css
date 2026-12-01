@@ -7258,8 +7258,7 @@ h3 {
 }
 
 /* Ensure lightbox nav arrows never appear when lightbox is closed */
-#lightbox:not(.active),
-.gallery-nav-btn {
+#lightbox:not(.active) {
   display: none !important;
 }
 
@@ -7360,8 +7359,7 @@ h3 {
 }
 
 /* Ensure lightbox nav arrows never appear when lightbox is closed */
-#lightbox:not(.active),
-.gallery-nav-btn {
+#lightbox:not(.active) {
   display: none !important;
 }
 
