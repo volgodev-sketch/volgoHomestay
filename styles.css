@@ -7118,7 +7118,18 @@ h3 {
 }
 
 #overviewCard .villa-room-price,
-.stay-card span {
+.stay-card span,
+.unit-option .unit-price,
+#breakfastOptionGroup label > span:last-child {
+  color: #0f172a !important;
+}
+
+.unit-option.selected {
+  background: #ffc800 !important;
+  border-color: #e6b400 !important;
+}
+
+.unit-option.selected * {
   color: #0f172a !important;
 }
 
