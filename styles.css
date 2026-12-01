@@ -7025,12 +7025,16 @@ h3 {
 #overviewCard .unit-rule,
 #overviewCard .calendar-rules,
 #overviewCard .villa-layout,
-#overviewCard .villa-layout-list li,
+#overviewCard .villa-layout-list li {
+  color: #ffffff !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55) !important;
+}
+
 #overviewCard .house-rules-card h3,
 #overviewCard .house-rules-card p,
 #overviewCard .house-rules-card li {
-  color: #ffffff !important;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55) !important;
+  color: #0f172a !important;
+  text-shadow: none !important;
 }
 
 #overviewCard .description-text,
