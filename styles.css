@@ -7052,6 +7052,36 @@ h3 {
   background: rgba(15, 23, 42, 0.38) !important;
 }
 
+/* Book Now & Submit buttons: #ffc800 background with black text */
+#bookingNextBtn,
+#whatsappBookBtn,
+.btn-primary.btn-book {
+  background: #ffc800 !important;
+  color: #0f172a !important;
+  border: none !important;
+  font-weight: 700 !important;
+}
+
+#bookingNextBtn:hover,
+#whatsappBookBtn:hover:not(:disabled),
+.btn-primary.btn-book:hover:not(:disabled) {
+  background: #e6b400 !important;
+  color: #0f172a !important;
+}
+
+/* Keep dark text & no text-shadow inside white/cream cards */
+#overviewCard .villa-room-name,
+#overviewCard .villa-room-meta,
+#overviewCard .villa-room-price,
+#overviewCard #breakfastOptionGroup label,
+#overviewCard #breakfastOptionGroup span {
+  text-shadow: none !important;
+}
+
+#overviewCard .villa-room-name {
+  color: #0f172a !important;
+}
+
 #overviewCard .description-text,
 #overviewCard .pane-subtitle,
 #overviewCard .unit-rule,
