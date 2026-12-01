@@ -7009,3 +7009,33 @@ h3 {
     max-height: 580px !important;
   }
 }
+
+/* High-contrast crisp white text for all labels/copy sitting directly on frosted glass */
+#overviewCard .pane-title,
+#overviewCard .booking-form-title,
+#overviewCard .pane-subtitle,
+#overviewCard .residence-specs,
+#overviewCard .residence-specs .spec-item,
+#overviewCard .description-text,
+#overviewCard .section-subtitle,
+#overviewCard .amenity-category-title,
+#overviewCard .input-group label,
+#overviewCard .booking-note-label,
+#overviewCard .unit-picker > label,
+#overviewCard .unit-rule,
+#overviewCard .calendar-rules,
+#overviewCard .villa-layout,
+#overviewCard .villa-layout-list li,
+#overviewCard .house-rules-card h3,
+#overviewCard .house-rules-card p,
+#overviewCard .house-rules-card li {
+  color: #ffffff !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55) !important;
+}
+
+#overviewCard .description-text,
+#overviewCard .pane-subtitle,
+#overviewCard .unit-rule,
+#overviewCard .calendar-rules {
+  color: rgba(255, 255, 255, 0.94) !important;
+}
