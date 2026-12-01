@@ -7100,7 +7100,24 @@ h3 {
 .mf-dock-card.active span,
 .mf-dock-card.active .mf-dock-info,
 .stay-pin.active,
-.stay-pin.active * {
+.stay-pin.active *,
+.stay-pin-pill.active,
+.stay-pin-pill.active *,
+.stays-map-frame.is-fullscreen #btnResetView,
+.stays-map-frame.is-fullscreen #btnResetView *,
+.ctrl-btn.active,
+.ctrl-btn.active *,
+.btn-book-stay,
+.btn-book-stay * {
+  color: #0f172a !important;
+}
+
+/* Crisp dark text on white/cream cards inside Stay Glass Modal */
+#stayGlassModal .sgm-price,
+#stayGlassModal .sgm-count-pill,
+#stayGlassModal .sgm-spot-cta,
+#stayGlassModal .sgm-view-map-btn,
+#stayGlassModal .sgm-spot-dist {
   color: #0f172a !important;
 }
 
