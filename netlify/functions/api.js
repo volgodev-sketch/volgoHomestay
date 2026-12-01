@@ -3229,6 +3229,37 @@ app.get('/admin', async (req, res) => {
     \`;
   }
 
+  function compressImageToWebP(file, maxWidth = 1920, quality = 0.85) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        let w = img.naturalWidth || img.width;
+        let h = img.naturalHeight || img.height;
+        if (w > maxWidth) {
+          h = Math.round((h * maxWidth) / w);
+          w = maxWidth;
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        canvas.toBlob(
+          blob => (blob ? resolve(blob) : reject(new Error('Could not process image'))),
+          'image/webp',
+          quality
+        );
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(new Error('Invalid image file'));
+      };
+      img.src = url;
+    });
+  }
+
   async function uploadBackgroundImage(input) {
     const file = input && input.files && input.files[0];
     if (!file) return;
@@ -3237,17 +3268,23 @@ app.get('/admin', async (req, res) => {
       input.value = '';
       return;
     }
-    if (file.size > 4 * 1024 * 1024) {
-      showToast('Please choose an image under 4 MB.', 'error');
-      input.value = '';
-      return;
-    }
     try {
-      showToast('Uploading background image...');
+      showToast('Compressing & uploading background image...');
+      let payload = file;
+      let contentType = file.type || 'image/jpeg';
+      try {
+        payload = await compressImageToWebP(file);
+        contentType = 'image/webp';
+      } catch (_) {
+        if (file.size > 4 * 1024 * 1024) {
+          throw new Error('Please choose an image under 4 MB.');
+        }
+      }
       const res = await fetch('/api/admin/images', {
         method: 'POST',
-        headers: { 'Content-Type': file.type || 'image/jpeg' },
-        body: file
+        credentials: 'same-origin',
+        headers: { 'Content-Type': contentType },
+        body: payload
       });
       const data = await res.json();
       if (!res.ok || !data.url) throw new Error(data.error || 'Upload failed');
