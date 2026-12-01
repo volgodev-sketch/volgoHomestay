@@ -1828,8 +1828,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Load site settings (contact number & background images) and the stays together from server.
   Promise.all([
-    fetch('/api/site-settings').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
-    fetch('/api/homestays').then(res => res.json())
+    fetch('/api/site-settings', { cache: 'no-store' }).then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch('/api/homestays', { cache: 'no-store' }).then(res => res.json())
   ])
     .then(([settings, data]) => {
       siteSettings = { contact: {}, backgroundImages: [], ...settings };
