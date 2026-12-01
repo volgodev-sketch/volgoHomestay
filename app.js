@@ -834,8 +834,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const bounds = new window.maptilersdk.LngLatBounds();
       bounds.extend(catalogStay.lngLat);
       bounds.extend(place.lngLat);
+      const modalOpen = document.getElementById('stayGlassModal')?.classList.contains('active');
       staysMap.fitBounds(bounds, {
-        padding: { top: 60, bottom: 60, left: 60, right: 60 },
+        padding: {
+          top: 90,
+          bottom: 130,
+          left: 70,
+          right: (modalOpen && window.innerWidth > 900) ? 520 : 70
+        },
         maxZoom: isEden ? 14.5 : 15.4,
         duration: 650
       });
