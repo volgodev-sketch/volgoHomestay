@@ -7257,6 +7257,11 @@ h3 {
   color: #0f172a !important;
 }
 
+/* Ensure lightbox nav arrows never appear when lightbox is closed */
+#lightbox:not(.active) {
+  display: none !important;
+}
+
 /* Crisp dark text & clean containment inside .villa-guest-note white card */
 #overviewCard .villa-guest-note,
 #overviewCard .villa-guest-note * {
@@ -7351,6 +7356,11 @@ h3 {
 #priceTotalAmount,
 #priceSummaryContainer span {
   color: #0f172a !important;
+}
+
+/* Ensure lightbox nav arrows never appear when lightbox is closed */
+#lightbox:not(.active) {
+  display: none !important;
 }
 
 .villa-rooms {
