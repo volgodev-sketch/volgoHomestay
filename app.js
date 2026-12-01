@@ -2525,7 +2525,11 @@ document.addEventListener('DOMContentLoaded', () => {
         isRestricted: isRestricted || undefined,
         restrictedLabel: label,
         maxGuests: Rules.capacityFor(stay, sel),
-        getDayPrice: (dateStr) => Rules.nightPrice(stay, sel, dateStr),
+        getDayPrice: (dateStr) => {
+          const hasOverride = stay.dateOverrides && stay.dateOverrides[dateStr] != null;
+          const hasPeriod = Array.isArray(stay.pricingPeriods) && stay.pricingPeriods.some(p => p && p.from <= dateStr && dateStr <= p.to);
+          return (hasOverride || hasPeriod) ? Rules.nightPrice(stay, sel, dateStr) : null;
+        },
         onSelectionChange: handleDateSelection
       });
     }
