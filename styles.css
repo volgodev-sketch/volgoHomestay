@@ -7203,6 +7203,12 @@ h3 {
   }
 }
 
+/* Crisp black icons inside amenity cards */
+.amenity-card .material-symbols-outlined,
+.amenity-icon {
+  color: #0f172a !important;
+}
+
 /* Crisp dark text & clean containment inside .villa-guest-note white card */
 #overviewCard .villa-guest-note,
 #overviewCard .villa-guest-note * {
@@ -7245,6 +7251,12 @@ h3 {
   .stays-map-frame.is-fullscreen .map-weather-pill {
     bottom: 108px !important;
   }
+}
+
+/* Crisp black icons inside amenity cards */
+.amenity-card .material-symbols-outlined,
+.amenity-icon {
+  color: #0f172a !important;
 }
 
 .villa-rooms {
