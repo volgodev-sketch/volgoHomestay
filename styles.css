@@ -7203,6 +7203,12 @@ h3 {
   .stays-map-frame.is-fullscreen .map-weather-pill {
     bottom: 108px !important;
   }
+
+  .site-header .brand .logo {
+    height: 44px !important;
+    transform: scale(2.2) !important;
+    transform-origin: left center !important;
+  }
 }
 
 /* Crisp black icons inside amenity cards */
@@ -7303,6 +7309,12 @@ h3 {
 @media (max-width: 768px) {
   .stays-map-frame.is-fullscreen .map-weather-pill {
     bottom: 108px !important;
+  }
+
+  .site-header .brand .logo {
+    height: 44px !important;
+    transform: scale(2.2) !important;
+    transform-origin: left center !important;
   }
 }
 
