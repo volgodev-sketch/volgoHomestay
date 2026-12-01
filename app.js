@@ -2526,6 +2526,7 @@ document.addEventListener('DOMContentLoaded', () => {
         restrictedLabel: label,
         maxGuests: Rules.capacityFor(stay, sel),
         getDayPrice: (dateStr) => {
+          if (Rules.hasRooms(stay) || stay.id === 'volgo-villa-eden-beach') return null;
           const hasOverride = stay.dateOverrides && stay.dateOverrides[dateStr] != null;
           const hasPeriod = Array.isArray(stay.pricingPeriods) && stay.pricingPeriods.some(p => p && p.from <= dateStr && dateStr <= p.to);
           return (hasOverride || hasPeriod) ? Rules.nightPrice(stay, sel, dateStr) : null;
