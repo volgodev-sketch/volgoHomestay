@@ -1343,9 +1343,23 @@ document.addEventListener('DOMContentLoaded', () => {
     syncViewport();
   }
 
+  let staysMapDeferred = false;
   function initStaysMap() {
     const container = document.getElementById('staysMap');
     if (!container || typeof window.maptilersdk === 'undefined' || staysMap) return;
+
+    if (window.innerWidth <= 900 && !staysMapDeferred && 'IntersectionObserver' in window) {
+      staysMapDeferred = true;
+      const frame = document.getElementById('staysMapFrame') || container;
+      const obs = new IntersectionObserver((entries) => {
+        if (entries.some(e => e.isIntersecting)) {
+          obs.disconnect();
+          initStaysMap();
+        }
+      }, { rootMargin: '220px' });
+      obs.observe(frame);
+      return;
+    }
 
     try {
       window.maptilersdk.config.apiKey = MAPTILER_API_KEY;
