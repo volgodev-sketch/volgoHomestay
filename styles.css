@@ -7211,6 +7211,16 @@ h3 {
   color: #0f172a !important;
 }
 
+/* Prevent 2-column .gm-areas-grid from clipping on the right */
+#stayGlassModal .gm-areas-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+#stayGlassModal .gm-area-card {
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
 /* Crisp dark text & clean containment inside .villa-guest-note white card */
 #overviewCard .villa-guest-note,
 #overviewCard .villa-guest-note * {
@@ -7259,6 +7269,16 @@ h3 {
 .amenity-card .material-symbols-outlined,
 .amenity-icon {
   color: #0f172a !important;
+}
+
+/* Prevent 2-column .gm-areas-grid from clipping on the right */
+#stayGlassModal .gm-areas-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+#stayGlassModal .gm-area-card {
+  min-width: 0 !important;
+  overflow: hidden !important;
 }
 
 .villa-rooms {
