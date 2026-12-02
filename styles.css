@@ -7270,6 +7270,26 @@ h3 {
   display: none !important;
 }
 
+/* Google Reviews badge on VolGO White Town Stay card */
+.stay-google-review-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ffc800;
+  color: #0f172a !important;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  line-height: 1.3;
+  transition: background 0.15s ease;
+}
+
+.stay-google-review-pill:hover {
+  background: #e6b400;
+}
+
 /* Crisp dark text & clean containment inside .villa-guest-note white card */
 #overviewCard .villa-guest-note,
 #overviewCard .villa-guest-note * {
@@ -7377,6 +7397,26 @@ h3 {
   display: none !important;
 }
 
+/* Google Reviews badge on VolGO White Town Stay card */
+.stay-google-review-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ffc800;
+  color: #0f172a !important;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  line-height: 1.3;
+  transition: background 0.15s ease;
+}
+
+.stay-google-review-pill:hover {
+  background: #e6b400;
+}
+
 .villa-rooms {
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)) !important;
 }
@@ -7459,4 +7499,125 @@ h3 {
 #overviewCard .unit-rule,
 #overviewCard .calendar-rules {
   color: rgba(255, 255, 255, 0.94) !important;
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Runnable Customer Reviews Marquee (Top & Bottom, Glassy UI, >4.5★)
+   ─────────────────────────────────────────────────────────────────────────── */
+.reviews-marquee-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(1280px, calc(100% - 24px));
+  margin: 10px auto;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  overflow: hidden;
+  position: relative;
+  z-index: 15;
+}
+
+.reviews-marquee-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #ffc800;
+  color: #0f172a;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  box-shadow: 0 2px 8px rgba(255, 200, 0, 0.35);
+}
+
+.reviews-marquee-badge .rmb-star {
+  font-size: 13px;
+  line-height: 1;
+}
+
+.reviews-marquee-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+}
+
+.reviews-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: max-content;
+  animation: volgoReviewsMarquee 42s linear infinite;
+}
+
+.reviews-marquee-bar:hover .reviews-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes volgoReviewsMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.review-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  color: #0f172a;
+  font-size: 12.5px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.review-marquee-stars {
+  color: #d97706;
+  font-weight: 800;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.review-marquee-author {
+  font-weight: 700;
+  color: #0f172a;
+  flex-shrink: 0;
+}
+
+.review-marquee-text {
+  color: #1e293b;
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .reviews-marquee-bar {
+    width: calc(100% - 16px);
+    padding: 6px 10px;
+    gap: 8px;
+  }
+  .reviews-marquee-badge {
+    padding: 4px 9px;
+    font-size: 11px;
+  }
+  .reviews-marquee-badge .rmb-label {
+    display: none;
+  }
+  .review-marquee-item {
+    font-size: 12px;
+    padding: 4px 10px;
+  }
 }
