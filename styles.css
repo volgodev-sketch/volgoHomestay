@@ -7508,8 +7508,8 @@ h3 {
   display: flex;
   align-items: center;
   gap: 12px;
-  width: min(1280px, calc(100% - 24px));
-  margin: 10px auto;
+  width: min(720px, calc(100% - 32px));
+  margin: 10px auto 10px 16px;
   padding: 8px 14px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.58);
