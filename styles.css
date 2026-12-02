@@ -7270,6 +7270,26 @@ h3 {
   display: none !important;
 }
 
+/* Google Reviews badge on VolGO White Town Stay card */
+.stay-google-review-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ffc800;
+  color: #0f172a !important;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  line-height: 1.3;
+  transition: background 0.15s ease;
+}
+
+.stay-google-review-pill:hover {
+  background: #e6b400;
+}
+
 /* Crisp dark text & clean containment inside .villa-guest-note white card */
 #overviewCard .villa-guest-note,
 #overviewCard .villa-guest-note * {
@@ -7375,6 +7395,26 @@ h3 {
 /* Ensure lightbox nav arrows never appear when lightbox is closed */
 #lightbox:not(.active) {
   display: none !important;
+}
+
+/* Google Reviews badge on VolGO White Town Stay card */
+.stay-google-review-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ffc800;
+  color: #0f172a !important;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  line-height: 1.3;
+  transition: background 0.15s ease;
+}
+
+.stay-google-review-pill:hover {
+  background: #e6b400;
 }
 
 .villa-rooms {
