@@ -7522,6 +7522,15 @@ h3 {
   z-index: 15;
 }
 
+.reviews-marquee-bottom {
+  position: fixed;
+  bottom: 12px;
+  left: 16px;
+  margin: 0;
+  width: min(460px, calc(100% - 32px));
+  z-index: 45;
+}
+
 .reviews-marquee-badge {
   display: inline-flex;
   align-items: center;
