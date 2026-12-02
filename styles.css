@@ -7460,3 +7460,9 @@ h3 {
 #overviewCard .calendar-rules {
   color: rgba(255, 255, 255, 0.94) !important;
 }
+
+/* Keep bottom stay cards cleanly inside the viewport without clipping */
+.stay-cards {
+  margin-top: 6px !important;
+  margin-bottom: 12px !important;
+}
