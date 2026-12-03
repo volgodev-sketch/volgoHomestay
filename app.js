@@ -974,6 +974,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (place) {
           // Pan/fit map to show both the stay and the selected location
           showRouteToPlace(catalogStay, place, true);
+          speakRouteGuidance(catalogStay, place);
           if (window.innerWidth <= 900) {
             closeStayGlassModal(false);
             const mapEl = document.querySelector('.stays-map-frame');
@@ -3128,3 +3129,27 @@ document.addEventListener('DOMContentLoaded', () => {
   setTimeout(sync, 200);
   setTimeout(sync, 800);
 })();
+
+// ─────────────────────────────────────────────────────────────────────────────
+//  Google-Maps-style Voice Guidance for Nearby Locations
+// ─────────────────────────────────────────────────────────────────────────────
+function speakRouteGuidance(catalogStay, place) {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window) || !place) return;
+  try {
+    window.speechSynthesis.cancel();
+    const fromArea = (catalogStay && catalogStay.areaName) ? catalogStay.areaName : 'your stay';
+    const text = `From ${fromArea}, ${place.name} is ${place.distance} away, about a ${place.time}.`;
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-IN';
+    utter.rate = 0.98;
+    utter.pitch = 1.0;
+    const voices = window.speechSynthesis.getVoices();
+    const preferred =
+      voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en-in')) ||
+      voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en'));
+    if (preferred) utter.voice = preferred;
+    window.speechSynthesis.speak(utter);
+  } catch (_) {
+    // Ignore speech synthesis errors on restricted browsers
+  }
+}
