@@ -850,6 +850,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function openStayGlassModal(catalogStay, initialPlaceIdx = 0) {
     if (!catalogStay) return;
+    if (!isMapFullscreen && typeof toggleMapFullscreen === 'function') {
+      toggleMapFullscreen(true);
+    }
     activeStayCatalog = catalogStay;
     activePlaceIndex = initialPlaceIdx;
 
