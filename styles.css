@@ -7649,3 +7649,9 @@ h3 {
   max-height: 78vh !important;
   padding: 14px !important;
 }
+
+/* Always use a clean 1-column list inside the compact #stayGlassModalBox */
+#stayGlassModal .gm-areas-grid {
+  grid-template-columns: 1fr !important;
+  gap: 8px !important;
+}
