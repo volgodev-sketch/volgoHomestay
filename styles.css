@@ -7495,3 +7495,73 @@ h3 {
   visibility: visible !important;
   pointer-events: auto !important;
 }
+
+/* ===== Map Markers: Comment-bubble card + tail + pulsing dot ===== */
+.stay-map-pin {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+.stay-map-pin .pin-card,
+.stay-map-pin > div:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 8px;
+  background: #ffffff;
+  color: #1c1c1a;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(20, 20, 20, 0.18), 0 0 0 1px rgba(20, 20, 20, 0.05);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.stay-map-pin.hot .pin-card,
+.stay-map-pin.hot > div:first-child {
+  box-shadow: 0 10px 24px rgba(20, 20, 20, 0.22), 0 0 0 2px #ffc800;
+}
+
+.stay-map-pin::before {
+  content: "";
+  order: 2;
+  width: 0;
+  height: 0;
+  margin-top: -1px;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid #ffffff;
+  filter: drop-shadow(0 2px 1px rgba(20, 20, 20, 0.08));
+}
+
+.stay-map-pin::after {
+  content: "";
+  order: 3;
+  margin-top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #1e8e4e;
+  border: 3px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(20, 20, 20, 0.3), 0 0 0 0 rgba(30, 142, 78, 0.55);
+  animation: volgoPinPulse 1.8s ease-out infinite;
+}
+
+.stay-map-pin.hot::after {
+  background: #ffc800;
+  box-shadow: 0 1px 4px rgba(20, 20, 20, 0.3), 0 0 0 0 rgba(255, 200, 0, 0.65);
+}
+
+@keyframes volgoPinPulse {
+  0% {
+    box-shadow: 0 1px 4px rgba(20, 20, 20, 0.3), 0 0 0 0 rgba(30, 142, 78, 0.55);
+  }
+  100% {
+    box-shadow: 0 1px 4px rgba(20, 20, 20, 0.3), 0 0 0 14px rgba(30, 142, 78, 0);
+  }
+}
