@@ -851,7 +851,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function openStayGlassModal(catalogStay, initialPlaceIdx = 0) {
     if (!catalogStay) return;
     if (!isMapFullscreen && typeof toggleMapFullscreen === 'function') {
-      toggleMapFullscreen(true);
+      toggleMapFullscreen(true, true);
     }
     activeStayCatalog = catalogStay;
     activePlaceIndex = initialPlaceIdx;
@@ -1500,7 +1500,7 @@ document.addEventListener('DOMContentLoaded', () => {
         fitAllStaysView(false);
       });
 
-      toggleMapFullscreen = function(forceState) {
+      toggleMapFullscreen = function(forceState, keepPopup = false) {
         if (!staysMap) return;
         const frame = document.getElementById('staysMapFrame');
         const btnText = document.getElementById('btnResetViewText');
@@ -1517,12 +1517,14 @@ document.addEventListener('DOMContentLoaded', () => {
           const svg = btnReset?.querySelector('svg');
           if (svg) svg.innerHTML = '<path d="M18 6L6 18M6 6l12 12"/>';
 
-          closeStayGlassModal(true);
+          if (!keepPopup) {
+            closeStayGlassModal(true);
+          }
 
           setTimeout(() => {
             if (staysMap) {
               staysMap.resize();
-              fitAllStaysView(true, true);
+              fitAllStaysView(true, !keepPopup);
             }
           }, 120);
         } else {
