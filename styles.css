@@ -7488,3 +7488,10 @@ h3 {
 #stayGlassModal.active {
   z-index: 10050 !important;
 }
+
+#stayGlassModal.active {
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
