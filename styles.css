@@ -7482,3 +7482,9 @@ h3 {
     grid-template-columns: 1fr !important;
   }
 }
+
+/* Ensure proximity popup always appears above fullscreen map */
+#stayGlassModal,
+#stayGlassModal.active {
+  z-index: 10050 !important;
+}
