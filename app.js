@@ -576,7 +576,7 @@ document.addEventListener('DOMContentLoaded', () => {
       areaName: 'Ariyankuppam',
       price: 'from 2,700',
       thumb: 'assets/images/volgo_5.webp',
-      lngLat: [79.8140, 11.8952],
+      lngLat: [79.8050, 11.8960],
       beach: {
         name: 'Eden Beach (Blue Flag)',
         icon: '🏖️',
