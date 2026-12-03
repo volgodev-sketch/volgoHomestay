@@ -7509,21 +7509,38 @@ h3 {
   overflow: visible !important;
 }
 
-.stay-map-pin .pin-card,
-.stay-map-pin > div:first-child {
+.stay-map-pin .pin-card {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 14px 7px 8px;
+  padding: 6px 12px 6px 6px;
   background: #ffffff;
   color: #1c1c1a;
   border-radius: 14px;
   box-shadow: 0 6px 18px rgba(20, 20, 20, 0.18), 0 0 0 1px rgba(20, 20, 20, 0.05);
+  white-space: nowrap;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.stay-map-pin.hot .pin-card,
-.stay-map-pin.hot > div:first-child {
+.stay-map-pin .stay-pin-ic {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: #1e8e4e;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.stay-map-pin.hot .stay-pin-ic {
+  background: #ffc800;
+  color: #0f172a;
+}
+
+.stay-map-pin.hot .pin-card {
   box-shadow: 0 10px 24px rgba(20, 20, 20, 0.22), 0 0 0 2px #ffc800;
 }
 

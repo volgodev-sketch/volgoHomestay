@@ -1160,8 +1160,10 @@ document.addEventListener('DOMContentLoaded', () => {
       el.dataset.pin = loc.pin;
       el.dataset.id = loc.id;
       el.innerHTML = `
-        <span class="stay-pin-ic">🏠</span>
-        <span class="stay-pin-txt"><b>${loc.areaName}</b> · ₹${loc.price}</span>
+        <div class="pin-card">
+          <span class="stay-pin-ic">🏠</span>
+          <span class="stay-pin-txt"><b>${loc.areaName}</b> · ₹${loc.price}</span>
+        </div>
       `;
 
       el.addEventListener('click', (e) => {
