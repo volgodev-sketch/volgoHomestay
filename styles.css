@@ -7600,7 +7600,7 @@ h3 {
   width: 26px !important;
   height: 26px !important;
   border-radius: 8px !important;
-  background: #1f6fd1 !important;
+  background: var(--dest-color, #1f6fd1) !important;
   color: #ffffff !important;
   display: inline-flex !important;
   align-items: center !important;
@@ -7622,10 +7622,10 @@ h3 {
 }
 
 .beach-dest-marker .dest-pin-dot {
-  background: #1f6fd1 !important;
+  background: var(--dest-color, #1f6fd1) !important;
   border: 3px solid #ffffff !important;
 }
 
 .beach-dest-marker .dest-pin-pulse {
-  background: #1f6fd1 !important;
+  background: var(--dest-color, #1f6fd1) !important;
 }

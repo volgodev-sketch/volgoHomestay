@@ -767,6 +767,18 @@ document.addEventListener('DOMContentLoaded', () => {
     // Reflect the particular clicked area on the map with a destination pin marker
     const destEl = document.createElement('div');
     destEl.className = 'beach-dest-marker';
+    const placeLower = `${place.name || ''} ${place.type || ''}`.toLowerCase();
+    let destColor = '#0d9488'; // default teal (e.g. Auroville)
+    if (/beach|coastal|boat|ferry|backwater/.test(placeLower)) {
+      destColor = '#1f6fd1'; // blue for beaches & coastal
+    } else if (/market|bazaar|shop/.test(placeLower)) {
+      destColor = '#ea580c'; // orange for markets
+    } else if (/ashram|temple|church|spiritual/.test(placeLower)) {
+      destColor = '#7c3aed'; // purple for spiritual landmarks
+    } else if (/french|cafe|quarter|heritage/.test(placeLower)) {
+      destColor = '#b45309'; // warm amber for cafes & heritage
+    }
+    destEl.style.setProperty('--dest-color', destColor);
     destEl.innerHTML = `
       <div class="dest-bubble">
         <span class="dest-icon">${place.icon}</span>
