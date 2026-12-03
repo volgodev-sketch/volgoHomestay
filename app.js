@@ -960,8 +960,8 @@ document.addEventListener('DOMContentLoaded', () => {
         activePlaceIndex = idx;
         const place = places[idx];
         if (place) {
-          // Do not move or pan the map camera! Keep view completely stable where it is
-          showRouteToPlace(catalogStay, place, false);
+          // Pan/fit map to show both the stay and the selected location
+          showRouteToPlace(catalogStay, place, true);
           if (window.innerWidth <= 900) {
             closeStayGlassModal(false);
             const mapEl = document.querySelector('.stays-map-frame');
