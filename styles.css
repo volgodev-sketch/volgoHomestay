@@ -7629,3 +7629,13 @@ h3 {
 .beach-dest-marker .dest-pin-pulse {
   background: var(--dest-color, #1f6fd1) !important;
 }
+
+/* Allow user to resize the proximity popup box by dragging its corner */
+#stayGlassModalBox {
+  resize: both !important;
+  overflow: auto !important;
+  min-width: 320px !important;
+  min-height: 280px !important;
+  max-width: 94vw !important;
+  max-height: 90vh !important;
+}
