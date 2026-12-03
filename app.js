@@ -941,6 +941,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Open modal with ultra-glossy display
     modal.style.display = 'flex';
+    if (modal.parentElement !== document.body) {
+      document.body.appendChild(modal);
+    }
+    modal.style.display = 'flex';
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
 
