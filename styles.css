@@ -7630,12 +7630,22 @@ h3 {
   background: var(--dest-color, #1f6fd1) !important;
 }
 
-/* Allow user to resize the proximity popup box by dragging its corner */
+/* Compact proximity popup positioned on the right (over the sea) */
+@media (min-width: 768px) {
+  #stayGlassModal.open {
+    justify-content: flex-end !important;
+    align-items: center !important;
+    padding-right: 20px !important;
+  }
+}
+
 #stayGlassModalBox {
   resize: both !important;
   overflow: auto !important;
-  min-width: 320px !important;
-  min-height: 280px !important;
-  max-width: 94vw !important;
-  max-height: 90vh !important;
+  width: min(390px, 92vw) !important;
+  min-width: 300px !important;
+  min-height: 260px !important;
+  max-width: 92vw !important;
+  max-height: 78vh !important;
+  padding: 14px !important;
 }
