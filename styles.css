@@ -7655,3 +7655,10 @@ h3 {
   grid-template-columns: 1fr !important;
   gap: 8px !important;
 }
+
+/* Ensure "We'd love to host you" card never clips lines */
+.villa-guest-note {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
