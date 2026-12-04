@@ -3387,40 +3387,43 @@ app.get('/admin', async (req, res) => {
         return;
       }
       const admins = await res.json();
-      body.innerHTML = \`
-        <div class="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5 space-y-4">
-          <h3 class="text-base font-bold text-amber-400">Create Sub-Admin</h3>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <input id="newAdminUser" type="text" placeholder="Username" class="px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-700 text-sm text-white" />
-            <input id="newAdminPass" type="password" placeholder="Password" class="px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-700 text-sm text-white" />
-          </div>
-          <div class="flex flex-wrap gap-4 text-sm text-zinc-200">
-            <label class="flex items-center gap-2"><input type="checkbox" class="new-adm-perm" value="requests" checked /> Pending Requests</label>
-            <label class="flex items-center gap-2"><input type="checkbox" class="new-adm-perm" value="blocks" checked /> Blocks &amp; Pricing</label>
-            <label class="flex items-center gap-2"><input type="checkbox" class="new-adm-perm" value="audit" /> Audit Logs</label>
-            <label class="flex items-center gap-2"><input type="checkbox" class="new-adm-perm" value="settings" /> Website Settings</label>
-          </div>
-          <div class="flex flex-wrap gap-4 text-sm text-zinc-200 pt-1 border-t border-zinc-800">
-            <span class="text-xs font-semibold text-zinc-400 uppercase tracking-wider w-full">Assigned Stays:</span>
-            <label class="flex items-center gap-2"><input type="checkbox" class="new-adm-stay" value="volgo-homestay-first" checked /> VolGO White Town Stay</label>
-            <label class="flex items-center gap-2"><input type="checkbox" class="new-adm-stay" value="volgo-homestay-eden" checked /> Princess Villa (Eden 3BHK)</label>
-          </div>
-          <button type="button" onclick="window.createSubAdmin()" class="px-4 py-2 rounded-lg bg-amber-400 text-zinc-950 font-bold text-sm hover:bg-amber-300">Create Admin</button>
-        </div>
-        <div class="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5 space-y-3">
-          <h3 class="text-base font-bold text-white">Existing Sub-Admins (\${admins.length})</h3>
-          \${admins.length === 0 ? '<p class="text-sm text-zinc-400">No sub-admins created yet.</p>' : admins.map(a => \`
-            <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-zinc-950 border border-zinc-800">
-              <div>
-                <div class="font-semibold text-white text-sm">\${a.username}</div>
-                <div class="text-xs text-zinc-400">Visible: \${(a.permissions || []).join(', ')}</div>
-                <div class="text-xs text-amber-300/80">Stays: \${(a.stays || ['*']).join(', ')}</div>
-              </div>
-              <button type="button" onclick="window.deleteSubAdmin('\${a.id}')" class="px-3 py-1 rounded-lg bg-red-500/20 text-red-300 text-xs font-semibold hover:bg-red-500/30">Delete</button>
-            </div>
-          \`).join('')}
-        </div>
-      \`;
+      const rowsHtml = admins.length === 0
+        ? '<p class="text-sm text-zinc-400">No sub-admins created yet.</p>'
+        : admins.map(function(a) {
+            return '<div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-zinc-950 border border-zinc-800">' +
+              '<div>' +
+                '<div class="font-semibold text-white text-sm">' + a.username + '</div>' +
+                '<div class="text-xs text-zinc-400">Visible: ' + (a.permissions || []).join(', ') + '</div>' +
+                '<div class="text-xs text-amber-300/80">Stays: ' + (a.stays || ['*']).join(', ') + '</div>' +
+              '</div>' +
+              '<button type="button" onclick="window.deleteSubAdmin(\'' + a.id + '\')" class="px-3 py-1 rounded-lg bg-red-500/20 text-red-300 text-xs font-semibold hover:bg-red-500/30">Delete</button>' +
+            '</div>';
+          }).join('');
+
+      body.innerHTML =
+        '<div class="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5 space-y-4">' +
+          '<h3 class="text-base font-bold text-amber-400">Create Sub-Admin</h3>' +
+          '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
+            '<input id="newAdminUser" type="text" placeholder="Username" class="px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-700 text-sm text-white" />' +
+            '<input id="newAdminPass" type="password" placeholder="Password" class="px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-700 text-sm text-white" />' +
+          '</div>' +
+          '<div class="flex flex-wrap gap-4 text-sm text-zinc-200">' +
+            '<label class="flex items-center gap-2"><input type="checkbox" class="new-adm-perm" value="requests" checked /> Pending Requests</label>' +
+            '<label class="flex items-center gap-2"><input type="checkbox" class="new-adm-perm" value="blocks" checked /> Blocks &amp; Pricing</label>' +
+            '<label class="flex items-center gap-2"><input type="checkbox" class="new-adm-perm" value="audit" /> Audit Logs</label>' +
+            '<label class="flex items-center gap-2"><input type="checkbox" class="new-adm-perm" value="settings" /> Website Settings</label>' +
+          '</div>' +
+          '<div class="flex flex-wrap gap-4 text-sm text-zinc-200 pt-1 border-t border-zinc-800">' +
+            '<span class="text-xs font-semibold text-zinc-400 uppercase tracking-wider w-full">Assigned Stays:</span>' +
+            '<label class="flex items-center gap-2"><input type="checkbox" class="new-adm-stay" value="volgo-homestay-first" checked /> VolGO White Town Stay</label>' +
+            '<label class="flex items-center gap-2"><input type="checkbox" class="new-adm-stay" value="volgo-homestay-eden" checked /> Princess Villa (Eden 3BHK)</label>' +
+          '</div>' +
+          '<button type="button" onclick="window.createSubAdmin()" class="px-4 py-2 rounded-lg bg-amber-400 text-zinc-950 font-bold text-sm hover:bg-amber-300">Create Admin</button>' +
+        '</div>' +
+        '<div class="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5 space-y-3">' +
+          '<h3 class="text-base font-bold text-white">Existing Sub-Admins (' + admins.length + ')</h3>' +
+          rowsHtml +
+        '</div>';
     } catch (_) {
       body.innerHTML = '<p class="text-sm text-red-400">Failed to load admins.</p>';
     }
