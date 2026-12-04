@@ -622,13 +622,25 @@ app.get('/api/homestays', async (req, res) => {
       const existing = Array.isArray(princessStay.gallery) ? princessStay.gallery : [];
       princessStay.gallery = [...new Set([...existing, ...princessPhotos])];
       if (Array.isArray(princessStay.imageCategories)) {
-        const hasNewCat = princessStay.imageCategories.some(c => c && c.title === 'Kitchen, Living & Amenities');
-        if (!hasNewCat) {
-          princessStay.imageCategories.push({
-            title: 'Kitchen, Living & Amenities',
-            images: princessPhotos
-          });
-        }
+        const categoriesToAdd = [
+          {
+            title: 'Kitchen & Dining',
+            images: [1, 2, 3, 5, 6, 9, 14].map(n => `assets/images/princess/princess_${n}.jpg`)
+          },
+          {
+            title: 'Living & Hall',
+            images: [8, 10, 11, 12, 15].map(n => `assets/images/princess/princess_${n}.jpg`)
+          },
+          {
+            title: 'Utility, Laundry & Power Backup',
+            images: [4, 7, 13].map(n => `assets/images/princess/princess_${n}.jpg`)
+          }
+        ];
+        categoriesToAdd.forEach(cat => {
+          if (!princessStay.imageCategories.some(c => c && c.title === cat.title)) {
+            princessStay.imageCategories.push(cat);
+          }
+        });
       }
     }
     // Stays switched off in the admin panel (e.g. still waiting for photos) are hidden.
