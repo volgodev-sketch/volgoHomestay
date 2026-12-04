@@ -3361,7 +3361,7 @@ app.get('/admin', async (req, res) => {
           adminBtn.innerHTML = '<span>🛡️</span> <span>Manage Admins</span>';
           sampleBtn.parentElement.appendChild(adminBtn);
         }
-        const settingsTab = document.getElementById('tab-settings');
+        const settingsTab = document.getElementById((ADMIN_TABS.settings && ADMIN_TABS.settings.view) || 'view-settings');
         if (settingsTab && settingsTab.parentElement) {
           const adminsTab = document.createElement('div');
           adminsTab.id = 'tab-admins';
