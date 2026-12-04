@@ -7662,3 +7662,18 @@ h3 {
   max-height: none !important;
   overflow: visible !important;
 }
+
+/* Ensure Gallery carousel left & right arrows are always visible and clickable */
+.gallery-nav-btn.prev {
+  left: 8px !important;
+  z-index: 25 !important;
+  display: flex !important;
+  opacity: 0.95 !important;
+}
+
+.gallery-nav-btn.next {
+  right: 8px !important;
+  z-index: 25 !important;
+  display: flex !important;
+  opacity: 0.95 !important;
+}
