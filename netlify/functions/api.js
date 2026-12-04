@@ -3301,6 +3301,7 @@ app.get('/admin', async (req, res) => {
   };
 
   function switchAdminTab(tabKey) {
+    if (!ADMIN_TABS.admins) ADMIN_TABS.admins = { view: 'tab-admins', title: 'Manage Admins' };
     const config = ADMIN_TABS[tabKey] || ADMIN_TABS.overview;
     Object.keys(ADMIN_TABS).forEach(k => {
       const el = document.getElementById(ADMIN_TABS[k].view);
@@ -3354,6 +3355,7 @@ app.get('/admin', async (req, res) => {
         if (sampleBtn && sampleBtn.parentElement) {
           const adminBtn = document.createElement('button');
           adminBtn.type = 'button';
+          adminBtn.id = 'nav-admins';
           adminBtn.className = sampleBtn.className;
           adminBtn.setAttribute('onclick', "switchAdminTab('admins')");
           adminBtn.innerHTML = '<span>🛡️</span> <span>Manage Admins</span>';
