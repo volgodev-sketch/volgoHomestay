@@ -703,6 +703,37 @@ app.post('/api/admin/admins', authMiddleware, async (req, res) => {
   }
 });
 
+app.put('/api/admin/admins/:id', authMiddleware, async (req, res) => {
+  if (req.adminRole !== 'superadmin') {
+    return res.status(403).json({ error: 'Forbidden: Super Admin access required.' });
+  }
+  try {
+    const { password, permissions, stays } = req.body || {};
+    const settings = (await getBlob('SETTINGS_FILE')) || {};
+    const admins = Array.isArray(settings.admins) ? settings.admins : [];
+    const idx = admins.findIndex((a) => a.id === req.params.id);
+    if (idx === -1) {
+      return res.status(404).json({ error: 'Admin not found.' });
+    }
+    const allowedTabs = ['requests', 'blocks', 'audit', 'settings'];
+    if (Array.isArray(permissions)) {
+      const cleanPerms = permissions.filter((p) => allowedTabs.includes(p));
+      admins[idx].permissions = cleanPerms.length ? cleanPerms : ['requests'];
+    }
+    if (Array.isArray(stays) && stays.length > 0) {
+      admins[idx].stays = stays;
+    }
+    if (typeof password === 'string' && password.trim()) {
+      admins[idx].passwordHash = crypto.createHash('sha256').update(password.trim()).digest('hex');
+    }
+    settings.admins = admins;
+    await setBlob('SETTINGS_FILE', settings);
+    res.json({ success: true });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to update admin.' });
+  }
+});
+
 app.delete('/api/admin/admins/:id', authMiddleware, async (req, res) => {
   if (req.adminRole !== 'superadmin') {
     return res.status(403).json({ error: 'Forbidden: Super Admin access required.' });
@@ -3445,7 +3476,10 @@ app.get('/admin', async (req, res) => {
                 '<div class="text-xs text-zinc-400">Visible: ' + (a.permissions || []).join(', ') + '</div>' +
                 '<div class="text-xs text-amber-300/80">Stays: ' + (a.stays || ['*']).join(', ') + '</div>' +
               '</div>' +
-              '<button type="button" data-id="' + a.id + '" onclick="window.deleteSubAdmin(this.dataset.id)" class="px-3 py-1 rounded-lg bg-red-500/20 text-red-300 text-xs font-semibold hover:bg-red-500/30">Delete</button>' +
+              '<div class="flex items-center gap-2">' +
+                '<button type="button" data-id="' + a.id + '" onclick="window.editSubAdmin(this.dataset.id)" class="px-3 py-1 rounded-lg bg-amber-400/20 text-amber-300 text-xs font-semibold hover:bg-amber-400/30">Edit</button>' +
+                '<button type="button" data-id="' + a.id + '" onclick="window.deleteSubAdmin(this.dataset.id)" class="px-3 py-1 rounded-lg bg-red-500/20 text-red-300 text-xs font-semibold hover:bg-red-500/30">Delete</button>' +
+              '</div>' +
             '</div>';
           }).join('');
 
@@ -3478,11 +3512,44 @@ app.get('/admin', async (req, res) => {
     }
   }
 
+  window.editSubAdmin = async function(id) {
+    const res = await fetch('/api/admin/admins');
+    if (!res.ok) return;
+    const admins = await res.json();
+    const adm = admins.find(function(a) { return a.id === id; });
+    if (!adm) return;
+    const userEl = document.getElementById('newAdminUser');
+    const passEl = document.getElementById('newAdminPass');
+    if (userEl) { userEl.value = adm.username; userEl.disabled = true; }
+    if (passEl) { passEl.value = ''; passEl.placeholder = 'New password (leave blank to keep)'; }
+    document.querySelectorAll('.new-adm-perm').forEach(function(cb) {
+      cb.checked = (adm.permissions || []).includes(cb.value);
+    });
+    document.querySelectorAll('.new-adm-stay').forEach(function(cb) {
+      cb.checked = (adm.stays || ['*']).includes('*') || (adm.stays || []).includes(cb.value);
+    });
+    window._editingAdminId = id;
+    const btn = document.querySelector('[onclick="window.createSubAdmin()"]');
+    if (btn) btn.textContent = 'Save Changes';
+  };
+
   window.createSubAdmin = async function() {
     const username = (document.getElementById('newAdminUser')?.value || '').trim();
     const password = (document.getElementById('newAdminPass')?.value || '').trim();
     const permissions = Array.from(document.querySelectorAll('.new-adm-perm:checked')).map(cb => cb.value);
     const stays = Array.from(document.querySelectorAll('.new-adm-stay:checked')).map(cb => cb.value);
+    if (window._editingAdminId) {
+      const editId = window._editingAdminId;
+      window._editingAdminId = null;
+      const res = await fetch('/api/admin/admins/' + encodeURIComponent(editId), {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password, permissions, stays })
+      });
+      const data = await res.json();
+      if (!res.ok) return alert(data.error || 'Failed to update admin.');
+      return loadAdminUsers();
+    }
     if (!username || !password) return alert('Please enter username and password.');
     const res = await fetch('/api/admin/admins', {
       method: 'POST',
