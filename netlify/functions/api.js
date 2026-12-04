@@ -3387,7 +3387,7 @@ app.get('/admin', async (req, res) => {
 
       // Always hide iCal Sync and Website Settings for sub-admins
       if (!isSuper) {
-        ['nav-ical', 'nav-settings'].forEach((id) => {
+        ['nav-sync', 'nav-ical', 'nav-settings'].forEach((id) => {
           const el = document.getElementById(id);
           if (el) el.style.display = 'none';
         });
