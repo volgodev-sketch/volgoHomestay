@@ -2877,6 +2877,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Lightbox View Logic
   function openLightbox(index) {
+    if (currentHomestay && (!Array.isArray(currentHomestay.images) || !currentHomestay.images.length)) {
+      currentHomestay.images = (currentHomestay.imageCategories || []).flatMap(c => c.images || []);
+    }
+    if (lightbox && lightbox.parentElement !== document.body) {
+      document.body.appendChild(lightbox);
+    }
     lightboxActiveIndex = index;
     updateLightboxContent();
     lightbox.classList.add('active');
