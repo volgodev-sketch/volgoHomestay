@@ -3423,6 +3423,13 @@ app.get('/admin', async (req, res) => {
         document.querySelectorAll('button').forEach((b) => {
           if ((b.textContent || '').includes('Add Stay')) b.style.display = 'none';
         });
+        // Update MANAGED STAYS count to reflect assigned stays only
+        document.querySelectorAll('div').forEach((el) => {
+          if (el.children.length >= 2 && (el.textContent || '').includes('MANAGED STAYS')) {
+            const numEl = el.querySelector('.text-2xl, .text-3xl');
+            if (numEl) numEl.textContent = String(assignedStays.length);
+          }
+        });
 
         const matchesStay = (opt) => {
           const val = (opt.value || '').toLowerCase();
