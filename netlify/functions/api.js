@@ -666,7 +666,7 @@ app.post('/api/admin/admins', authMiddleware, async (req, res) => {
     if (!cleanUser || !cleanPass) {
       return res.status(400).json({ error: 'Username and password are required.' });
     }
-    const allowedTabs = ['requests', 'blocks', 'audit', 'settings'];
+    const allowedTabs = ['overview', 'requests', 'details', 'pricing', 'blocks', 'sync', 'settings', 'audit'];
     const cleanPerms = Array.isArray(permissions)
       ? permissions.filter((p) => allowedTabs.includes(p))
       : ['requests'];
@@ -715,7 +715,7 @@ app.put('/api/admin/admins/:id', authMiddleware, async (req, res) => {
     if (idx === -1) {
       return res.status(404).json({ error: 'Admin not found.' });
     }
-    const allowedTabs = ['requests', 'blocks', 'audit', 'settings'];
+    const allowedTabs = ['overview', 'requests', 'details', 'pricing', 'blocks', 'sync', 'settings', 'audit'];
     if (Array.isArray(permissions)) {
       const cleanPerms = permissions.filter((p) => allowedTabs.includes(p));
       admins[idx].permissions = cleanPerms.length ? cleanPerms : ['requests'];
@@ -3524,10 +3524,14 @@ app.get('/admin', async (req, res) => {
             '<input id="newAdminPass" type="password" placeholder="Password" class="px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-700 text-sm text-white" />' +
           '</div>' +
           '<div class="flex flex-wrap gap-4 text-sm text-zinc-200">' +
+            '<label class="flex items-center gap-2"><input type="checkbox" class="new-adm-perm" value="overview" checked /> Overview</label>' +
             '<label class="flex items-center gap-2"><input type="checkbox" class="new-adm-perm" value="requests" checked /> Pending Requests</label>' +
-            '<label class="flex items-center gap-2"><input type="checkbox" class="new-adm-perm" value="blocks" checked /> Blocks &amp; Pricing</label>' +
-            '<label class="flex items-center gap-2"><input type="checkbox" class="new-adm-perm" value="audit" /> Audit Logs</label>' +
+            '<label class="flex items-center gap-2"><input type="checkbox" class="new-adm-perm" value="details" checked /> Stay Details</label>' +
+            '<label class="flex items-center gap-2"><input type="checkbox" class="new-adm-perm" value="pricing" checked /> Pricing &amp; Promos</label>' +
+            '<label class="flex items-center gap-2"><input type="checkbox" class="new-adm-perm" value="blocks" checked /> Block Dates</label>' +
+            '<label class="flex items-center gap-2"><input type="checkbox" class="new-adm-perm" value="sync" /> iCal Sync</label>' +
             '<label class="flex items-center gap-2"><input type="checkbox" class="new-adm-perm" value="settings" /> Website Settings</label>' +
+            '<label class="flex items-center gap-2"><input type="checkbox" class="new-adm-perm" value="audit" /> Audit Logs</label>' +
           '</div>' +
           '<div class="flex flex-wrap gap-4 text-sm text-zinc-200 pt-1 border-t border-zinc-800">' +
             '<span class="text-xs font-semibold text-zinc-400 uppercase tracking-wider w-full">Assigned Stays:</span>' +
