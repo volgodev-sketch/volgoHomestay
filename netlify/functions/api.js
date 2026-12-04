@@ -577,6 +577,7 @@ function authMiddleware(req, res, next) {
     req.adminPermissions = Array.isArray(decoded.permissions)
       ? decoded.permissions
       : ['requests', 'blocks', 'audit', 'settings', 'admins'];
+    req.adminStays = Array.isArray(decoded.stays) ? decoded.stays : ['*'];
     next();
   } catch (err) {
     res.clearCookie('volgo_session');
@@ -622,12 +623,13 @@ app.get('/api/homestays', async (req, res) => {
   }
 });
 
-// GET /api/admin/me – current logged-in admin role & visible permissions
+// GET /api/admin/me – current logged-in admin role, visible permissions & assigned stays
 app.get('/api/admin/me', authMiddleware, (req, res) => {
   res.json({
     username: req.adminUser,
     role: req.adminRole || 'superadmin',
-    permissions: req.adminPermissions || ['requests', 'blocks', 'audit', 'settings', 'admins']
+    permissions: req.adminPermissions || ['requests', 'blocks', 'audit', 'settings', 'admins'],
+    stays: req.adminStays || ['*']
   });
 });
 
@@ -644,6 +646,7 @@ app.get('/api/admin/admins', authMiddleware, async (req, res) => {
         id: a.id,
         username: a.username,
         permissions: Array.isArray(a.permissions) ? a.permissions : [],
+        stays: Array.isArray(a.stays) ? a.stays : ['*'],
         createdAt: a.createdAt || null
       }))
     );
@@ -657,7 +660,7 @@ app.post('/api/admin/admins', authMiddleware, async (req, res) => {
     return res.status(403).json({ error: 'Forbidden: Super Admin access required.' });
   }
   try {
-    const { username, password, permissions } = req.body || {};
+    const { username, password, permissions, stays } = req.body || {};
     const cleanUser = typeof username === 'string' ? username.trim() : '';
     const cleanPass = typeof password === 'string' ? password.trim() : '';
     if (!cleanUser || !cleanPass) {
@@ -667,6 +670,7 @@ app.post('/api/admin/admins', authMiddleware, async (req, res) => {
     const cleanPerms = Array.isArray(permissions)
       ? permissions.filter((p) => allowedTabs.includes(p))
       : ['requests'];
+    const cleanStays = Array.isArray(stays) && stays.length > 0 ? stays : ['*'];
 
     const settings = (await getBlob('SETTINGS_FILE')) || {};
     const admins = Array.isArray(settings.admins) ? settings.admins : [];
@@ -679,6 +683,7 @@ app.post('/api/admin/admins', authMiddleware, async (req, res) => {
       username: cleanUser,
       passwordHash: crypto.createHash('sha256').update(cleanPass).digest('hex'),
       permissions: cleanPerms.length ? cleanPerms : ['requests'],
+      stays: cleanStays,
       createdAt: new Date().toISOString()
     };
     settings.admins = [...admins, newAdmin];
@@ -689,6 +694,7 @@ app.post('/api/admin/admins', authMiddleware, async (req, res) => {
         id: newAdmin.id,
         username: newAdmin.username,
         permissions: newAdmin.permissions,
+        stays: newAdmin.stays,
         createdAt: newAdmin.createdAt
       }
     });
@@ -1100,11 +1106,13 @@ app.post('/api/admin/login', applyRateLimit, async (req, res) => {
   let matchedRole = null;
   let matchedUser = null;
   let matchedPermissions = null;
+  let matchedStays = ['*'];
 
   if (cleanUser === targetUser.toLowerCase() && cleanPass === targetPass) {
     matchedRole = 'superadmin';
     matchedUser = targetUser;
     matchedPermissions = ['requests', 'blocks', 'audit', 'settings', 'admins'];
+    matchedStays = ['*'];
   } else {
     try {
       const settings = await getBlob('SETTINGS_FILE');
@@ -1117,6 +1125,7 @@ app.post('/api/admin/login', applyRateLimit, async (req, res) => {
         matchedRole = 'admin';
         matchedUser = found.username;
         matchedPermissions = Array.isArray(found.permissions) ? found.permissions : ['requests'];
+        matchedStays = Array.isArray(found.stays) && found.stays.length > 0 ? found.stays : ['*'];
       }
     } catch (_) {}
   }
@@ -1130,7 +1139,7 @@ app.post('/api/admin/login', applyRateLimit, async (req, res) => {
 
   if (!isOtpEnabled) {
     const token = jwt.sign(
-      { username: matchedUser, role: matchedRole, permissions: matchedPermissions },
+      { username: matchedUser, role: matchedRole, permissions: matchedPermissions, stays: matchedStays },
       JWT_SECRET,
       { expiresIn: '2h' }
     );
@@ -3391,6 +3400,11 @@ app.get('/admin', async (req, res) => {
             <label class="flex items-center gap-2"><input type="checkbox" class="new-adm-perm" value="audit" /> Audit Logs</label>
             <label class="flex items-center gap-2"><input type="checkbox" class="new-adm-perm" value="settings" /> Website Settings</label>
           </div>
+          <div class="flex flex-wrap gap-4 text-sm text-zinc-200 pt-1 border-t border-zinc-800">
+            <span class="text-xs font-semibold text-zinc-400 uppercase tracking-wider w-full">Assigned Stays:</span>
+            <label class="flex items-center gap-2"><input type="checkbox" class="new-adm-stay" value="volgo-homestay-first" checked /> VolGO White Town Stay</label>
+            <label class="flex items-center gap-2"><input type="checkbox" class="new-adm-stay" value="volgo-homestay-eden" checked /> Princess Villa (Eden 3BHK)</label>
+          </div>
           <button type="button" onclick="window.createSubAdmin()" class="px-4 py-2 rounded-lg bg-amber-400 text-zinc-950 font-bold text-sm hover:bg-amber-300">Create Admin</button>
         </div>
         <div class="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5 space-y-3">
@@ -3400,6 +3414,7 @@ app.get('/admin', async (req, res) => {
               <div>
                 <div class="font-semibold text-white text-sm">\${a.username}</div>
                 <div class="text-xs text-zinc-400">Visible: \${(a.permissions || []).join(', ')}</div>
+                <div class="text-xs text-amber-300/80">Stays: \${(a.stays || ['*']).join(', ')}</div>
               </div>
               <button type="button" onclick="window.deleteSubAdmin('\${a.id}')" class="px-3 py-1 rounded-lg bg-red-500/20 text-red-300 text-xs font-semibold hover:bg-red-500/30">Delete</button>
             </div>
@@ -3415,11 +3430,12 @@ app.get('/admin', async (req, res) => {
     const username = (document.getElementById('newAdminUser')?.value || '').trim();
     const password = (document.getElementById('newAdminPass')?.value || '').trim();
     const permissions = Array.from(document.querySelectorAll('.new-adm-perm:checked')).map(cb => cb.value);
+    const stays = Array.from(document.querySelectorAll('.new-adm-stay:checked')).map(cb => cb.value);
     if (!username || !password) return alert('Please enter username and password.');
     const res = await fetch('/api/admin/admins', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ username, password, permissions })
+      body: JSON.stringify({ username, password, permissions, stays })
     });
     const data = await res.json();
     if (!res.ok) return alert(data.error || 'Failed to create admin.');
