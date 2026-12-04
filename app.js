@@ -2363,6 +2363,7 @@ document.addEventListener('DOMContentLoaded', () => {
       };
       carousel.addEventListener('scroll', checkButtons, { passive: true });
       window.addEventListener('resize', checkButtons);
+      if (window.ResizeObserver) new ResizeObserver(checkButtons).observe(carousel);
 
       carouselWrapper.append(prevBtn, carousel, nextBtn);
       galleryGrid.appendChild(carouselWrapper);
