@@ -3470,12 +3470,14 @@ app.get('/admin', async (req, res) => {
         const filterPropertySelect = () => {
           const sel = document.getElementById('propertySelect');
           if (!sel || sel.options.length === 0) return;
+          let removedAny = false;
           Array.from(sel.options).forEach((opt) => {
             if (!matchesStay(opt)) {
               opt.remove();
+              removedAny = true;
             }
           });
-          if (sel.options.length > 0 && !matchesStay(sel.options[sel.selectedIndex])) {
+          if (removedAny && sel.options.length > 0) {
             sel.value = sel.options[0].value;
             sel.dispatchEvent(new Event('change'));
           }
