@@ -3639,6 +3639,63 @@ app.get('/admin', async (req, res) => {
       parent.insertBefore(upBtn, btn);
       parent.insertBefore(downBtn, btn);
     });
+
+    // Add Upload button next to Cover Photo input
+    document.querySelectorAll('label').forEach((lbl) => {
+      if ((lbl.textContent || '').trim().toUpperCase() !== 'COVER PHOTO') return;
+      const wrap = lbl.parentElement;
+      if (!wrap || wrap.querySelector('.cover-upload-btn')) return;
+      const input = wrap.querySelector('input');
+      if (!input) return;
+
+      const row = document.createElement('div');
+      row.className = 'flex items-center gap-2';
+      input.parentElement.insertBefore(row, input);
+      row.appendChild(input);
+      input.classList.add('flex-1');
+
+      const fileInput = document.createElement('input');
+      fileInput.type = 'file';
+      fileInput.accept = 'image/*';
+      fileInput.className = 'hidden';
+
+      const upBtn = document.createElement('button');
+      upBtn.type = 'button';
+      upBtn.className = 'cover-upload-btn px-3 py-2 rounded-lg bg-amber-400/20 text-amber-300 text-xs font-semibold hover:bg-amber-400/30 whitespace-nowrap';
+      upBtn.textContent = '📁 Upload Cover';
+      upBtn.onclick = () => fileInput.click();
+
+      fileInput.onchange = async () => {
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+        upBtn.textContent = 'Uploading...';
+        try {
+          const reader = new FileReader();
+          reader.onload = async () => {
+            const resp = await fetch('/api/admin/images', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ dataUrl: reader.result, filename: file.name })
+            });
+            const data = await resp.json();
+            if (resp.ok && data.url) {
+              input.value = data.url;
+              input.dispatchEvent(new Event('input', { bubbles: true }));
+              input.dispatchEvent(new Event('change', { bubbles: true }));
+            } else {
+              alert(data.error || 'Upload failed.');
+            }
+            upBtn.textContent = '📁 Upload Cover';
+          };
+          reader.readAsDataURL(file);
+        } catch (_) {
+          upBtn.textContent = '📁 Upload Cover';
+        }
+      };
+
+      row.appendChild(upBtn);
+      row.appendChild(fileInput);
+    });
   }
   setInterval(attachPhotoGroupReorderButtons, 1000);
 
