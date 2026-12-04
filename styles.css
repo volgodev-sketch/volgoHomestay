@@ -7680,3 +7680,8 @@ h3 {
   right: 8px !important;
   z-index: 25 !important;
 }
+
+/* Prevent scroll-snap from snapping back to first photo when clicking < or > */
+.gallery-carousel {
+  scroll-snap-type: none !important;
+}
