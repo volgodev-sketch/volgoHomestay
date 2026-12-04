@@ -687,7 +687,7 @@ app.post('/api/admin/admins', authMiddleware, async (req, res) => {
       createdAt: new Date().toISOString()
     };
     settings.admins = [...admins, newAdmin];
-    await saveBlob('SETTINGS_FILE', settings);
+    await setBlob('SETTINGS_FILE', settings);
     res.json({
       success: true,
       admin: {
@@ -711,7 +711,7 @@ app.delete('/api/admin/admins/:id', authMiddleware, async (req, res) => {
     const settings = (await getBlob('SETTINGS_FILE')) || {};
     const admins = Array.isArray(settings.admins) ? settings.admins : [];
     settings.admins = admins.filter((a) => a.id !== req.params.id);
-    await saveBlob('SETTINGS_FILE', settings);
+    await setBlob('SETTINGS_FILE', settings);
     res.json({ success: true });
   } catch (err) {
     res.status(500).json({ error: 'Failed to delete admin.' });
