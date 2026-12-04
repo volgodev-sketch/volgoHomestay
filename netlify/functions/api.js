@@ -3444,15 +3444,14 @@ app.get('/admin', async (req, res) => {
         document.querySelectorAll('button').forEach((b) => {
           if ((b.textContent || '').includes('Add Stay')) b.style.display = 'none';
         });
-        // Update MANAGED STAYS count to reflect assigned stays only, and hide SYNC FEEDS card
+        // Update Managed Stays count to reflect assigned stays only, and hide Sync Feeds (iCal) card
+        const feedsCard = document.getElementById('statFeedsCount')?.parentElement;
+        if (feedsCard) feedsCard.style.display = 'none';
         document.querySelectorAll('div').forEach((el) => {
-          const txt = el.textContent || '';
-          if (el.children.length >= 2 && txt.includes('MANAGED STAYS')) {
+          const txt = (el.textContent || '').toLowerCase();
+          if (el.children.length >= 2 && txt.includes('managed stays')) {
             const numEl = el.querySelector('.text-2xl, .text-3xl');
             if (numEl) numEl.textContent = String(assignedStays.length);
-          }
-          if (el.children.length >= 2 && txt.includes('SYNC FEEDS') && el.className.includes('rounded')) {
-            el.style.display = 'none';
           }
         });
 
