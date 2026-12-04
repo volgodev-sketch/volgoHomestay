@@ -7663,7 +7663,12 @@ h3 {
   overflow: visible !important;
 }
 
-/* Ensure Gallery carousel left & right arrows sit cleanly above images */
+/* Ensure Gallery carousel left & right arrows sit cleanly above images without blinking */
+.gallery-nav-btn {
+  animation: none !important;
+  transition: background 0.15s ease, transform 0.15s ease !important;
+}
+
 .gallery-nav-btn.prev {
   left: 8px !important;
   z-index: 25 !important;

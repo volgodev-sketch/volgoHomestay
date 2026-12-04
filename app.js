@@ -2353,12 +2353,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const checkButtons = () => {
         const maxScrollLeft = carousel.scrollWidth - carousel.clientWidth;
-        prevBtn.style.display = carousel.scrollLeft <= 0 ? 'none' : 'flex';
-        nextBtn.style.display = carousel.scrollLeft >= maxScrollLeft - 1 ? 'none' : 'flex';
-        if (carousel.scrollWidth <= carousel.clientWidth) {
+        if (maxScrollLeft <= 4) {
           prevBtn.style.display = 'none';
           nextBtn.style.display = 'none';
+          return;
         }
+        prevBtn.style.display = carousel.scrollLeft > 4 ? 'flex' : 'none';
+        nextBtn.style.display = carousel.scrollLeft < maxScrollLeft - 4 ? 'flex' : 'none';
       };
       carousel.addEventListener('scroll', checkButtons, { passive: true });
       window.addEventListener('resize', checkButtons);
