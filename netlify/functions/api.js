@@ -616,6 +616,12 @@ app.get('/api/homestays', async (req, res) => {
   res.setHeader('Pragma', 'no-cache');
   try {
     const data = await getBlob('HOMESTAYS_FILE');
+    const princessStay = Array.isArray(data) && data.find(h => h.id === 'volgo-villa-eden-beach');
+    if (princessStay) {
+      const princessPhotos = Array.from({ length: 15 }, (_, i) => `assets/images/princess/princess_${i + 1}.jpg`);
+      const existing = Array.isArray(princessStay.gallery) ? princessStay.gallery : [];
+      princessStay.gallery = [...new Set([...existing, ...princessPhotos])];
+    }
     // Stays switched off in the admin panel (e.g. still waiting for photos) are hidden.
     res.json(data.filter(h => h.published !== false));
   } catch (err) {
