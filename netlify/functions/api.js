@@ -1802,8 +1802,20 @@ app.get('/api/cron/sync', async (req, res) => {
 
 app.get('/api/admin/history', authMiddleware, async (req, res) => {
   try {
-    const history = await getBlob('HISTORY_FILE');
-    res.json(history || []);
+    let history = (await getBlob('HISTORY_FILE')) || [];
+    if (req.adminRole !== 'superadmin' && Array.isArray(req.adminStays) && !req.adminStays.includes('*')) {
+      history = history.filter((entry) => {
+        const text = JSON.stringify(entry || {}).toLowerCase();
+        return req.adminStays.some((s) => {
+          const sl = String(s).toLowerCase();
+          if (text.includes(sl)) return true;
+          if (sl.includes('eden') && (text.includes('princess') || text.includes('eden'))) return true;
+          if (sl.includes('first') && text.includes('white town')) return true;
+          return false;
+        });
+      });
+    }
+    res.json(history);
   } catch (err) {
     res.status(500).json({ error: 'Failed to retrieve audit log history.' });
   }
@@ -3371,6 +3383,14 @@ app.get('/admin', async (req, res) => {
       const me = await res.json();
       const perms = Array.isArray(me.permissions) ? me.permissions : ['requests'];
       const isSuper = me.role === 'superadmin';
+
+      // Always hide iCal Sync and Website Settings for sub-admins
+      if (!isSuper) {
+        ['nav-ical', 'nav-settings'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.style.display = 'none';
+        });
+      }
 
       // Hide nav buttons not allowed for this admin
       document.querySelectorAll('[onclick*="switchAdminTab("]').forEach((btn) => {
