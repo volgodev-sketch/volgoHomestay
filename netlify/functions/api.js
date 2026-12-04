@@ -3598,6 +3598,7 @@ app.get('/admin', async (req, res) => {
     loadAdminUsers();
   };
 
+  window.initRolePermissions = initRolePermissions;
   initRolePermissions();
 
   let siteSettingsState = { contact: { phone: '', whatsapp: '', email: '' }, backgroundImages: [] };
@@ -4067,6 +4068,8 @@ app.get('/admin', async (req, res) => {
       } else {
         // Direct authentication without OTP
         document.getElementById('loginOverlay').style.display = 'none';
+      if (window.initRolePermissions) window.initRolePermissions();
+        if (window.initRolePermissions) window.initRolePermissions();
         document.getElementById('appContainer').style.display = '';
         document.getElementById('adminUserField').value = '';
         document.getElementById('adminPassField').value = '';
@@ -4113,6 +4116,7 @@ app.get('/admin', async (req, res) => {
       
       // Successfully authenticated!
       document.getElementById('loginOverlay').style.display = 'none';
+      if (window.initRolePermissions) window.initRolePermissions();
       document.getElementById('appContainer').style.display = '';
       
       // Clear inputs
@@ -4154,6 +4158,8 @@ app.get('/admin', async (req, res) => {
       }
       if (data.authenticated) {
         document.getElementById('loginOverlay').style.display = 'none';
+      if (window.initRolePermissions) window.initRolePermissions();
+        if (window.initRolePermissions) window.initRolePermissions();
         document.getElementById('appContainer').style.display = '';
         loadAll();
         loadAuditLogs();
