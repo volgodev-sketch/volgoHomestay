@@ -3609,7 +3609,12 @@ app.get('/admin', async (req, res) => {
       if ((btn.textContent || '').trim() !== 'Remove group') return;
       const parent = btn.parentElement;
       if (!parent || parent.querySelector('.pg-move-up')) return;
-      const groupRow = parent.closest('.space-y-3, .p-4, .rounded-xl, div[class*="border"]') || parent.parentElement;
+      // Walk up to the direct child of the groups list container
+      let groupRow = parent;
+      while (groupRow && groupRow.parentElement && !Array.from(groupRow.parentElement.children).some(ch => ch !== groupRow && ch.textContent && ch.textContent.includes('Remove group'))) {
+        if (groupRow.parentElement === document.body) { groupRow = null; break; }
+        groupRow = groupRow.parentElement;
+      }
       if (!groupRow || !groupRow.parentElement) return;
 
       const upBtn = document.createElement('button');
