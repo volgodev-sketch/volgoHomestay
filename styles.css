@@ -7666,7 +7666,9 @@ h3 {
 /* Ensure Gallery carousel left & right arrows sit cleanly above images without blinking */
 .gallery-nav-btn {
   animation: none !important;
-  transition: background 0.15s ease, transform 0.15s ease !important;
+  transition: none !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
 }
 
 .gallery-nav-btn.prev {

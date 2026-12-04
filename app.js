@@ -2356,12 +2356,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (maxScrollLeft <= 4) {
           prevBtn.style.display = 'none';
           nextBtn.style.display = 'none';
-          return;
+        } else {
+          prevBtn.style.display = 'flex';
+          nextBtn.style.display = 'flex';
         }
-        prevBtn.style.display = carousel.scrollLeft > 4 ? 'flex' : 'none';
-        nextBtn.style.display = carousel.scrollLeft < maxScrollLeft - 4 ? 'flex' : 'none';
       };
-      carousel.addEventListener('scroll', checkButtons, { passive: true });
       window.addEventListener('resize', checkButtons);
 
       carouselWrapper.append(prevBtn, carousel, nextBtn);
