@@ -2308,8 +2308,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const amenTitle = amenitiesGrid.previousElementSibling;
     if (amenTitle?.classList.contains('section-subtitle')) amenTitle.hidden = !(homestay.amenityCategories || []).length;
 
-    // Gallery
-    galleryGrid.innerHTML = '';
+    // Gallery (skip rebuild if unchanged so live sync doesn't reset scroll position)
+    const gallerySig = homestay.id + ':' + JSON.stringify(homestay.imageCategories || []);
+    if (galleryGrid.dataset.sig !== gallerySig) {
+      galleryGrid.dataset.sig = gallerySig;
+      galleryGrid.innerHTML = '';
     homestay.images = [];
     let globalIndex = 0;
     (homestay.imageCategories || []).filter(c => (c.images || []).length).forEach(category => {
@@ -2369,8 +2372,9 @@ document.addEventListener('DOMContentLoaded', () => {
       galleryGrid.appendChild(carouselWrapper);
       requestAnimationFrame(() => setTimeout(checkButtons, 50));
     });
-    if (!homestay.images.length) {
-      galleryGrid.innerHTML = '<p class="empty-note">Photos coming soon.</p>';
+      if (!homestay.images.length) {
+        galleryGrid.innerHTML = '<p class="empty-note">Photos coming soon.</p>';
+      }
     }
 
     // Contacts
