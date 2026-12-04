@@ -3604,6 +3604,44 @@ app.get('/admin', async (req, res) => {
     loadAdminUsers();
   };
 
+  function attachPhotoGroupReorderButtons() {
+    document.querySelectorAll('button').forEach((btn) => {
+      if ((btn.textContent || '').trim() !== 'Remove group') return;
+      const parent = btn.parentElement;
+      if (!parent || parent.querySelector('.pg-move-up')) return;
+      const groupRow = parent.closest('.space-y-3, .p-4, .rounded-xl, div[class*="border"]') || parent.parentElement;
+      if (!groupRow || !groupRow.parentElement) return;
+
+      const upBtn = document.createElement('button');
+      upBtn.type = 'button';
+      upBtn.className = 'pg-move-up px-2.5 py-1.5 rounded-lg bg-zinc-800 text-zinc-200 text-xs font-bold hover:bg-zinc-700';
+      upBtn.textContent = '↑';
+      upBtn.title = 'Move group up';
+      upBtn.onclick = () => {
+        const prev = groupRow.previousElementSibling;
+        if (prev && prev.querySelector('.pg-move-up')) {
+          groupRow.parentElement.insertBefore(groupRow, prev);
+        }
+      };
+
+      const downBtn = document.createElement('button');
+      downBtn.type = 'button';
+      downBtn.className = 'pg-move-down px-2.5 py-1.5 rounded-lg bg-zinc-800 text-zinc-200 text-xs font-bold hover:bg-zinc-700';
+      downBtn.textContent = '↓';
+      downBtn.title = 'Move group down';
+      downBtn.onclick = () => {
+        const next = groupRow.nextElementSibling;
+        if (next && next.querySelector('.pg-move-down')) {
+          groupRow.parentElement.insertBefore(next, groupRow);
+        }
+      };
+
+      parent.insertBefore(upBtn, btn);
+      parent.insertBefore(downBtn, btn);
+    });
+  }
+  setInterval(attachPhotoGroupReorderButtons, 1000);
+
   window.initRolePermissions = initRolePermissions;
   initRolePermissions();
 
