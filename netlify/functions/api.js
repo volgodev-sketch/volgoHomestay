@@ -616,33 +616,6 @@ app.get('/api/homestays', async (req, res) => {
   res.setHeader('Pragma', 'no-cache');
   try {
     const data = await getBlob('HOMESTAYS_FILE');
-    const princessStay = Array.isArray(data) && data.find(h => h.id === 'volgo-villa-eden-beach');
-    if (princessStay) {
-      const princessPhotos = Array.from({ length: 15 }, (_, i) => `assets/images/princess/princess_${i + 1}.jpg`);
-      const existing = Array.isArray(princessStay.gallery) ? princessStay.gallery : [];
-      princessStay.gallery = [...new Set([...existing, ...princessPhotos])];
-      if (Array.isArray(princessStay.imageCategories)) {
-        const categoriesToAdd = [
-          {
-            name: 'Kitchen & Dining',
-            images: [1, 2, 3, 5, 6, 9, 14].map(n => `assets/images/princess/princess_${n}.jpg`)
-          },
-          {
-            name: 'Living & Hall',
-            images: [8, 10, 11, 12, 15].map(n => `assets/images/princess/princess_${n}.jpg`)
-          },
-          {
-            name: 'Utility, Laundry & Power Backup',
-            images: [4, 7, 13].map(n => `assets/images/princess/princess_${n}.jpg`)
-          }
-        ];
-        categoriesToAdd.forEach(cat => {
-          if (!princessStay.imageCategories.some(c => c && (c.name === cat.name || c.title === cat.name))) {
-            princessStay.imageCategories.push(cat);
-          }
-        });
-      }
-    }
     // Stays switched off in the admin panel (e.g. still waiting for photos) are hidden.
     res.json(data.filter(h => h.published !== false));
   } catch (err) {

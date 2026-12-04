@@ -452,23 +452,6 @@
       }
     ],
     "icalUrls": [],
-    "bookedDates": [],
-    "gallery": [
-      "assets/images/princess/princess_1.jpg",
-      "assets/images/princess/princess_2.jpg",
-      "assets/images/princess/princess_3.jpg",
-      "assets/images/princess/princess_4.jpg",
-      "assets/images/princess/princess_5.jpg",
-      "assets/images/princess/princess_6.jpg",
-      "assets/images/princess/princess_7.jpg",
-      "assets/images/princess/princess_8.jpg",
-      "assets/images/princess/princess_9.jpg",
-      "assets/images/princess/princess_10.jpg",
-      "assets/images/princess/princess_11.jpg",
-      "assets/images/princess/princess_12.jpg",
-      "assets/images/princess/princess_13.jpg",
-      "assets/images/princess/princess_14.jpg",
-      "assets/images/princess/princess_15.jpg"
-    ]
+    "bookedDates": []
   }
 ]
