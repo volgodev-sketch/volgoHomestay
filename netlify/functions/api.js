@@ -3344,7 +3344,16 @@ app.get('/admin', async (req, res) => {
       // Hide nav buttons not allowed for this admin
       document.querySelectorAll('[onclick*="switchAdminTab("]').forEach((btn) => {
         const m = (btn.getAttribute('onclick') || '').match(/switchAdminTab\('([^']+)'\)/);
-        if (m && m[1] !== 'admins' && !perms.includes(m[1])) {
+        if (!m) return;
+        const tab = m[1];
+        if (!isSuper && (tab === 'ical' || tab === 'settings')) {
+          btn.style.display = 'none';
+          return;
+        }
+        if (!isSuper && (tab === 'details' || tab === 'stay-details')) {
+          return; // Always allow Stay Details for sub-admin
+        }
+        if (tab !== 'admins' && !perms.includes(tab)) {
           btn.style.display = 'none';
         }
       });
@@ -3384,15 +3393,27 @@ app.get('/admin', async (req, res) => {
           if ((b.textContent || '').includes('Add Stay')) b.style.display = 'none';
         });
 
+        const matchesStay = (opt) => {
+          const val = (opt.value || '').toLowerCase();
+          const txt = (opt.text || '').toLowerCase();
+          return assignedStays.some((s) => {
+            const sl = String(s).toLowerCase();
+            if (val === sl) return true;
+            if (sl.includes('eden') && (val.includes('eden') || txt.includes('princess') || txt.includes('eden'))) return true;
+            if (sl.includes('first') && (val.includes('first') || txt.includes('white town'))) return true;
+            return false;
+          });
+        };
+
         const filterPropertySelect = () => {
           const sel = document.getElementById('propertySelect');
           if (!sel || sel.options.length === 0) return;
           Array.from(sel.options).forEach((opt) => {
-            if (!assignedStays.includes(opt.value)) {
+            if (!matchesStay(opt)) {
               opt.remove();
             }
           });
-          if (sel.options.length > 0 && !assignedStays.includes(sel.value)) {
+          if (sel.options.length > 0 && !matchesStay(sel.options[sel.selectedIndex])) {
             sel.value = sel.options[0].value;
             sel.dispatchEvent(new Event('change'));
           }
