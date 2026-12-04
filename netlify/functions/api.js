@@ -573,6 +573,10 @@ function authMiddleware(req, res, next) {
   try {
     const decoded = jwt.verify(token, JWT_SECRET);
     req.adminUser = decoded.username;
+    req.adminRole = decoded.role || 'superadmin';
+    req.adminPermissions = Array.isArray(decoded.permissions)
+      ? decoded.permissions
+      : ['requests', 'blocks', 'audit', 'settings', 'admins'];
     next();
   } catch (err) {
     res.clearCookie('volgo_session');
@@ -615,6 +619,96 @@ app.get('/api/homestays', async (req, res) => {
     res.json(data.filter(h => h.published !== false));
   } catch (err) {
     res.status(500).json({ error: 'Failed to retrieve homestays data.' });
+  }
+});
+
+// GET /api/admin/me – current logged-in admin role & visible permissions
+app.get('/api/admin/me', authMiddleware, (req, res) => {
+  res.json({
+    username: req.adminUser,
+    role: req.adminRole || 'superadmin',
+    permissions: req.adminPermissions || ['requests', 'blocks', 'audit', 'settings', 'admins']
+  });
+});
+
+// Super Admin: list, create, and delete sub-admins with section visibility permissions
+app.get('/api/admin/admins', authMiddleware, async (req, res) => {
+  if (req.adminRole !== 'superadmin') {
+    return res.status(403).json({ error: 'Forbidden: Super Admin access required.' });
+  }
+  try {
+    const settings = await getBlob('SETTINGS_FILE');
+    const admins = Array.isArray(settings?.admins) ? settings.admins : [];
+    res.json(
+      admins.map((a) => ({
+        id: a.id,
+        username: a.username,
+        permissions: Array.isArray(a.permissions) ? a.permissions : [],
+        createdAt: a.createdAt || null
+      }))
+    );
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to load admins.' });
+  }
+});
+
+app.post('/api/admin/admins', authMiddleware, async (req, res) => {
+  if (req.adminRole !== 'superadmin') {
+    return res.status(403).json({ error: 'Forbidden: Super Admin access required.' });
+  }
+  try {
+    const { username, password, permissions } = req.body || {};
+    const cleanUser = typeof username === 'string' ? username.trim() : '';
+    const cleanPass = typeof password === 'string' ? password.trim() : '';
+    if (!cleanUser || !cleanPass) {
+      return res.status(400).json({ error: 'Username and password are required.' });
+    }
+    const allowedTabs = ['requests', 'blocks', 'audit', 'settings'];
+    const cleanPerms = Array.isArray(permissions)
+      ? permissions.filter((p) => allowedTabs.includes(p))
+      : ['requests'];
+
+    const settings = (await getBlob('SETTINGS_FILE')) || {};
+    const admins = Array.isArray(settings.admins) ? settings.admins : [];
+    if (admins.some((a) => String(a.username).toLowerCase() === cleanUser.toLowerCase())) {
+      return res.status(409).json({ error: 'An admin with this username already exists.' });
+    }
+
+    const newAdmin = {
+      id: 'adm_' + Date.now(),
+      username: cleanUser,
+      passwordHash: crypto.createHash('sha256').update(cleanPass).digest('hex'),
+      permissions: cleanPerms.length ? cleanPerms : ['requests'],
+      createdAt: new Date().toISOString()
+    };
+    settings.admins = [...admins, newAdmin];
+    await saveBlob('SETTINGS_FILE', settings);
+    res.json({
+      success: true,
+      admin: {
+        id: newAdmin.id,
+        username: newAdmin.username,
+        permissions: newAdmin.permissions,
+        createdAt: newAdmin.createdAt
+      }
+    });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to create admin.' });
+  }
+});
+
+app.delete('/api/admin/admins/:id', authMiddleware, async (req, res) => {
+  if (req.adminRole !== 'superadmin') {
+    return res.status(403).json({ error: 'Forbidden: Super Admin access required.' });
+  }
+  try {
+    const settings = (await getBlob('SETTINGS_FILE')) || {};
+    const admins = Array.isArray(settings.admins) ? settings.admins : [];
+    settings.admins = admins.filter((a) => a.id !== req.params.id);
+    await saveBlob('SETTINGS_FILE', settings);
+    res.json({ success: true });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to delete admin.' });
   }
 });
 
@@ -1003,7 +1097,31 @@ app.post('/api/admin/login', applyRateLimit, async (req, res) => {
   const cleanUser = typeof username === 'string' ? username.trim().toLowerCase() : '';
   const cleanPass = typeof password === 'string' ? password.trim() : '';
 
-  if (cleanUser !== targetUser.toLowerCase() || cleanPass !== targetPass) {
+  let matchedRole = null;
+  let matchedUser = null;
+  let matchedPermissions = null;
+
+  if (cleanUser === targetUser.toLowerCase() && cleanPass === targetPass) {
+    matchedRole = 'superadmin';
+    matchedUser = targetUser;
+    matchedPermissions = ['requests', 'blocks', 'audit', 'settings', 'admins'];
+  } else {
+    try {
+      const settings = await getBlob('SETTINGS_FILE');
+      const admins = Array.isArray(settings?.admins) ? settings.admins : [];
+      const passHash = crypto.createHash('sha256').update(cleanPass).digest('hex');
+      const found = admins.find(
+        (a) => String(a.username || '').toLowerCase() === cleanUser && a.passwordHash === passHash
+      );
+      if (found) {
+        matchedRole = 'admin';
+        matchedUser = found.username;
+        matchedPermissions = Array.isArray(found.permissions) ? found.permissions : ['requests'];
+      }
+    } catch (_) {}
+  }
+
+  if (!matchedRole) {
     return res.status(401).json({ error: 'Invalid username or password.' });
   }
 
@@ -1011,7 +1129,11 @@ app.post('/api/admin/login', applyRateLimit, async (req, res) => {
   const isOtpEnabled = process.env.ENABLE_ADMIN_OTP === 'true';
 
   if (!isOtpEnabled) {
-    const token = jwt.sign({ username: targetUser }, JWT_SECRET, { expiresIn: '2h' });
+    const token = jwt.sign(
+      { username: matchedUser, role: matchedRole, permissions: matchedPermissions },
+      JWT_SECRET,
+      { expiresIn: '2h' }
+    );
     const isSecure = req.headers.host && !req.headers.host.includes('localhost') && !req.headers.host.includes('127.0.0.1');
     res.cookie('volgo_session', token, {
       httpOnly: true,
@@ -3197,8 +3319,120 @@ app.get('/admin', async (req, res) => {
     if (tabKey === 'requests') loadPendingRequests();
     if (tabKey === 'blocks') loadPeriods();
     if (tabKey === 'settings') loadSiteSettings();
+    if (tabKey === 'admins') loadAdminUsers();
   }
   window.switchAdminTab = switchAdminTab;
+
+  async function initRolePermissions() {
+    try {
+      const res = await fetch('/api/admin/me');
+      if (!res.ok) return;
+      const me = await res.json();
+      const perms = Array.isArray(me.permissions) ? me.permissions : ['requests'];
+      const isSuper = me.role === 'superadmin';
+
+      // Hide nav buttons not allowed for this admin
+      document.querySelectorAll('[onclick*="switchAdminTab("]').forEach((btn) => {
+        const m = (btn.getAttribute('onclick') || '').match(/switchAdminTab\('([^']+)'\)/);
+        if (m && m[1] !== 'admins' && !perms.includes(m[1])) {
+          btn.style.display = 'none';
+        }
+      });
+
+      // Inject "Manage Admins" tab & panel for Super Admin
+      if (isSuper && !document.getElementById('tab-admins')) {
+        const sampleBtn = document.querySelector('[onclick*="switchAdminTab(\'settings\')"]');
+        if (sampleBtn && sampleBtn.parentElement) {
+          const adminBtn = document.createElement('button');
+          adminBtn.type = 'button';
+          adminBtn.className = sampleBtn.className;
+          adminBtn.setAttribute('onclick', "switchAdminTab('admins')");
+          adminBtn.innerHTML = '<span>🛡️</span> <span>Manage Admins</span>';
+          sampleBtn.parentElement.appendChild(adminBtn);
+        }
+        const settingsTab = document.getElementById('tab-settings');
+        if (settingsTab && settingsTab.parentElement) {
+          const adminsTab = document.createElement('div');
+          adminsTab.id = 'tab-admins';
+          adminsTab.className = 'hidden space-y-6';
+          adminsTab.innerHTML = '<div id="adminUsersBody" class="space-y-6"></div>';
+          settingsTab.parentElement.appendChild(adminsTab);
+        }
+      }
+
+      // If current tab isn't allowed, switch to first allowed tab
+      if (!isSuper && perms.length > 0 && !perms.includes('requests')) {
+        switchAdminTab(perms[0]);
+      }
+    } catch (_) {}
+  }
+
+  async function loadAdminUsers() {
+    const body = document.getElementById('adminUsersBody');
+    if (!body) return;
+    body.innerHTML = '<p class="text-sm text-zinc-400">Loading admins...</p>';
+    try {
+      const res = await fetch('/api/admin/admins');
+      if (!res.ok) {
+        body.innerHTML = '<p class="text-sm text-red-400">Super Admin access required.</p>';
+        return;
+      }
+      const admins = await res.json();
+      body.innerHTML = \`
+        <div class="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5 space-y-4">
+          <h3 class="text-base font-bold text-amber-400">Create Sub-Admin</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <input id="newAdminUser" type="text" placeholder="Username" class="px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-700 text-sm text-white" />
+            <input id="newAdminPass" type="password" placeholder="Password" class="px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-700 text-sm text-white" />
+          </div>
+          <div class="flex flex-wrap gap-4 text-sm text-zinc-200">
+            <label class="flex items-center gap-2"><input type="checkbox" class="new-adm-perm" value="requests" checked /> Pending Requests</label>
+            <label class="flex items-center gap-2"><input type="checkbox" class="new-adm-perm" value="blocks" checked /> Blocks &amp; Pricing</label>
+            <label class="flex items-center gap-2"><input type="checkbox" class="new-adm-perm" value="audit" /> Audit Logs</label>
+            <label class="flex items-center gap-2"><input type="checkbox" class="new-adm-perm" value="settings" /> Website Settings</label>
+          </div>
+          <button type="button" onclick="window.createSubAdmin()" class="px-4 py-2 rounded-lg bg-amber-400 text-zinc-950 font-bold text-sm hover:bg-amber-300">Create Admin</button>
+        </div>
+        <div class="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5 space-y-3">
+          <h3 class="text-base font-bold text-white">Existing Sub-Admins (\${admins.length})</h3>
+          \${admins.length === 0 ? '<p class="text-sm text-zinc-400">No sub-admins created yet.</p>' : admins.map(a => \`
+            <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-zinc-950 border border-zinc-800">
+              <div>
+                <div class="font-semibold text-white text-sm">\${a.username}</div>
+                <div class="text-xs text-zinc-400">Visible: \${(a.permissions || []).join(', ')}</div>
+              </div>
+              <button type="button" onclick="window.deleteSubAdmin('\${a.id}')" class="px-3 py-1 rounded-lg bg-red-500/20 text-red-300 text-xs font-semibold hover:bg-red-500/30">Delete</button>
+            </div>
+          \`).join('')}
+        </div>
+      \`;
+    } catch (_) {
+      body.innerHTML = '<p class="text-sm text-red-400">Failed to load admins.</p>';
+    }
+  }
+
+  window.createSubAdmin = async function() {
+    const username = (document.getElementById('newAdminUser')?.value || '').trim();
+    const password = (document.getElementById('newAdminPass')?.value || '').trim();
+    const permissions = Array.from(document.querySelectorAll('.new-adm-perm:checked')).map(cb => cb.value);
+    if (!username || !password) return alert('Please enter username and password.');
+    const res = await fetch('/api/admin/admins', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password, permissions })
+    });
+    const data = await res.json();
+    if (!res.ok) return alert(data.error || 'Failed to create admin.');
+    loadAdminUsers();
+  };
+
+  window.deleteSubAdmin = async function(id) {
+    if (!confirm('Delete this admin?')) return;
+    await fetch('/api/admin/admins/' + encodeURIComponent(id), { method: 'DELETE' });
+    loadAdminUsers();
+  };
+
+  initRolePermissions();
 
   let siteSettingsState = { contact: { phone: '', whatsapp: '', email: '' }, backgroundImages: [] };
 
