@@ -3704,6 +3704,39 @@ app.get('/admin', async (req, res) => {
   }
   setInterval(attachPhotoGroupReorderButtons, 1000);
 
+  // Ensure Save sends imageCategories in the exact DOM order after ↑ / ↓ reordering
+  if (!window._pgFetchWrapped) {
+    window._pgFetchWrapped = true;
+    const origFetch = window.fetch.bind(window);
+    window.fetch = function(url, opts) {
+      try {
+        if (typeof url === 'string' && url.includes('/api/admin/homestays') && opts && (opts.method === 'PUT' || opts.method === 'POST') && typeof opts.body === 'string') {
+          const domNames = Array.from(document.querySelectorAll('.pg-move-up')).map((b) => {
+            let r = b.parentElement;
+            while (r && r.parentElement && !Array.from(r.parentElement.children).some(ch => ch !== r && ch.textContent && ch.textContent.includes('Remove group'))) {
+              if (r.parentElement === document.body) { r = null; break; }
+              r = r.parentElement;
+            }
+            const inp = r ? r.querySelector('input[type="text"], input:not([type])') : null;
+            return inp ? inp.value.trim() : null;
+          }).filter(Boolean);
+          if (domNames.length > 0) {
+            const bodyObj = JSON.parse(opts.body);
+            if (Array.isArray(bodyObj.imageCategories) && bodyObj.imageCategories.length > 1) {
+              bodyObj.imageCategories.sort((a, b) => {
+                const ia = domNames.indexOf((a.category || a.name || '').trim());
+                const ib = domNames.indexOf((b.category || b.name || '').trim());
+                return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+              });
+              opts = Object.assign({}, opts, { body: JSON.stringify(bodyObj) });
+            }
+          }
+        }
+      } catch (_) {}
+      return origFetch(url, opts);
+    };
+  }
+
   window.initRolePermissions = initRolePermissions;
   initRolePermissions();
 
