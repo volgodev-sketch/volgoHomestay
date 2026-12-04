@@ -7685,3 +7685,12 @@ h3 {
 .gallery-carousel {
   scroll-snap-type: none !important;
 }
+
+/* Ensure lightbox zoom viewer appears cleanly when active */
+#lightbox.active {
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  z-index: 10060 !important;
+}
