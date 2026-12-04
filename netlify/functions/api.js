@@ -3375,6 +3375,32 @@ app.get('/admin', async (req, res) => {
       if (!isSuper && perms.length > 0 && !perms.includes('requests')) {
         switchAdminTab(perms[0]);
       }
+
+      // Restrict sub-admin to their assigned stays only
+      const assignedStays = Array.isArray(me.stays) ? me.stays : ['*'];
+      if (!isSuper && !assignedStays.includes('*')) {
+        // Hide "+ Add Stay" button for sub-admins
+        document.querySelectorAll('button').forEach((b) => {
+          if ((b.textContent || '').includes('Add Stay')) b.style.display = 'none';
+        });
+
+        const filterPropertySelect = () => {
+          const sel = document.getElementById('propertySelect');
+          if (!sel || sel.options.length === 0) return;
+          Array.from(sel.options).forEach((opt) => {
+            if (!assignedStays.includes(opt.value)) {
+              opt.remove();
+            }
+          });
+          if (sel.options.length > 0 && !assignedStays.includes(sel.value)) {
+            sel.value = sel.options[0].value;
+            sel.dispatchEvent(new Event('change'));
+          }
+        };
+        filterPropertySelect();
+        setTimeout(filterPropertySelect, 400);
+        setTimeout(filterPropertySelect, 1200);
+      }
     } catch (_) {}
   }
 
