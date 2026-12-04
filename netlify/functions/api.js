@@ -624,20 +624,20 @@ app.get('/api/homestays', async (req, res) => {
       if (Array.isArray(princessStay.imageCategories)) {
         const categoriesToAdd = [
           {
-            title: 'Kitchen & Dining',
+            name: 'Kitchen & Dining',
             images: [1, 2, 3, 5, 6, 9, 14].map(n => `assets/images/princess/princess_${n}.jpg`)
           },
           {
-            title: 'Living & Hall',
+            name: 'Living & Hall',
             images: [8, 10, 11, 12, 15].map(n => `assets/images/princess/princess_${n}.jpg`)
           },
           {
-            title: 'Utility, Laundry & Power Backup',
+            name: 'Utility, Laundry & Power Backup',
             images: [4, 7, 13].map(n => `assets/images/princess/princess_${n}.jpg`)
           }
         ];
         categoriesToAdd.forEach(cat => {
-          if (!princessStay.imageCategories.some(c => c && c.title === cat.title)) {
+          if (!princessStay.imageCategories.some(c => c && (c.name === cat.name || c.title === cat.name))) {
             princessStay.imageCategories.push(cat);
           }
         });
