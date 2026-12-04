@@ -3350,7 +3350,7 @@ app.get('/admin', async (req, res) => {
 
       // Inject "Manage Admins" tab & panel for Super Admin
       if (isSuper && !document.getElementById('tab-admins')) {
-        const sampleBtn = document.querySelector('[onclick*="switchAdminTab(\'settings\')"]');
+        const sampleBtn = document.querySelector('[onclick*="settings"]');
         if (sampleBtn && sampleBtn.parentElement) {
           const adminBtn = document.createElement('button');
           adminBtn.type = 'button';
