@@ -3396,7 +3396,7 @@ app.get('/admin', async (req, res) => {
                 '<div class="text-xs text-zinc-400">Visible: ' + (a.permissions || []).join(', ') + '</div>' +
                 '<div class="text-xs text-amber-300/80">Stays: ' + (a.stays || ['*']).join(', ') + '</div>' +
               '</div>' +
-              '<button type="button" onclick="window.deleteSubAdmin(\'' + a.id + '\')" class="px-3 py-1 rounded-lg bg-red-500/20 text-red-300 text-xs font-semibold hover:bg-red-500/30">Delete</button>' +
+              '<button type="button" data-id="' + a.id + '" onclick="window.deleteSubAdmin(this.dataset.id)" class="px-3 py-1 rounded-lg bg-red-500/20 text-red-300 text-xs font-semibold hover:bg-red-500/30">Delete</button>' +
             '</div>';
           }).join('');
 
