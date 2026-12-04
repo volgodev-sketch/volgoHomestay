@@ -1997,6 +1997,7 @@ app.get('/api/images/:key', async (req, res) => {
 //  GET /admin → Serve the protected admin UI
 // ─────────────────────────────────────────────────────────────────────────────
 app.get('/admin', async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
   res.setHeader('Expires', '-1');
   res.setHeader('Pragma', 'no-cache');
