@@ -1,0 +1,7 @@
+admin-app/
+tests/
+test-results/
+preview-live-map/
+VolGO-Stays/
+.agents_disabled/
+*.log
