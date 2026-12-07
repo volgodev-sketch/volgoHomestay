@@ -7695,6 +7695,13 @@ h3 {
   z-index: 10060 !important;
 }
 
+#lightboxPrev,
+#lightboxNext,
+#lightboxClose {
+  z-index: 10070 !important;
+  pointer-events: auto !important;
+}
+
 /* Floating Instagram button positioned directly above WhatsApp */
 .floating-instagram-btn {
   position: fixed;

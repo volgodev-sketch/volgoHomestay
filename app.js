@@ -2895,7 +2895,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function updateLightboxContent() {
-    const imageUrl = currentHomestay.images[lightboxActiveIndex];
+    if (currentHomestay && (!Array.isArray(currentHomestay.images) || !currentHomestay.images.length)) {
+      currentHomestay.images = (currentHomestay.imageCategories || []).flatMap(c => c.images || []);
+    }
+    const imageUrl = currentHomestay && currentHomestay.images ? currentHomestay.images[lightboxActiveIndex] : '';
     lightboxImg.src = imageUrl;
     lightboxCaption.textContent = `${currentHomestay.name} - View ${lightboxActiveIndex + 1} of ${currentHomestay.images.length}`;
   }
