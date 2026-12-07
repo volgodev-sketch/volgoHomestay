@@ -14,7 +14,7 @@ import { StatusBar } from 'expo-status-bar';
 import * as Notifications from 'expo-notifications';
 import * as Device from 'expo-device';
 
-const ADMIN_URL = 'https://homestay-silk.vercel.app/admin';
+const ADMIN_URL = 'https://www.volgo-stays.com/admin';
 
 // Configure foreground notifications so admin hears and sees notifications while app is open
 try {
