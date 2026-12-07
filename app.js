@@ -2903,13 +2903,26 @@ document.addEventListener('DOMContentLoaded', () => {
     lightboxCaption.textContent = `${currentHomestay.name} - View ${lightboxActiveIndex + 1} of ${currentHomestay.images.length}`;
   }
 
-  function nextLightboxImage() {
-    lightboxActiveIndex = (lightboxActiveIndex + 1) % currentHomestay.images.length;
+  function ensureLightboxImages() {
+    if (currentHomestay && (!Array.isArray(currentHomestay.images) || !currentHomestay.images.length)) {
+      currentHomestay.images = (currentHomestay.imageCategories || []).flatMap(c => c.images || []);
+    }
+    return (currentHomestay && Array.isArray(currentHomestay.images)) ? currentHomestay.images : [];
+  }
+
+  function nextLightboxImage(e) {
+    if (e && e.stopPropagation) e.stopPropagation();
+    const imgs = ensureLightboxImages();
+    if (!imgs.length) return;
+    lightboxActiveIndex = (Number(lightboxActiveIndex) + 1) % imgs.length;
     updateLightboxContent();
   }
 
-  function prevLightboxImage() {
-    lightboxActiveIndex = (lightboxActiveIndex - 1 + currentHomestay.images.length) % currentHomestay.images.length;
+  function prevLightboxImage(e) {
+    if (e && e.stopPropagation) e.stopPropagation();
+    const imgs = ensureLightboxImages();
+    if (!imgs.length) return;
+    lightboxActiveIndex = (Number(lightboxActiveIndex) - 1 + imgs.length) % imgs.length;
     updateLightboxContent();
   }
 
