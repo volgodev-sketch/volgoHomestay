@@ -1921,6 +1921,31 @@ app.post('/api/admin/images', authMiddleware, express.raw({ type: Object.keys(IM
     return res.status(400).json({ error: 'Please upload a JPG, PNG or WebP photo under 4 MB.' });
   }
   const key = `img-${Date.now()}-${randomUUID().slice(0, 8)}.${IMAGE_TYPES[type]}`;
+  const cldCloud = process.env.CLOUDINARY_CLOUD_NAME || '';
+  const cldKey = process.env.CLOUDINARY_API_KEY || '';
+  const cldSecret = process.env.CLOUDINARY_API_SECRET || '';
+  if (cldCloud && cldKey && cldSecret) {
+    try {
+      const timestamp = Math.floor(Date.now() / 1000);
+      const folder = 'volgo-stays';
+      const sigStr = `folder=${folder}&timestamp=${timestamp}${cldSecret}`;
+      const signature = crypto.createHash('sha1').update(sigStr).digest('hex');
+      const form = new URLSearchParams();
+      form.append('file', `data:${type};base64,${req.body.toString('base64')}`);
+      form.append('api_key', cldKey);
+      form.append('timestamp', String(timestamp));
+      form.append('folder', folder);
+      form.append('signature', signature);
+      const cldRes = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(cldCloud)}/image/upload`, {
+        method: 'POST',
+        body: form
+      });
+      const cldJson = await cldRes.json();
+      if (cldRes.ok && cldJson.secure_url) {
+        return res.json({ url: cldJson.secure_url });
+      }
+    } catch (_) {}
+  }
   if (useSupabaseProd()) {
     try {
       await ensureSupabaseBucket();
