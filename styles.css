@@ -7743,10 +7743,11 @@ html, body {
 
 .elfsight-glossy-reviews {
   position: relative;
-  width: min(820px, calc(100% - 32px));
-  margin: 10px auto 20px;
-  padding: 12px 16px;
-  border-radius: 18px;
+  width: min(960px, calc(100% - 32px));
+  max-height: 96px;
+  margin: 8px auto 16px;
+  padding: 6px 12px;
+  border-radius: 16px;
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.34));
   backdrop-filter: blur(20px) saturate(165%);
   -webkit-backdrop-filter: blur(20px) saturate(165%);
@@ -7755,6 +7756,13 @@ html, body {
   overflow: hidden;
   z-index: 15;
   animation: elfsightFadeUp 0.7s ease-out both;
+}
+
+/* Hide "What Our Customers Say" title inside Elfsight */
+.elfsight-glossy-reviews [class*="WidgetTitle"],
+.elfsight-glossy-reviews [class*="Header__Container"] h2,
+.elfsight-glossy-reviews [class*="Header__Title"] {
+  display: none !important;
 }
 
 a[href*="elfsight.com"],
