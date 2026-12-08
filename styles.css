@@ -7743,10 +7743,10 @@ html, body {
 
 .elfsight-glossy-reviews {
   width: min(1240px, calc(100% - 32px));
-  min-height: 140px;
-  margin: 18px auto 28px;
-  padding: 18px 20px;
-  border-radius: 24px;
+  min-height: 0;
+  margin: 8px auto 14px;
+  padding: 10px 14px;
+  border-radius: 18px;
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.34));
   backdrop-filter: blur(20px) saturate(165%);
   -webkit-backdrop-filter: blur(20px) saturate(165%);
