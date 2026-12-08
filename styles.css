@@ -7742,19 +7742,21 @@ html, body {
 }
 
 .elfsight-glossy-reviews {
-  width: min(1240px, calc(100% - 32px));
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  width: min(340px, calc(100% - 32px));
   min-height: 0;
-  margin: 8px auto 14px;
-  padding: 10px 14px;
-  border-radius: 18px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 16px;
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.34));
   backdrop-filter: blur(20px) saturate(165%);
   -webkit-backdrop-filter: blur(20px) saturate(165%);
   border: 1px solid rgba(255, 255, 255, 0.65);
-  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.8);
   overflow: hidden;
-  position: relative;
-  z-index: 10;
+  z-index: 45;
   animation: elfsightFadeUp 0.7s ease-out both;
 }
 
