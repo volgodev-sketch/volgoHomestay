@@ -7744,9 +7744,8 @@ html, body {
 .elfsight-glossy-reviews {
   position: relative;
   width: min(960px, calc(100% - 32px));
-  max-height: 96px;
   margin: 8px auto 16px;
-  padding: 6px 12px;
+  padding: 10px 14px;
   border-radius: 16px;
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.34));
   backdrop-filter: blur(20px) saturate(165%);
@@ -7760,8 +7759,9 @@ html, body {
 
 /* Hide "What Our Customers Say" title inside Elfsight */
 .elfsight-glossy-reviews [class*="WidgetTitle"],
-.elfsight-glossy-reviews [class*="Header__Container"] h2,
-.elfsight-glossy-reviews [class*="Header__Title"] {
+.elfsight-glossy-reviews [class*="Header__Container"],
+.elfsight-glossy-reviews [class*="Header__Title"],
+.elfsight-glossy-reviews h2 {
   display: none !important;
 }
 
