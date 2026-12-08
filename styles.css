@@ -7757,8 +7757,12 @@ html, body {
   animation: elfsightFadeUp 0.7s ease-out both;
 }
 
+a[href*="elfsight.com"],
 .elfsight-glossy-reviews a[href*="elfsight.com"] {
   display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 @keyframes elfsightFadeUp {
