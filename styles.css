@@ -7736,8 +7736,14 @@ h3 {
 }
 
 /* Elfsight Google Reviews: Glossy UI + X-direction motion graphics */
+html, body {
+  overflow-y: auto !important;
+  height: auto !important;
+}
+
 .elfsight-glossy-reviews {
   width: min(1240px, calc(100% - 32px));
+  min-height: 140px;
   margin: 18px auto 28px;
   padding: 18px 20px;
   border-radius: 24px;
