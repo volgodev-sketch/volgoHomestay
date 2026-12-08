@@ -7734,3 +7734,51 @@ h3 {
     height: 48px;
   }
 }
+
+/* Elfsight Google Reviews: Glossy UI + X-direction motion graphics */
+.elfsight-glossy-reviews {
+  width: min(1240px, calc(100% - 32px));
+  margin: 18px auto 28px;
+  padding: 18px 20px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.34));
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  overflow: hidden;
+  position: relative;
+  z-index: 10;
+  animation: elfsightFadeUp 0.7s ease-out both;
+}
+
+@keyframes elfsightFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.elfsight-glossy-reviews [class*="ReviewCard"],
+.elfsight-glossy-reviews [class*="CarouselItem"] {
+  animation: elfsightSlideX 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.elfsight-glossy-reviews:hover [class*="ReviewCard"],
+.elfsight-glossy-reviews:hover [class*="CarouselItem"] {
+  animation-play-state: paused;
+}
+
+@keyframes elfsightSlideX {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-28px);
+  }
+}
