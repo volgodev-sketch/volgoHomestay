@@ -509,26 +509,22 @@
                   <div>Account Number: 526531111111111</div>
                   <div>Branch Name: Nilakottai</div>
                   <div>IFSC Code: TMBL0000526</div>
-                  <div>UPI ID: aerochandru21-4@okaxis</div>
-                  <button type="button" onclick="document.getElementById('qrPopupModal').style.display='flex'" style="margin-top: 8px; padding: 6px 12px; border-radius: 999px; background: #ffc800; color: #0f172a; font-weight: 800; font-size: 12px; border: none; cursor: pointer;">
-                    QR Code: Click here to scan &amp; pay
-                  </button>
                 </div>
-                <div onclick="document.getElementById('qrPopupModal').style.display='flex'" title="Click to zoom QR code" style="width: 96px; height: 96px; overflow: hidden; border-radius: 10px; border: 1px solid rgba(15, 23, 42, 0.15); cursor: pointer; flex-shrink: 0; background: #fff;">
-                  <img src="assets/images/upi-qr.jpg" alt="UPI QR Code" style="width: 100%; height: 145%; object-fit: cover; object-position: center 68%; display: block;">
-                </div>
+                <button type="button" onclick="document.getElementById('qrPopupModal').style.display='flex'" title="Click to view QR code" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 92px; height: 92px; border-radius: 14px; border: 2px solid #0f172a; background: #ffc800; color: #0f172a; cursor: pointer; flex-shrink: 0; font-weight: 800;">
+                  <span class="material-symbols-outlined" style="font-size: 44px; line-height: 1;">qr_code_2</span>
+                  <span style="font-size: 11px; line-height: 1;">Click QR</span>
+                </button>
               </div>
             </div>
 
             <!-- QR Code Zoom Popup Modal -->
             <div id="qrPopupModal" onclick="if(event.target===this)this.style.display='none'" style="display: none; position: fixed; inset: 0; z-index: 10080; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 16px;">
               <div style="position: relative; background: #ffffff; border-radius: 20px; padding: 20px; max-width: 340px; width: 100%; text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);">
-                <button type="button" onclick="document.getElementById('qrPopupModal').style.display='none'" aria-label="Close QR Code" style="position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 50%; border: none; background: #f1f5f9; color: #0f172a; font-size: 18px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center;">✕</button>
-                <div style="font-weight: 800; color: #0f172a; font-size: 15px; margin-bottom: 10px;">Scan to Pay (UPI)</div>
-                <div style="width: 260px; height: 260px; margin: 0 auto; overflow: hidden; border-radius: 14px; border: 1px solid rgba(15, 23, 42, 0.1); background: #fff;">
-                  <img src="assets/images/upi-qr.jpg" alt="UPI QR Code - aerochandru21-4@okaxis" style="width: 100%; height: 145%; object-fit: cover; object-position: center 68%; display: block;">
+                <button type="button" onclick="document.getElementById('qrPopupModal').style.display='none'" aria-label="Close QR Code" style="position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 50%; border: none; background: #f1f5f9; color: #0f172a; font-size: 18px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 2;">✕</button>
+                <div style="font-weight: 800; color: #0f172a; font-size: 15px; margin-bottom: 10px;">Scan to Pay</div>
+                <div style="width: 260px; height: 250px; margin: 0 auto; overflow: hidden; border-radius: 14px; border: 1px solid rgba(15, 23, 42, 0.1); background: #fff;">
+                  <img src="assets/images/upi-qr.jpg" alt="UPI QR Code" style="width: 100%; margin-top: -86px; display: block;">
                 </div>
-                <div style="margin-top: 10px; font-weight: 700; color: #0f172a; font-size: 13px;">UPI ID: aerochandru21-4@okaxis</div>
               </div>
             </div>
           </div>
