@@ -7739,6 +7739,7 @@ h3 {
 
 /* Scale down Elfsight Google Rating badge so it stays compact */
 .elfsight-app-a76eabd0-f519-4848-9d92-bff0fe32c447 {
-  transform: scale(0.75);
+  transform: scale(0.58);
   transform-origin: bottom left;
+  margin-bottom: -10px;
 }
