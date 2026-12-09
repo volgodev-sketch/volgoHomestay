@@ -7736,3 +7736,9 @@ h3 {
 }
 
 /* Vertical scroll restored */
+
+/* Scale down Elfsight Google Rating badge so it stays compact */
+.elfsight-app-a76eabd0-f519-4848-9d92-bff0fe32c447 {
+  transform: scale(0.75);
+  transform-origin: bottom left;
+}
