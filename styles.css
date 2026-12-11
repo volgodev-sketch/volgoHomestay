@@ -7747,32 +7747,3 @@ h3 {
   transform-origin: bottom left;
   margin: 0 !important;
 }
-
-/* Compact Glassy Breadcrumb */
-.site-breadcrumb {
-  grid-column: 1 / -1;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  justify-self: center;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.55);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  color: #0f172a;
-  font-size: 12px;
-  font-weight: 600;
-  margin-bottom: -6px;
-}
-
-.site-breadcrumb a {
-  color: #0f172a;
-  text-decoration: none;
-  font-weight: 700;
-}
-
-.site-breadcrumb a:hover {
-  text-decoration: underline;
-}
