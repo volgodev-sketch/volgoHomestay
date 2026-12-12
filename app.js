@@ -2514,11 +2514,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     const activeSel = bookingSelection;
 
+    const ciVal = document.getElementById('checkIn')?.value || document.getElementById('checkInDate')?.value;
+    const ciDate = ciVal ? new Date(ciVal) : null;
+    const ciDay = (ciDate && !isNaN(ciDate)) ? ciDate.getDay() : -1;
+    const isWknd = ciDay === 5 || ciDay === 6;
+
     optionsEl.innerHTML =
-      (showWhole ? opt('whole', stay.wholeLabel || 'Whole villa', `All ${stay.rooms.length} bedrooms · up to ${stay.capacity} guests`, stay.pricing?.weekday, activeSel.type === 'whole', 'radio') +
+      (showWhole ? opt('whole', stay.wholeLabel || 'Whole villa', `All ${stay.rooms.length} bedrooms · up to ${stay.capacity} guests`, isWknd ? (stay.pricing?.weekend || stay.pricing?.weekday) : stay.pricing?.weekday, activeSel.type === 'whole', 'radio') +
       '<div class="unit-divider"><span>or single rooms</span></div>' : '') +
       stay.rooms.map(r => opt(r.id, r.name, `${r.description ? r.description + ((r.description || '').toLowerCase().includes('sleeps') ? '' : ` · sleeps ${r.capacity}`) : `sleeps ${r.capacity}`}`,
-        r.price?.weekday, activeSel.type === 'rooms' && activeSel.rooms.includes(r.id), 'checkbox')).join('');
+        isWknd ? (r.price?.weekend || r.price?.weekday) : r.price?.weekday, activeSel.type === 'rooms' && activeSel.rooms.includes(r.id), 'checkbox')).join('');
 
     optionsEl.querySelectorAll('.unit-option').forEach(btn => {
       btn.addEventListener('click', () => {
