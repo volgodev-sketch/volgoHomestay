@@ -616,6 +616,11 @@ app.get('/api/homestays', async (req, res) => {
   res.setHeader('Pragma', 'no-cache');
   try {
     const data = await getBlob('HOMESTAYS_FILE');
+    if (Array.isArray(data) && !data.some(h => h && h.id === 'volgo-le-milan')) {
+      const localList = readLocalJson('HOMESTAYS_FILE', []);
+      const localLeMilan = Array.isArray(localList) && localList.find(h => h && h.id === 'volgo-le-milan');
+      if (localLeMilan) data.push(localLeMilan);
+    }
     // Stays switched off in the admin panel (e.g. still waiting for photos) are hidden.
     res.json(data.filter(h => h.published !== false));
   } catch (err) {
