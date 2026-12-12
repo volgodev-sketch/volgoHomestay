@@ -464,6 +464,10 @@
     "propertySize": "2,275 SQ.FT. (35 ft × 65 ft)",
     "basePrice": 1199,
     "weekendPrice": 2999,
+    "pricing": {
+      "weekday": 1199,
+      "weekend": 2999
+    },
     "capacity": 25,
     "guests": 25,
     "bedrooms": 10,
