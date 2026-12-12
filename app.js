@@ -510,32 +510,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const STAYS_MAP_CATALOG = [
     {
-      id: 'volgo-le-milan',
-      pin: 'lemilan',
-      name: 'Le Milan',
-      areaName: 'French Quarter',
-      price: 'from 1,199',
-      thumb: 'assets/images/volgo_1.webp',
-      lngLat: [79.8355, 11.9265],
-      beach: { name: 'Promenade Beach', distance: '2.5 km', time: '7-10 min drive', icon: '🌊', lngLat: [79.8358, 11.9348] },
-      nearRange: [
-        { name: 'Sri Aurobindo Ashram', type: 'Spiritual Landmark', distance: '2 km', time: '7 min drive', icon: '🪷', lngLat: [79.8343, 11.9367] },
-        { name: 'Manakula Vinayagar Temple', type: 'Temple', distance: '2 km', time: '8 min drive', icon: '🛕', lngLat: [79.8333, 11.9364] },
-        { name: 'Promenade Beach', type: 'Beach & Promenade', distance: '2.5 km', time: '7–10 min drive', icon: '🌊', lngLat: [79.8358, 11.9348] },
-        { name: 'Rock Beach', type: 'Beach', distance: '3 km', time: '9 min drive', icon: '🏖️', lngLat: [79.8355, 11.9310] },
-        { name: 'French War Memorial', type: 'Heritage', distance: '3 km', time: '9 min drive', icon: '🏛️', lngLat: [79.8356, 11.9334] },
-        { name: 'Aayi Mandapam', type: 'Monument', distance: '3 km', time: '10 min drive', icon: '🏛️', lngLat: [79.8323, 11.9333] },
-        { name: 'Bharathi Park', type: 'Park', distance: '3 km', time: '10 min drive', icon: '🌳', lngLat: [79.8322, 11.9330] },
-        { name: 'Puducherry Museum', type: 'Museum', distance: '2.5 km', time: '8 min drive', icon: '🏺', lngLat: [79.8338, 11.9343] },
-        { name: 'Serenity Beach', type: 'Beach', distance: '3 km', time: '9 min drive', icon: '🏝️', lngLat: [79.8442, 11.9708] },
-        { name: 'Sacred Heart Basilica', type: 'Church', distance: '4 km', time: '12 min drive', icon: '⛪', lngLat: [79.8294, 11.9267] },
-        { name: 'Botanical Garden', type: 'Garden', distance: '4 km', time: '10 min drive', icon: '🌿', lngLat: [79.8213, 11.9304] },
-        { name: 'Chunnambar Boat House', type: 'Backwaters', distance: '9 km', time: '22 min drive', icon: '🚤', lngLat: [79.8058, 11.8835] },
-        { name: 'Auroville', type: 'International Township', distance: '10 km', time: '25 min drive', icon: '🌐', lngLat: [79.8105, 12.0069] },
-        { name: 'Paradise Beach', type: 'Beach', distance: '12 km', time: '34 min drive', icon: '🌴', lngLat: [79.8205, 11.8835] }
-      ]
-    },
-    {
       id: 'volgo-homestay-first',
       pin: 'heritage',
       name: 'VolGO White Town Stay',
