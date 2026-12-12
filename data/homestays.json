@@ -468,6 +468,10 @@
       "weekday": 1199,
       "weekend": 2999
     },
+    "roomBooking": {
+      "enabled": true,
+      "allowOnWeekends": true
+    },
     "capacity": 25,
     "guests": 25,
     "bedrooms": 10,
