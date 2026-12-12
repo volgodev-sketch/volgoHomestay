@@ -617,7 +617,7 @@ app.get('/api/homestays', async (req, res) => {
   try {
     const data = await getBlob('HOMESTAYS_FILE');
     // Stays switched off in the admin panel (e.g. still waiting for photos) are hidden.
-    res.json(data.filter(h => h.published !== false && h.id !== 'volgo-le-milan' && !String(h.name || '').toLowerCase().includes('le milan')));
+    res.json(data.filter(h => h.published !== false));
   } catch (err) {
     res.status(500).json({ error: 'Failed to retrieve homestays data.' });
   }
@@ -1829,7 +1829,7 @@ app.get('/api/admin/history', authMiddleware, async (req, res) => {
 app.get('/api/admin/homestays', authMiddleware, async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const list = (await getBlob('HOMESTAYS_FILE')) || [];
-  res.json(Array.isArray(list) ? list.filter(h => h && h.id !== 'volgo-le-milan' && !String(h.name || '').toLowerCase().includes('le milan')) : []);
+  res.json(Array.isArray(list) ? list : []);
 });
 
 // Create a new stay without touching code.
@@ -3405,25 +3405,6 @@ app.get('/admin', async (req, res) => {
 
   async function initRolePermissions() {
     try {
-      // Remove any stray Le Milan option from #propertySelect
-      const cleanLeMilanOpt = () => {
-        const sel = document.getElementById('propertySelect');
-        if (!sel) return;
-        Array.from(sel.options).forEach((o) => {
-          if ((o.text || '').toLowerCase().includes('le milan') || (o.value || '').toLowerCase().includes('le-milan')) {
-            o.remove();
-          }
-        });
-        document.querySelectorAll('div').forEach((el) => {
-          if (el.children.length >= 2 && (el.textContent || '').toLowerCase().includes('managed stays')) {
-            const numEl = el.querySelector('.text-2xl, .text-3xl');
-            if (numEl) numEl.textContent = String(sel.options.length);
-          }
-        });
-      };
-      cleanLeMilanOpt();
-      setTimeout(cleanLeMilanOpt, 500);
-      setTimeout(cleanLeMilanOpt, 1500);
 
       const res = await fetch('/api/admin/me');
       if (!res.ok) return;

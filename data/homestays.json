@@ -453,5 +453,94 @@
     ],
     "icalUrls": [],
     "bookedDates": []
+  },
+  {
+    "id": "volgo-le-milan",
+    "name": "Le Milan",
+    "tagline": "A Sweet Stay in French Quarter",
+    "area": "French Quarter, Pondicherry",
+    "propertySize": "2,275 SQ.FT. (35 ft × 65 ft)",
+    "basePrice": 1199,
+    "weekendPrice": 2999,
+    "guests": 25,
+    "bedrooms": 10,
+    "baths": 10,
+    "published": true,
+    "coordinates": [11.9340, 79.8355],
+    "description": "A comfortable stay for families and groups, with multiple room configurations, kitchen facilities and convenient access to popular tourist attractions.",
+    "roomTypes": [
+      {
+        "id": "ground-floor-3bhk",
+        "name": "Ground Floor • 3BHK",
+        "capacity": "8–10 persons",
+        "weekdayPrice": 5799,
+        "weekendPrice": 11899,
+        "description": "Spacious hall; dining hall with kitchen; 3 bedrooms with attached bathrooms."
+      },
+      {
+        "id": "first-floor-2bhk-a",
+        "name": "1st Floor • 2BHK",
+        "capacity": "4–6 persons",
+        "weekdayPrice": 2799,
+        "weekendPrice": 5499,
+        "description": "Spacious hall; 2 bedrooms with attached bathrooms; kitchen accessories."
+      },
+      {
+        "id": "first-floor-2bhk-b",
+        "name": "1st Floor • 2BHK (Living + Bedroom)",
+        "capacity": "4–6 persons",
+        "weekdayPrice": 2799,
+        "weekendPrice": 5499,
+        "description": "Spacious hall; 1 bedroom with attached bathroom; large living room with attached bathroom; kitchen accessories."
+      },
+      {
+        "id": "second-floor-1bhk-studio",
+        "name": "2nd Floor • 1BHK Studio",
+        "capacity": "2–3 persons",
+        "weekdayPrice": 1199,
+        "weekendPrice": 2999,
+        "description": "Large spacious living room with a large attached bathroom; kitchen accessories."
+      },
+      {
+        "id": "second-floor-2bhk",
+        "name": "2nd Floor • 2BHK",
+        "capacity": "4–6 persons",
+        "weekdayPrice": 2799,
+        "weekendPrice": 5499,
+        "description": "Spacious hall; 2 bedrooms with attached bathrooms; kitchen accessories and a large dining space."
+      }
+    ],
+    "nearbyPlaces": [
+      { "name": "Sri Aurobindo Ashram", "distance": "2 km", "time": "7 min" },
+      { "name": "Manakula Vinayagar Temple", "distance": "2 km", "time": "8 min" },
+      { "name": "Promenade Beach", "distance": "2.5 km", "time": "7–10 min" },
+      { "name": "Rock Beach", "distance": "3 km", "time": "9 min" },
+      { "name": "French War Memorial", "distance": "3 km", "time": "9 min" },
+      { "name": "Aayi Mandapam", "distance": "3 km", "time": "10 min" },
+      { "name": "Bharathi Park", "distance": "3 km", "time": "10 min" },
+      { "name": "Puducherry Museum", "distance": "2.5 km", "time": "8 min" },
+      { "name": "Serenity Beach", "distance": "3 km", "time": "9 min" },
+      { "name": "Sacred Heart Basilica", "distance": "4 km", "time": "12 min" },
+      { "name": "Botanical Garden", "distance": "4 km", "time": "10 min" },
+      { "name": "Chunnambar Boat House", "distance": "9 km", "time": "22 min" },
+      { "name": "Paradise Beach", "distance": "12 km", "time": "34 min" },
+      { "name": "Auroville", "distance": "10 km", "time": "25 min" }
+    ],
+    "amenities": [
+      { "name": "Spacious 3BHK, 2BHK and 1BHK accommodation" },
+      { "name": "Large car parking" },
+      { "name": "RO water facility" },
+      { "name": "Fully equipped kitchen" },
+      { "name": "Dining area" },
+      { "name": "Free Wi-Fi" },
+      { "name": "Refrigerator" },
+      { "name": "Clean washrooms" },
+      { "name": "24×7 CCTV surveillance" },
+      { "name": "Water heater" }
+    ],
+    "images": [],
+    "imageCategories": [],
+    "icalUrls": [],
+    "bookedDates": []
   }
 ]
