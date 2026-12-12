@@ -643,7 +643,7 @@ document.addEventListener('DOMContentLoaded', () => {
       areaName: 'French Quarter',
       price: 'from 1,199',
       thumb: 'assets/images/volgo_1.webp',
-      lngLat: [79.8355, 11.9340],
+      lngLat: [79.8355, 11.9308],
       beach: {
         name: 'Promenade Beach',
         icon: '🏖️',
