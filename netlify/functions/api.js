@@ -226,6 +226,23 @@ async function getBlob(fileKey) {
           data = withNew;
           await supabaseSetJson(BLOB_FILES[fileKey], data);
         }
+        // Ensure volgo-le-milan has the full PDF details synced from data/homestays.json
+        const repoLeMilan = readLocalJson('HOMESTAYS_FILE', []).find(h => h && h.id === 'volgo-le-milan');
+        if (repoLeMilan && Array.isArray(data)) {
+          const idx = data.findIndex(h => h && h.id === 'volgo-le-milan');
+          if (idx === -1) {
+            data.push(repoLeMilan);
+            await supabaseSetJson(BLOB_FILES[fileKey], data);
+          } else if (!data[idx].propertySize || !data[idx].areaName || Array.isArray(data[idx].coordinates) || !Array.isArray(data[idx].rooms) || data[idx].rooms.length < 5 || !Array.isArray(data[idx].amenityCategories) || !data[idx].amenityCategories.length || !Array.isArray(data[idx].roomTypes) || data[idx].roomTypes.length < 5) {
+            data[idx] = {
+              ...repoLeMilan,
+              images: (Array.isArray(data[idx].images) && data[idx].images.length) ? data[idx].images : repoLeMilan.images,
+              imageCategories: (Array.isArray(data[idx].imageCategories) && data[idx].imageCategories.length) ? data[idx].imageCategories : repoLeMilan.imageCategories,
+              bookedDates: Array.isArray(data[idx].bookedDates) ? data[idx].bookedDates : []
+            };
+            await supabaseSetJson(BLOB_FILES[fileKey], data);
+          }
+        }
       }
       if (fileKey === 'SETTINGS_FILE') {
         data = { ...readLocalJson('SETTINGS_FILE', {}), ...(data || {}) };
