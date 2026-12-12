@@ -650,23 +650,23 @@ document.addEventListener('DOMContentLoaded', () => {
         type: 'Beach',
         lngLat: [79.8364, 11.9325],
         distance: '2.5 km',
-        time: '7–10 min'
+        time: '7–10 min drive'
       },
       nearRange: [
-        { name: 'Sri Aurobindo Ashram', icon: '🕉️', type: 'Landmark', lngLat: [79.8344, 11.9369], distance: '2 km', time: '7 min' },
-        { name: 'Manakula Vinayagar Temple', icon: '🛕', type: 'Temple', lngLat: [79.8339, 11.9361], distance: '2 km', time: '8 min' },
-        { name: 'Promenade Beach', icon: '🏖️', type: 'Beach', lngLat: [79.8364, 11.9325], distance: '2.5 km', time: '7–10 min' },
-        { name: 'Rock Beach', icon: '🌊', type: 'Beach', lngLat: [79.8365, 11.9339], distance: '3 km', time: '9 min' },
-        { name: 'French War Memorial', icon: '🏛️', type: 'Memorial', lngLat: [79.8362, 11.9320], distance: '3 km', time: '9 min' },
-        { name: 'Aayi Mandapam', icon: '🏛️', type: 'Monument', lngLat: [79.8342, 11.9336], distance: '3 km', time: '10 min' },
-        { name: 'Bharathi Park', icon: '🌳', type: 'Park', lngLat: [79.8342, 11.9336], distance: '3 km', time: '10 min' },
-        { name: 'Puducherry Museum', icon: '🏛️', type: 'Museum', lngLat: [79.8346, 11.9347], distance: '2.5 km', time: '8 min' },
-        { name: 'Serenity Beach', icon: '🏖️', type: 'Beach', lngLat: [79.8442, 11.9667], distance: '3 km', time: '9 min' },
-        { name: 'Sacred Heart Basilica', icon: '⛪', type: 'Church', lngLat: [79.8295, 11.9281], distance: '4 km', time: '12 min' },
-        { name: 'Botanical Garden', icon: '🌺', type: 'Garden', lngLat: [79.8214, 11.9301], distance: '4 km', time: '10 min' },
-        { name: 'Chunnambar Boat House', icon: '🚤', type: 'Boating', lngLat: [79.8055, 11.8842], distance: '9 km', time: '22 min' },
-        { name: 'Paradise Beach', icon: '🏝️', type: 'Beach', lngLat: [79.8142, 11.8698], distance: '12 km', time: '34 min' },
-        { name: 'Auroville', icon: '🌐', type: 'Township', lngLat: [79.8106, 12.0069], distance: '10 km', time: '25 min' }
+        { name: 'Sri Aurobindo Ashram', icon: '🕉️', type: 'Landmark', lngLat: [79.8344, 11.9369], distance: '2 km', time: '7 min drive' },
+        { name: 'Manakula Vinayagar Temple', icon: '🛕', type: 'Temple', lngLat: [79.8339, 11.9361], distance: '2 km', time: '8 min drive' },
+        { name: 'Promenade Beach', icon: '🏖️', type: 'Beach', lngLat: [79.8364, 11.9325], distance: '2.5 km', time: '7–10 min drive' },
+        { name: 'Rock Beach', icon: '🌊', type: 'Beach', lngLat: [79.8365, 11.9339], distance: '3 km', time: '9 min drive' },
+        { name: 'French War Memorial', icon: '🏛️', type: 'Memorial', lngLat: [79.8362, 11.9320], distance: '3 km', time: '9 min drive' },
+        { name: 'Aayi Mandapam', icon: '🏛️', type: 'Monument', lngLat: [79.8342, 11.9336], distance: '3 km', time: '10 min drive' },
+        { name: 'Bharathi Park', icon: '🌳', type: 'Park', lngLat: [79.8342, 11.9336], distance: '3 km', time: '10 min drive' },
+        { name: 'Puducherry Museum', icon: '🏛️', type: 'Museum', lngLat: [79.8346, 11.9347], distance: '2.5 km', time: '8 min drive' },
+        { name: 'Serenity Beach', icon: '🏖️', type: 'Beach', lngLat: [79.8442, 11.9667], distance: '3 km', time: '9 min drive' },
+        { name: 'Sacred Heart Basilica', icon: '⛪', type: 'Church', lngLat: [79.8295, 11.9281], distance: '4 km', time: '12 min drive' },
+        { name: 'Botanical Garden', icon: '🌺', type: 'Garden', lngLat: [79.8214, 11.9301], distance: '4 km', time: '10 min drive' },
+        { name: 'Chunnambar Boat House', icon: '🚤', type: 'Boating', lngLat: [79.8055, 11.8842], distance: '9 km', time: '22 min drive' },
+        { name: 'Paradise Beach', icon: '🏝️', type: 'Beach', lngLat: [79.8142, 11.8698], distance: '12 km', time: '34 min drive' },
+        { name: 'Auroville', icon: '🌐', type: 'Township', lngLat: [79.8106, 12.0069], distance: '10 km', time: '25 min drive' }
       ]
     }
   ];
