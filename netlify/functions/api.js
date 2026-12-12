@@ -617,7 +617,7 @@ app.get('/api/homestays', async (req, res) => {
   try {
     const data = await getBlob('HOMESTAYS_FILE');
     // Stays switched off in the admin panel (e.g. still waiting for photos) are hidden.
-    res.json(data.filter(h => h.published !== false));
+    res.json(data.filter(h => h.published !== false && h.id !== 'volgo-le-milan'));
   } catch (err) {
     res.status(500).json({ error: 'Failed to retrieve homestays data.' });
   }
