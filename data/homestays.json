@@ -475,39 +475,49 @@
     "description": "A comfortable stay for families and groups, with multiple room configurations, kitchen facilities and convenient access to popular tourist attractions.",
     "rooms": [
       {
+        "id": "ground-floor-3bhk",
         "name": "Ground Floor • 3BHK",
-        "capacity": "8–10 persons",
+        "capacity": 10,
+        "price": { "weekday": 5799, "weekend": 11899 },
         "weekdayPrice": 5799,
         "weekendPrice": 11899,
-        "description": "Spacious hall; dining hall with kitchen; 3 bedrooms with attached bathrooms."
+        "description": "Spacious hall, dining hall with kitchen, 3 bedrooms with attached bathrooms · Sleeps 8–10"
       },
       {
+        "id": "first-floor-2bhk-a",
         "name": "1st Floor • 2BHK",
-        "capacity": "4–6 persons",
+        "capacity": 6,
+        "price": { "weekday": 2799, "weekend": 5499 },
         "weekdayPrice": 2799,
         "weekendPrice": 5499,
-        "description": "Spacious hall; 2 bedrooms with attached bathrooms; kitchen accessories."
+        "description": "Spacious hall, 2 bedrooms with attached bathrooms, kitchen accessories · Sleeps 4–6"
       },
       {
+        "id": "first-floor-2bhk-b",
         "name": "1st Floor • 2BHK (Living + Bedroom)",
-        "capacity": "4–6 persons",
+        "capacity": 6,
+        "price": { "weekday": 2799, "weekend": 5499 },
         "weekdayPrice": 2799,
         "weekendPrice": 5499,
-        "description": "Spacious hall; 1 bedroom with attached bathroom; large living room with attached bathroom; kitchen accessories."
+        "description": "Spacious hall, 1 bedroom + large living room with attached bathrooms, kitchen accessories · Sleeps 4–6"
       },
       {
+        "id": "second-floor-1bhk-studio",
         "name": "2nd Floor • 1BHK Studio",
-        "capacity": "2–3 persons",
+        "capacity": 3,
+        "price": { "weekday": 1199, "weekend": 2999 },
         "weekdayPrice": 1199,
         "weekendPrice": 2999,
-        "description": "Large spacious living room with a large attached bathroom; kitchen accessories."
+        "description": "Large spacious living room with large attached bathroom, kitchen accessories · Sleeps 2–3"
       },
       {
+        "id": "second-floor-2bhk",
         "name": "2nd Floor • 2BHK",
-        "capacity": "4–6 persons",
+        "capacity": 6,
+        "price": { "weekday": 2799, "weekend": 5499 },
         "weekdayPrice": 2799,
         "weekendPrice": 5499,
-        "description": "Spacious hall; 2 bedrooms with attached bathrooms; kitchen accessories and a large dining space."
+        "description": "Spacious hall, 2 bedrooms with attached bathrooms, kitchen accessories & large dining space · Sleeps 4–6"
       }
     ],
     "roomTypes": [
