@@ -2544,9 +2544,11 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    ruleEl.textContent = Rules.roomsAllowedOnWeekends(stay)
-      ? 'Single rooms can be booked any night. Booking the whole villa makes the single rooms unavailable for those dates, and the other way round.'
-      : 'Friday & Saturday nights: whole villa only. Single rooms can be booked Sunday to Thursday nights.';
+    ruleEl.textContent = !showWhole
+      ? 'Weekday rates apply Sun–Thu; weekend rates apply Fri–Sat.'
+      : (Rules.roomsAllowedOnWeekends(stay)
+        ? 'Single rooms can be booked any night. Booking the whole villa makes the single rooms unavailable for those dates, and the other way round.'
+        : 'Friday & Saturday nights: whole villa only. Single rooms can be booked Sunday to Thursday nights.');
   }
 
   function renderRates() {
