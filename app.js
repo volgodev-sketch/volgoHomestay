@@ -1170,7 +1170,8 @@ document.addEventListener('DOMContentLoaded', () => {
     stayMarkers.forEach((marker, id) => {
       const el = marker.getElement();
       if (el) {
-        const isThis = (key === 'heritage' && id === 'volgo-homestay-first') ||
+        const isThis = (id === stay.id) ||
+                       (key === 'heritage' && id === 'volgo-homestay-first') ||
                        (key === 'eden' && id === 'volgo-villa-eden-beach');
         el.classList.toggle('hot', isThis);
       }
