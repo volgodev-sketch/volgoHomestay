@@ -617,7 +617,7 @@ app.get('/api/homestays', async (req, res) => {
   try {
     const data = await getBlob('HOMESTAYS_FILE');
     // Stays switched off in the admin panel (e.g. still waiting for photos) are hidden.
-    res.json(data.filter(h => h.published !== false && h.id !== 'volgo-le-milan'));
+    res.json(data.filter(h => h.published !== false && h.id !== 'volgo-le-milan' && !String(h.name || '').toLowerCase().includes('le milan')));
   } catch (err) {
     res.status(500).json({ error: 'Failed to retrieve homestays data.' });
   }
@@ -1829,7 +1829,7 @@ app.get('/api/admin/history', authMiddleware, async (req, res) => {
 app.get('/api/admin/homestays', authMiddleware, async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const list = (await getBlob('HOMESTAYS_FILE')) || [];
-  res.json(Array.isArray(list) ? list.filter(h => h && h.id !== 'volgo-le-milan') : []);
+  res.json(Array.isArray(list) ? list.filter(h => h && h.id !== 'volgo-le-milan' && !String(h.name || '').toLowerCase().includes('le milan')) : []);
 });
 
 // Create a new stay without touching code.
