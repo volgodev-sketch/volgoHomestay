@@ -1829,7 +1829,12 @@ app.get('/api/admin/history', authMiddleware, async (req, res) => {
 app.get('/api/admin/homestays', authMiddleware, async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const list = (await getBlob('HOMESTAYS_FILE')) || [];
-  res.json(Array.isArray(list) ? list : []);
+  if (!Array.isArray(list)) return res.json([]);
+  const cleaned = list.filter(h => !(h && h.published === false && String(h.name || '').toLowerCase().includes('le milan')));
+  if (cleaned.length !== list.length) {
+    await setBlob('HOMESTAYS_FILE', cleaned).catch(() => {});
+  }
+  res.json(cleaned);
 });
 
 // Create a new stay without touching code.
