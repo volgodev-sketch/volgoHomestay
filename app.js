@@ -2514,8 +2514,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     const activeSel = bookingSelection;
 
-    const ciVal = document.getElementById('checkIn')?.value || document.getElementById('checkInDate')?.value;
-    const ciDate = ciVal ? new Date(ciVal) : null;
+    const ciDate = (typeof calendarInstance !== 'undefined' && calendarInstance?.checkIn)
+      ? new Date(calendarInstance.checkIn)
+      : (document.getElementById('checkIn')?.value ? new Date(document.getElementById('checkIn').value) : null);
     const ciDay = (ciDate && !isNaN(ciDate)) ? ciDate.getDay() : -1;
     const isWknd = ciDay === 5 || ciDay === 6;
 
@@ -3016,6 +3017,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Real-time price calculation logic (same rules the server uses)
   window.updatePriceDisplay = function() {
+    if (typeof renderUnitPicker === 'function') renderUnitPicker();
     const priceContainer = document.getElementById('priceSummaryContainer');
     if (!currentHomestay || !calendarInstance || !calendarInstance.checkIn || !calendarInstance.checkOut) {
       if (priceContainer) priceContainer.style.display = 'none';
