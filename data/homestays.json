@@ -217,6 +217,7 @@
       "2026-07-28"
     ],
     "published": true,
+    "bookingMode": "rooms",
     "nearbyPlaces": [
       {
         "name": "Rock Beach (Promenade)",
@@ -251,6 +252,7 @@
     "id": "volgo-villa-eden-beach",
     "name": "Pondicherry Villa Homestay",
     "published": true,
+    "bookingMode": "rooms",
     "city": "Pondicherry",
     "tagline": "Ideal for families & group stays (18-20 members) · Spacious 3BHK in Ariyankuppam",
     "area": "3,200 sq ft",
@@ -479,6 +481,7 @@
     "baths": 10,
     "location": "French Quarter, Pondicherry",
     "published": true,
+    "bookingMode": "rooms",
     "coordinates": { "lat": 11.9308, "lng": 79.8355 },
     "description": "A comfortable stay for families and groups, with multiple room configurations, kitchen facilities and convenient access to popular tourist attractions.",
     "rooms": [
