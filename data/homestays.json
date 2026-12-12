@@ -572,16 +572,16 @@
       {
         "category": "Villa & Room Amenities",
         "items": [
-          { "name": "Spacious 3BHK, 2BHK and 1BHK accommodation" },
-          { "name": "Large car parking" },
-          { "name": "RO water facility" },
-          { "name": "Fully equipped kitchen" },
-          { "name": "Dining area" },
-          { "name": "Free Wi-Fi" },
-          { "name": "Refrigerator" },
-          { "name": "Clean washrooms" },
-          { "name": "24×7 CCTV surveillance" },
-          { "name": "Water heater" }
+          { "name": "Spacious 3BHK, 2BHK and 1BHK accommodation", "icon": "villa" },
+          { "name": "Large car parking", "icon": "local_parking" },
+          { "name": "RO water facility", "icon": "water_drop" },
+          { "name": "Fully equipped kitchen", "icon": "kitchen" },
+          { "name": "Dining area", "icon": "table_restaurant" },
+          { "name": "Free Wi-Fi", "icon": "wifi" },
+          { "name": "Refrigerator", "icon": "kitchen" },
+          { "name": "Clean washrooms", "icon": "bathroom" },
+          { "name": "24×7 CCTV surveillance", "icon": "videocam" },
+          { "name": "Water heater", "icon": "hot_tub" }
         ]
       }
     ],
