@@ -536,6 +536,9 @@
     "imageCategories": [],
     "bookedDates": [],
     "dateOverrides": {},
-    "layoutDetails": "Total Property Area: 2,275 sq.ft. (35 ft × 65 ft)"
+    "layoutDetails": "2,275 sq.ft. (35 ft × 65 ft)",
+    "capacity": 25,
+    "bedrooms": 10,
+    "bathrooms": 10
   }
 ]

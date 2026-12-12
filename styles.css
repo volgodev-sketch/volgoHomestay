@@ -7747,3 +7747,17 @@ h3 {
   transform-origin: bottom left;
   margin: 0 !important;
 }
+
+/* Keep all 3 stay cards in a single row on desktop */
+@media (min-width: 768px) {
+  #stayCards.stay-cards {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: center !important;
+    gap: 12px !important;
+  }
+  #stayCards.stay-cards .stay-card {
+    flex: 1 1 0 !important;
+    max-width: 280px !important;
+  }
+}
