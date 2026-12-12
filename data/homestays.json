@@ -458,16 +458,58 @@
     "id": "volgo-le-milan",
     "name": "Le Milan",
     "tagline": "A Sweet Stay in French Quarter",
-    "area": "French Quarter, Pondicherry",
+    "areaName": "French Quarter",
+    "city": "Pondicherry",
+    "area": "2,275 SQ.FT. (35 ft × 65 ft)",
     "propertySize": "2,275 SQ.FT. (35 ft × 65 ft)",
     "basePrice": 1199,
     "weekendPrice": 2999,
+    "capacity": 25,
     "guests": 25,
     "bedrooms": 10,
+    "bathrooms": 10,
     "baths": 10,
+    "location": "French Quarter, Pondicherry",
     "published": true,
-    "coordinates": [11.9340, 79.8355],
+    "coordinates": { "lat": 11.9340, "lng": 79.8355 },
     "description": "A comfortable stay for families and groups, with multiple room configurations, kitchen facilities and convenient access to popular tourist attractions.",
+    "rooms": [
+      {
+        "name": "Ground Floor • 3BHK",
+        "capacity": "8–10 persons",
+        "weekdayPrice": 5799,
+        "weekendPrice": 11899,
+        "description": "Spacious hall; dining hall with kitchen; 3 bedrooms with attached bathrooms."
+      },
+      {
+        "name": "1st Floor • 2BHK",
+        "capacity": "4–6 persons",
+        "weekdayPrice": 2799,
+        "weekendPrice": 5499,
+        "description": "Spacious hall; 2 bedrooms with attached bathrooms; kitchen accessories."
+      },
+      {
+        "name": "1st Floor • 2BHK (Living + Bedroom)",
+        "capacity": "4–6 persons",
+        "weekdayPrice": 2799,
+        "weekendPrice": 5499,
+        "description": "Spacious hall; 1 bedroom with attached bathroom; large living room with attached bathroom; kitchen accessories."
+      },
+      {
+        "name": "2nd Floor • 1BHK Studio",
+        "capacity": "2–3 persons",
+        "weekdayPrice": 1199,
+        "weekendPrice": 2999,
+        "description": "Large spacious living room with a large attached bathroom; kitchen accessories."
+      },
+      {
+        "name": "2nd Floor • 2BHK",
+        "capacity": "4–6 persons",
+        "weekdayPrice": 2799,
+        "weekendPrice": 5499,
+        "description": "Spacious hall; 2 bedrooms with attached bathrooms; kitchen accessories and a large dining space."
+      }
+    ],
     "roomTypes": [
       {
         "id": "ground-floor-3bhk",
@@ -525,6 +567,23 @@
       { "name": "Chunnambar Boat House", "distance": "9 km", "time": "22 min" },
       { "name": "Paradise Beach", "distance": "12 km", "time": "34 min" },
       { "name": "Auroville", "distance": "10 km", "time": "25 min" }
+    ],
+    "amenityCategories": [
+      {
+        "category": "Villa & Room Amenities",
+        "items": [
+          { "name": "Spacious 3BHK, 2BHK and 1BHK accommodation" },
+          { "name": "Large car parking" },
+          { "name": "RO water facility" },
+          { "name": "Fully equipped kitchen" },
+          { "name": "Dining area" },
+          { "name": "Free Wi-Fi" },
+          { "name": "Refrigerator" },
+          { "name": "Clean washrooms" },
+          { "name": "24×7 CCTV surveillance" },
+          { "name": "Water heater" }
+        ]
+      }
     ],
     "amenities": [
       { "name": "Spacious 3BHK, 2BHK and 1BHK accommodation" },
