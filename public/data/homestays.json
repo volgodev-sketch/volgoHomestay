@@ -471,22 +471,44 @@
     },
     "rooms": [
       {
-        "name": "3BHK (Ground Floor)",
+        "id": "lm-3bhk-gf",
+        "name": "Ground Floor · 3BHK",
         "capacity": "8–10 persons",
         "weekday": 5799,
-        "weekend": 11899
+        "weekend": 11899,
+        "facilities": "Spacious hall; dining hall with kitchen; 3 bedrooms with attached bathrooms."
       },
       {
-        "name": "2BHK (1st / 2nd Floor)",
+        "id": "lm-2bhk-1a",
+        "name": "1st Floor · 2BHK (2 Bed)",
         "capacity": "4–6 persons",
         "weekday": 2799,
-        "weekend": 5499
+        "weekend": 5499,
+        "facilities": "Spacious hall; 2 bedrooms with attached bathrooms; kitchen accessories."
       },
       {
-        "name": "1BHK Studio (2nd Floor)",
+        "id": "lm-2bhk-1b",
+        "name": "1st Floor · 2BHK (Living + Bed)",
+        "capacity": "4–6 persons",
+        "weekday": 2799,
+        "weekend": 5499,
+        "facilities": "Spacious hall; 1 bedroom with attached bathroom; large living room with attached bathroom; kitchen accessories."
+      },
+      {
+        "id": "lm-1bhk-2s",
+        "name": "2nd Floor · 1BHK Studio",
         "capacity": "2–3 persons",
         "weekday": 1199,
-        "weekend": 2999
+        "weekend": 2999,
+        "facilities": "Large spacious living room with a large attached bathroom; kitchen accessories."
+      },
+      {
+        "id": "lm-2bhk-2f",
+        "name": "2nd Floor · 2BHK",
+        "capacity": "4–6 persons",
+        "weekday": 2799,
+        "weekend": 5499,
+        "facilities": "Spacious hall; 2 bedrooms with attached bathrooms; kitchen accessories and a large dining space."
       }
     ],
     "thumbnail": "assets/images/volgo_1.webp",
@@ -513,6 +535,7 @@
     ],
     "imageCategories": [],
     "bookedDates": [],
-    "dateOverrides": {}
+    "dateOverrides": {},
+    "layoutDetails": "Total Property Area: 2,275 sq.ft. (35 ft × 65 ft)"
   }
 ]
