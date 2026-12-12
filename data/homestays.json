@@ -598,7 +598,13 @@
       { "name": "Water heater" }
     ],
     "images": [],
-    "imageCategories": [],
+    "imageCategories": [
+      { "category": "Exterior & Parking", "images": [] },
+      { "category": "Ground Floor • 3BHK", "images": [] },
+      { "category": "1st Floor • 2BHK", "images": [] },
+      { "category": "2nd Floor • 1BHK Studio", "images": [] },
+      { "category": "2nd Floor • 2BHK", "images": [] }
+    ],
     "icalUrls": [],
     "bookedDates": []
   }
