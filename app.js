@@ -516,7 +516,7 @@ document.addEventListener('DOMContentLoaded', () => {
       areaName: 'French Quarter',
       price: 'from 1,199',
       thumb: 'assets/images/volgo_1.webp',
-      lngLat: [79.8345, 11.9338],
+      lngLat: [79.8355, 11.9265],
       beach: { name: 'Promenade Beach', distance: '2.5 km', time: '7-10 min drive', icon: '🌊', lngLat: [79.8358, 11.9348] },
       nearRange: [
         { name: 'Sri Aurobindo Ashram', type: 'Spiritual Landmark', distance: '2 km', time: '7 min drive', icon: '🪷', lngLat: [79.8343, 11.9367] },
