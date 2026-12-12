@@ -524,7 +524,7 @@ const staySchema = z.object({
     lat: z.number().min(-90).max(90),
     lng: z.number().min(-180).max(180),
     walkMinutes: z.number().int().min(1).max(240).optional().nullable()
-  })).max(12).optional().default([]),
+  })).max(20).optional().default([]),
   layoutDetails: textList,
   guestInstructions: textList,
   houseRules: textList,
