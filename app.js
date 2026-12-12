@@ -2459,7 +2459,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="villa-room-name">${esc(r.name)}</div>
         <div class="villa-room-meta">${esc(r.description || '')}${r.description ? ((r.description || '').toLowerCase().includes('sleeps') ? '' : ` · sleeps ${Number(r.capacity) || 2}`) : `sleeps ${Number(r.capacity) || 2}`}</div>
         ${Number(r.price?.weekday) > 0 ? `<div class="villa-room-price">${inr(r.price.weekday)} <span>/ night, Sun–Thu</span></div>` : ''}
-      </div>`).join('') + (Number(stay.pricing?.weekday) > 0 ? `
+      </div>`).join('') + (stay.roomBooking?.wholeVilla !== false && Number(stay.pricing?.weekday) > 0 ? `
       <div class="villa-room villa-room-whole">
         <div class="villa-room-name">${esc(stay.wholeLabel || 'Whole villa')}</div>
         <div class="villa-room-meta">All ${stay.rooms.length} bedrooms · sleeps ${Number(stay.capacity) || ''}</div>
