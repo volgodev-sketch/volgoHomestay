@@ -472,7 +472,8 @@
     },
     "roomBooking": {
       "enabled": true,
-      "allowOnWeekends": true
+      "allowOnWeekends": true,
+      "wholeVilla": false
     },
     "capacity": 25,
     "guests": 25,

@@ -2508,11 +2508,17 @@ document.addEventListener('DOMContentLoaded', () => {
         ${price ? `<span class="unit-price">${inr(price)}</span>` : ''}
       </button>`;
 
+    const showWhole = stay.roomBooking?.wholeVilla !== false;
+    if (!showWhole && sel.type === 'whole' && stay.rooms.length) {
+      bookingSelection = { type: 'rooms', rooms: [stay.rooms[0].id] };
+    }
+    const activeSel = bookingSelection;
+
     optionsEl.innerHTML =
-      opt('whole', stay.wholeLabel || 'Whole villa', `All ${stay.rooms.length} bedrooms · up to ${stay.capacity} guests`, stay.pricing?.weekday, sel.type === 'whole', 'radio') +
-      '<div class="unit-divider"><span>or single rooms</span></div>' +
+      (showWhole ? opt('whole', stay.wholeLabel || 'Whole villa', `All ${stay.rooms.length} bedrooms · up to ${stay.capacity} guests`, stay.pricing?.weekday, activeSel.type === 'whole', 'radio') +
+      '<div class="unit-divider"><span>or single rooms</span></div>' : '') +
       stay.rooms.map(r => opt(r.id, r.name, `${r.description ? r.description + ((r.description || '').toLowerCase().includes('sleeps') ? '' : ` · sleeps ${r.capacity}`) : `sleeps ${r.capacity}`}`,
-        r.price?.weekday, sel.type === 'rooms' && sel.rooms.includes(r.id), 'checkbox')).join('');
+        r.price?.weekday, activeSel.type === 'rooms' && activeSel.rooms.includes(r.id), 'checkbox')).join('');
 
     optionsEl.querySelectorAll('.unit-option').forEach(btn => {
       btn.addEventListener('click', () => {
