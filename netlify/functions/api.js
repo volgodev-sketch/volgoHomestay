@@ -1309,7 +1309,13 @@ function regenerateIcal() {
 
 app.get('/api/calendar/:propertyId.ics', async (req, res) => {
   const propertyId = req.params.propertyId;
-  const properties = (await getBlob('HOMESTAYS_FILE'));
+  const rawProperties = (await getBlob('HOMESTAYS_FILE')) || [];
+  const properties = Array.isArray(rawProperties)
+    ? rawProperties.filter(p => !(p && p.published === false && String(p.name || '').toLowerCase().includes('le milan')))
+    : [];
+  if (Array.isArray(rawProperties) && properties.length !== rawProperties.length) {
+    await setBlob('HOMESTAYS_FILE', properties).catch(() => {});
+  }
   const prop = properties.find(p => p.id === propertyId);
   
   if (!prop) return res.status(404).send('Property not found');
@@ -2032,7 +2038,13 @@ app.get('/admin', async (req, res) => {
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
   res.setHeader('Expires', '-1');
   res.setHeader('Pragma', 'no-cache');
-  const properties = (await getBlob('HOMESTAYS_FILE'));
+  const rawProperties = (await getBlob('HOMESTAYS_FILE')) || [];
+  const properties = Array.isArray(rawProperties)
+    ? rawProperties.filter(p => !(p && p.published === false && String(p.name || '').toLowerCase().includes('le milan')))
+    : [];
+  if (Array.isArray(rawProperties) && properties.length !== rawProperties.length) {
+    await setBlob('HOMESTAYS_FILE', properties).catch(() => {});
+  }
   const propertyOptions = properties.map(p =>
     `<option value="${sanitizeHtml(p.id)}">${sanitizeHtml(p.name)}${p.published === false ? ' (hidden)' : ''}</option>`
   ).join('');
