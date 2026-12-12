@@ -550,6 +550,18 @@
     "capacity": 25,
     "bedrooms": 10,
     "bathrooms": 10,
-    "roomBooking": true
+    "roomBooking": true,
+    "gallery": [],
+    "houseRules": [
+      "Valid government-issued ID required for all guests.",
+      "Check-in: 2:00 PM | Check-out: 10:00 AM."
+    ],
+    "guestInstructions": "A comfortable stay for families and groups in French Quarter, Pondicherry.",
+    "hostName": "VolGO Stays",
+    "hostBio": "",
+    "phone": "+91 95005 08790",
+    "whatsapp": "919500508790",
+    "email": "chandru.volgo@gmail.com",
+    "wholeLabel": "Entire Villa (2,275 sq.ft.)"
   }
 ]
