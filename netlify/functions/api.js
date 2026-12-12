@@ -2483,7 +2483,7 @@ app.get('/admin', async (req, res) => {
               <span>Managed Stays</span>
               <span class="text-base">🏡</span>
             </div>
-            <div id="statStaysCount" class="text-2xl lg:text-3xl font-extrabold text-zinc-100">${properties.length}</div>
+            <div id="statStaysCount" class="text-2xl lg:text-3xl font-extrabold text-zinc-100">${properties.filter(p => p && p.published !== false).length}</div>
             <div class="text-[11px] text-zinc-500 mt-1">Active property inventory</div>
           </div>
 
