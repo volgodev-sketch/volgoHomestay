@@ -1828,7 +1828,8 @@ app.get('/api/admin/history', authMiddleware, async (req, res) => {
 // All stays, including hidden ones, for the admin editor.
 app.get('/api/admin/homestays', authMiddleware, async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
-  res.json(await getBlob('HOMESTAYS_FILE'));
+  const list = (await getBlob('HOMESTAYS_FILE')) || [];
+  res.json(Array.isArray(list) ? list.filter(h => h && h.id !== 'volgo-le-milan') : []);
 });
 
 // Create a new stay without touching code.
