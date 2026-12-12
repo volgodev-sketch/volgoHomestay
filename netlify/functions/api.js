@@ -3405,6 +3405,20 @@ app.get('/admin', async (req, res) => {
 
   async function initRolePermissions() {
     try {
+      // Remove any stray Le Milan option from #propertySelect
+      const cleanLeMilanOpt = () => {
+        const sel = document.getElementById('propertySelect');
+        if (!sel) return;
+        Array.from(sel.options).forEach((o) => {
+          if ((o.text || '').toLowerCase().includes('le milan') || (o.value || '').toLowerCase().includes('le-milan')) {
+            o.remove();
+          }
+        });
+      };
+      cleanLeMilanOpt();
+      setTimeout(cleanLeMilanOpt, 500);
+      setTimeout(cleanLeMilanOpt, 1500);
+
       const res = await fetch('/api/admin/me');
       if (!res.ok) return;
       const me = await res.json();
