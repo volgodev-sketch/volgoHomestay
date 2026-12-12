@@ -233,7 +233,7 @@ async function getBlob(fileKey) {
           if (idx === -1) {
             data.push(repoLeMilan);
             await supabaseSetJson(BLOB_FILES[fileKey], data);
-          } else if (!data[idx].propertySize || !data[idx].areaName || Array.isArray(data[idx].coordinates) || !Array.isArray(data[idx].rooms) || data[idx].rooms.length < 5 || !data[idx].nearbyPlaces?.[0]?.type || !Array.isArray(data[idx].amenityCategories) || !data[idx].amenityCategories.length || !Array.isArray(data[idx].roomTypes) || data[idx].roomTypes.length < 5) {
+          } else if (!data[idx].propertySize || !data[idx].areaName || Array.isArray(data[idx].coordinates) || !Array.isArray(data[idx].rooms) || data[idx].rooms.length < 5 || !data[idx].nearbyPlaces?.[0]?.lat || !Array.isArray(data[idx].amenityCategories) || !data[idx].amenityCategories.length || !Array.isArray(data[idx].roomTypes) || data[idx].roomTypes.length < 5) {
             data[idx] = {
               ...repoLeMilan,
               images: (Array.isArray(data[idx].images) && data[idx].images.length) ? data[idx].images : repoLeMilan.images,
@@ -294,7 +294,7 @@ async function getBlob(fileKey) {
           if (idx === -1) {
             data.push(repoLeMilan);
             await store.setJSON(BLOB_FILES[fileKey], data);
-          } else if (!data[idx].propertySize || !data[idx].areaName || Array.isArray(data[idx].coordinates) || !Array.isArray(data[idx].rooms) || data[idx].rooms.length < 5 || !data[idx].nearbyPlaces?.[0]?.type || !Array.isArray(data[idx].amenityCategories) || !data[idx].amenityCategories.length || !Array.isArray(data[idx].roomTypes) || data[idx].roomTypes.length < 5) {
+          } else if (!data[idx].propertySize || !data[idx].areaName || Array.isArray(data[idx].coordinates) || !Array.isArray(data[idx].rooms) || data[idx].rooms.length < 5 || !data[idx].nearbyPlaces?.[0]?.lat || !Array.isArray(data[idx].amenityCategories) || !data[idx].amenityCategories.length || !Array.isArray(data[idx].roomTypes) || data[idx].roomTypes.length < 5) {
             data[idx] = {
               ...repoLeMilan,
               images: (Array.isArray(data[idx].images) && data[idx].images.length) ? data[idx].images : repoLeMilan.images,

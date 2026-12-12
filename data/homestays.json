@@ -553,20 +553,20 @@
       }
     ],
     "nearbyPlaces": [
-      { "name": "Sri Aurobindo Ashram", "type": "landmark", "distance": "2 km", "time": "7 min" },
-      { "name": "Manakula Vinayagar Temple", "type": "landmark", "distance": "2 km", "time": "8 min" },
-      { "name": "Promenade Beach", "type": "beach", "distance": "2.5 km", "time": "7–10 min" },
-      { "name": "Rock Beach", "type": "beach", "distance": "3 km", "time": "9 min" },
-      { "name": "French War Memorial", "type": "landmark", "distance": "3 km", "time": "9 min" },
-      { "name": "Aayi Mandapam", "type": "landmark", "distance": "3 km", "time": "10 min" },
-      { "name": "Bharathi Park", "type": "landmark", "distance": "3 km", "time": "10 min" },
-      { "name": "Puducherry Museum", "type": "landmark", "distance": "2.5 km", "time": "8 min" },
-      { "name": "Serenity Beach", "type": "beach", "distance": "3 km", "time": "9 min" },
-      { "name": "Sacred Heart Basilica", "type": "landmark", "distance": "4 km", "time": "12 min" },
-      { "name": "Botanical Garden", "type": "landmark", "distance": "4 km", "time": "10 min" },
-      { "name": "Chunnambar Boat House", "type": "landmark", "distance": "9 km", "time": "22 min" },
-      { "name": "Paradise Beach", "type": "beach", "distance": "12 km", "time": "34 min" },
-      { "name": "Auroville", "type": "landmark", "distance": "10 km", "time": "25 min" }
+      { "name": "Sri Aurobindo Ashram", "type": "landmark", "lat": 11.9369, "lng": 79.8344, "walkMinutes": 7, "distance": "2 km", "time": "7 min" },
+      { "name": "Manakula Vinayagar Temple", "type": "landmark", "lat": 11.9361, "lng": 79.8339, "walkMinutes": 8, "distance": "2 km", "time": "8 min" },
+      { "name": "Promenade Beach", "type": "beach", "lat": 11.9325, "lng": 79.8364, "walkMinutes": 8, "distance": "2.5 km", "time": "7–10 min" },
+      { "name": "Rock Beach", "type": "beach", "lat": 11.9339, "lng": 79.8365, "walkMinutes": 9, "distance": "3 km", "time": "9 min" },
+      { "name": "French War Memorial", "type": "landmark", "lat": 11.9320, "lng": 79.8362, "walkMinutes": 9, "distance": "3 km", "time": "9 min" },
+      { "name": "Aayi Mandapam", "type": "landmark", "lat": 11.9336, "lng": 79.8342, "walkMinutes": 10, "distance": "3 km", "time": "10 min" },
+      { "name": "Bharathi Park", "type": "landmark", "lat": 11.9336, "lng": 79.8342, "walkMinutes": 10, "distance": "3 km", "time": "10 min" },
+      { "name": "Puducherry Museum", "type": "landmark", "lat": 11.9347, "lng": 79.8346, "walkMinutes": 8, "distance": "2.5 km", "time": "8 min" },
+      { "name": "Serenity Beach", "type": "beach", "lat": 11.9667, "lng": 79.8442, "walkMinutes": 9, "distance": "3 km", "time": "9 min" },
+      { "name": "Sacred Heart Basilica", "type": "landmark", "lat": 11.9281, "lng": 79.8295, "walkMinutes": 12, "distance": "4 km", "time": "12 min" },
+      { "name": "Botanical Garden", "type": "landmark", "lat": 11.9301, "lng": 79.8214, "walkMinutes": 10, "distance": "4 km", "time": "10 min" },
+      { "name": "Chunnambar Boat House", "type": "landmark", "lat": 11.8842, "lng": 79.8055, "walkMinutes": 22, "distance": "9 km", "time": "22 min" },
+      { "name": "Paradise Beach", "type": "beach", "lat": 11.8698, "lng": 79.8142, "walkMinutes": 34, "distance": "12 km", "time": "34 min" },
+      { "name": "Auroville", "type": "landmark", "lat": 12.0069, "lng": 79.8106, "walkMinutes": 25, "distance": "10 km", "time": "25 min" }
     ],
     "amenityCategories": [
       {
