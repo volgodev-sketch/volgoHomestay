@@ -553,20 +553,20 @@
       }
     ],
     "nearbyPlaces": [
-      { "name": "Sri Aurobindo Ashram", "distance": "2 km", "time": "7 min" },
-      { "name": "Manakula Vinayagar Temple", "distance": "2 km", "time": "8 min" },
-      { "name": "Promenade Beach", "distance": "2.5 km", "time": "7–10 min" },
-      { "name": "Rock Beach", "distance": "3 km", "time": "9 min" },
-      { "name": "French War Memorial", "distance": "3 km", "time": "9 min" },
-      { "name": "Aayi Mandapam", "distance": "3 km", "time": "10 min" },
-      { "name": "Bharathi Park", "distance": "3 km", "time": "10 min" },
-      { "name": "Puducherry Museum", "distance": "2.5 km", "time": "8 min" },
-      { "name": "Serenity Beach", "distance": "3 km", "time": "9 min" },
-      { "name": "Sacred Heart Basilica", "distance": "4 km", "time": "12 min" },
-      { "name": "Botanical Garden", "distance": "4 km", "time": "10 min" },
-      { "name": "Chunnambar Boat House", "distance": "9 km", "time": "22 min" },
-      { "name": "Paradise Beach", "distance": "12 km", "time": "34 min" },
-      { "name": "Auroville", "distance": "10 km", "time": "25 min" }
+      { "name": "Sri Aurobindo Ashram", "type": "landmark", "distance": "2 km", "time": "7 min" },
+      { "name": "Manakula Vinayagar Temple", "type": "landmark", "distance": "2 km", "time": "8 min" },
+      { "name": "Promenade Beach", "type": "beach", "distance": "2.5 km", "time": "7–10 min" },
+      { "name": "Rock Beach", "type": "beach", "distance": "3 km", "time": "9 min" },
+      { "name": "French War Memorial", "type": "landmark", "distance": "3 km", "time": "9 min" },
+      { "name": "Aayi Mandapam", "type": "landmark", "distance": "3 km", "time": "10 min" },
+      { "name": "Bharathi Park", "type": "landmark", "distance": "3 km", "time": "10 min" },
+      { "name": "Puducherry Museum", "type": "landmark", "distance": "2.5 km", "time": "8 min" },
+      { "name": "Serenity Beach", "type": "beach", "distance": "3 km", "time": "9 min" },
+      { "name": "Sacred Heart Basilica", "type": "landmark", "distance": "4 km", "time": "12 min" },
+      { "name": "Botanical Garden", "type": "landmark", "distance": "4 km", "time": "10 min" },
+      { "name": "Chunnambar Boat House", "type": "landmark", "distance": "9 km", "time": "22 min" },
+      { "name": "Paradise Beach", "type": "beach", "distance": "12 km", "time": "34 min" },
+      { "name": "Auroville", "type": "landmark", "distance": "10 km", "time": "25 min" }
     ],
     "amenityCategories": [
       {
