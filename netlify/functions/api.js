@@ -3414,6 +3414,12 @@ app.get('/admin', async (req, res) => {
             o.remove();
           }
         });
+        document.querySelectorAll('div').forEach((el) => {
+          if (el.children.length >= 2 && (el.textContent || '').toLowerCase().includes('managed stays')) {
+            const numEl = el.querySelector('.text-2xl, .text-3xl');
+            if (numEl) numEl.textContent = String(sel.options.length);
+          }
+        });
       };
       cleanLeMilanOpt();
       setTimeout(cleanLeMilanOpt, 500);
