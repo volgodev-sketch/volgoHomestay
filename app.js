@@ -510,6 +510,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const STAYS_MAP_CATALOG = [
     {
+      id: 'volgo-le-milan',
+      pin: 'lemilan',
+      name: 'Le Milan',
+      areaName: 'French Quarter',
+      price: 'from 1,199',
+      thumb: 'assets/images/volgo_1.webp',
+      lngLat: [79.8345, 11.9338],
+      beach: { name: 'Promenade Beach', distance: '2.5 km', time: '7-10 min drive', icon: '🌊', lngLat: [79.8358, 11.9348] },
+      nearRange: [
+        { name: 'Sri Aurobindo Ashram', type: 'Spiritual Landmark', distance: '2 km', time: '7 min drive', icon: '🪷', lngLat: [79.8343, 11.9367] },
+        { name: 'Promenade Beach', type: 'Beach & Promenade', distance: '2.5 km', time: '8 min drive', icon: '🌊', lngLat: [79.8358, 11.9348] },
+        { name: 'Rock Beach', type: 'Coastal', distance: '3 km', time: '9 min drive', icon: '🏖️', lngLat: [79.8355, 11.9310] },
+        { name: 'Serenity Beach', type: 'Beach', distance: '3 km', time: '9 min drive', icon: '🏝️', lngLat: [79.8442, 11.9708] },
+        { name: 'Chunnambar Boat House', type: 'Backwaters', distance: '9 km', time: '22 min drive', icon: '🚤', lngLat: [79.8058, 11.8835] },
+        { name: 'Auroville', type: 'International Township', distance: '10 km', time: '25 min drive', icon: '🌐', lngLat: [79.8105, 12.0069] },
+        { name: 'Paradise Beach', type: 'Beach', distance: '12 km', time: '34 min drive', icon: '🌴', lngLat: [79.8205, 11.8835] }
+      ]
+    },
+    {
       id: 'volgo-homestay-first',
       pin: 'heritage',
       name: 'VolGO White Town Stay',

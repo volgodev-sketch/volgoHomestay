@@ -453,5 +453,66 @@
     ],
     "icalUrls": [],
     "bookedDates": []
+  },
+  {
+    "id": "volgo-le-milan",
+    "name": "Le Milan",
+    "published": true,
+    "city": "Pondicherry",
+    "areaName": "French Quarter",
+    "area": "French Quarter, Pondicherry",
+    "location": "French Quarter, Pondicherry",
+    "tagline": "A Sweet Stay in French Quarter · 2,275 sq.ft.",
+    "description": "A comfortable stay for families and groups, with 3BHK, 2BHK, and 1BHK Studio configurations, kitchen facilities, large car parking, and convenient access to popular tourist attractions.",
+    "price": 1199,
+    "pricing": {
+      "weekday": 1199,
+      "weekend": 2999
+    },
+    "rooms": [
+      {
+        "name": "3BHK (Ground Floor)",
+        "capacity": "8–10 persons",
+        "weekday": 5799,
+        "weekend": 11899
+      },
+      {
+        "name": "2BHK (1st / 2nd Floor)",
+        "capacity": "4–6 persons",
+        "weekday": 2799,
+        "weekend": 5499
+      },
+      {
+        "name": "1BHK Studio (2nd Floor)",
+        "capacity": "2–3 persons",
+        "weekday": 1199,
+        "weekend": 2999
+      }
+    ],
+    "thumbnail": "assets/images/volgo_1.webp",
+    "coordinates": [
+      79.8345,
+      11.9338
+    ],
+    "amenityCategories": [
+      {
+        "category": "Villa Features",
+        "items": [
+          "Spacious 3BHK, 2BHK & 1BHK",
+          "Large car parking",
+          "RO water facility",
+          "Fully equipped kitchen",
+          "Dining area",
+          "Free Wi-Fi",
+          "Refrigerator",
+          "Clean washrooms",
+          "24x7 CCTV surveillance",
+          "Water heater"
+        ]
+      }
+    ],
+    "imageCategories": [],
+    "bookedDates": [],
+    "dateOverrides": {}
   }
 ]
