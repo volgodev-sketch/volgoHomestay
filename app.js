@@ -642,7 +642,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'Le Milan',
       areaName: 'French Quarter',
       price: 'from 1,199',
-      thumb: 'https://res.cloudinary.com/u83jvt4g/image/upload/v1797079459/volgo-stays/wnracx8d6g8pfzpt02nq.webp',
+      thumb: 'https://res.cloudinary.com/u83jvt4g/image/upload/v1797239325/volgo-stays/wl2kqpwrnohxm7sgofl9.webp',
       lngLat: [79.8355, 11.9308],
       beach: {
         name: 'Promenade Beach',
