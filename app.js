@@ -1005,6 +1005,11 @@ document.addEventListener('DOMContentLoaded', () => {
         activePlaceIndex = idx;
         const place = places[idx];
         if (place) {
+          const gmapsBtn = body.querySelector('#gmBtnGmaps');
+          if (gmapsBtn && Array.isArray(place.lngLat)) {
+            gmapsBtn.href = `https://www.google.com/maps/search/?api=1&query=${place.lngLat[1]},${place.lngLat[0]}`;
+            gmapsBtn.title = `Open ${place.name} on Google Maps`;
+          }
           // Pan/fit map to show both the stay and the selected location
           showRouteToPlace(catalogStay, place, true);
           speakRouteGuidance(catalogStay, place);
