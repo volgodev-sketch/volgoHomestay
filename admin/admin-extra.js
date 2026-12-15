@@ -608,7 +608,8 @@
         const s = typeof d === 'string' ? d : (d && (d.date || d.from));
         if (s) dates.add(String(s).slice(0, 10));
       });
-      (data.periods || []).forEach(p => {
+      const periodsList = Array.isArray(data) ? data : (data.periods || []);
+      periodsList.forEach(p => {
         if (!p || !p.from || !p.to) return;
         const cur = new Date(p.from + 'T12:00:00');
         const end = new Date(p.to + 'T12:00:00');
