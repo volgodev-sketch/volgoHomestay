@@ -260,3 +260,9 @@ textarea:focus {
   color: #52525b !important;
   opacity: 0.45 !important;
 }
+#adminCalendarOverviewHost .calendar-day.booked {
+  background: #ef4444 !important;
+  color: #ffffff !important;
+  border-radius: 9999px !important;
+  font-weight: 700 !important;
+}
