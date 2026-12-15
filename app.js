@@ -516,7 +516,7 @@ document.addEventListener('DOMContentLoaded', () => {
       areaName: 'Heritage Town',
       price: '2,700',
       thumb: 'assets/images/volgo_1.webp',
-      lngLat: [79.8298, 11.9348],
+      lngLat: [79.833000, 11.940028],
       beach: {
         name: 'Rock Beach (Promenade)',
         icon: '🌊',
