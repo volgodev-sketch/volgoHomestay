@@ -2693,10 +2693,31 @@ document.addEventListener('DOMContentLoaded', () => {
   async function fetchStayWeather(lat, lng) {
     const key = `${lat.toFixed(3)},${lng.toFixed(3)}`;
     if (weatherCache.has(key)) return weatherCache.get(key);
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&forecast_days=16&timezone=auto`;
+    const url = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${lat},${lng}?unitGroup=metric&include=current,days&key=W5EWHAHXZGZYTWULLXYD7LUGP&contentType=json`;
     const res = await fetch(url);
     if (!res.ok) throw new Error('Weather fetch failed');
-    const data = await res.json();
+    const raw = await res.json();
+    const mapIconToCode = (icon = '') => {
+      if (icon.includes('thunder')) return 95;
+      if (icon.includes('rain')) return 61;
+      if (icon.includes('snow')) return 71;
+      if (icon.includes('fog')) return 45;
+      if (icon.includes('partly-cloudy')) return 2;
+      if (icon.includes('cloudy')) return 3;
+      return 0;
+    };
+    const data = {
+      current: {
+        temperature_2m: raw.currentConditions?.temp ?? raw.days?.[0]?.temp ?? 28,
+        weather_code: mapIconToCode(raw.currentConditions?.icon || raw.days?.[0]?.icon)
+      },
+      daily: {
+        time: (raw.days || []).map(d => d.datetime),
+        temperature_2m_max: (raw.days || []).map(d => d.tempmax),
+        temperature_2m_min: (raw.days || []).map(d => d.tempmin),
+        weather_code: (raw.days || []).map(d => mapIconToCode(d.icon))
+      }
+    };
     weatherCache.set(key, data);
     return data;
   }
