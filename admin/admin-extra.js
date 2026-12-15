@@ -644,6 +644,5 @@
     renderPricingExtras();
     renderBlockUnits();
     renderSettings();
-    refreshOverviewCalendar();
   };
 })();
