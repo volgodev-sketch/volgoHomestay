@@ -422,6 +422,7 @@
     if (roomsMode) {
       const roomCustomDraft = clone(stay.pricing?.roomCustomDates || {});
       const roomSel = h('select', { class: 'ax-input', id: 'axCustomRoomSelect', style: 'max-width:260px' },
+        ...(stay.roomBooking?.wholeVilla !== false ? [h('option', { value: 'whole' }, 'Whole Villa')] : []),
         ...(stay.rooms || []).map(r => h('option', { value: r.id }, r.name))
       );
       const selectedDates = new Set();
@@ -509,7 +510,7 @@
         numberInput(r.price?.weekday || '', { 'data-room': r.id, 'data-kind': 'weekday', placeholder: 'Weekday ₹' }),
         numberInput(r.price?.weekend || '', { 'data-room': r.id, 'data-kind': 'weekend', placeholder: 'Fri/Sat ₹ (if allowed)' })));
       host.appendChild(h('div', { class: 'ax-block' },
-        h('div', { class: 'card-title', style: 'margin-bottom:8px' }, 'Single-room prices (per night)'),
+        h('div', { class: 'card-title', style: 'margin-bottom:8px' }, stay.roomBooking?.wholeVilla !== false ? 'Whole Villa & Room Prices (per night)' : 'Room Prices (per night)'),
         h('div', { class: 'ax-hint', style: 'margin-bottom:12px' }, 'The Weekday / Weekend prices above are for the whole villa.'),
         ...roomRows,
         ...(stay.roomBooking?.wholeVilla !== false ? [
