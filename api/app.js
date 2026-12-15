@@ -1434,7 +1434,7 @@ app.post('/api/homestay/:id/pricing', authMiddleware, async (req, res) => {
   if (!parsed.success) {
     return res.status(400).json({ error: 'Invalid input formatting: ' + parsed.error.issues.map(i => i.message).join(', ') });
   }
-  const { weekday, weekend, minWeekday, minWeekend, minWeekly, dateOverrides, promos, roomPrices, allowRoomsOnWeekends, seasons } = parsed.data;
+  const { weekday, weekend, minWeekday, minWeekend, minWeekly, dateOverrides, promos, roomPrices, allowRoomsOnWeekends, seasons, roomCustomDates } = parsed.data;
   await logAdminAction(req.adminUser, req.ip || req.socket.remoteAddress, 'UPDATE_PRICING', { propertyId: req.params.id, weekday, weekend, minWeekday, minWeekend, minWeekly, overridesCount: dateOverrides ? Object.keys(dateOverrides).length : 0, promosCount: promos ? promos.length : 0, seasonsCount: seasons ? seasons.length : 0, allowRoomsOnWeekends });
 
   if (true) {
@@ -1446,7 +1446,8 @@ app.post('/api/homestay/:id/pricing', authMiddleware, async (req, res) => {
         weekend,
         minWeekday: Number(minWeekday) || 0,
         minWeekend: Number(minWeekend) || 0,
-        minWeekly: Number(minWeekly) || 0
+        minWeekly: Number(minWeekly) || 0,
+        roomCustomDates: (roomCustomDates && typeof roomCustomDates === 'object') ? roomCustomDates : (record.pricing?.roomCustomDates || {})
       };
       record.dateOverrides = (dateOverrides && typeof dateOverrides === 'object') ? dateOverrides : {};
       record.promos = Array.isArray(promos) ? promos : [];
