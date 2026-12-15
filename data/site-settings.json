@@ -4,28 +4,8 @@
     "whatsapp": "+919500508790",
     "email": "chandru.volgo@gmail.com"
   },
-  "festiveThemes": [
-    {
-      "id": "christmas-2026",
-      "theme": "christmas",
-      "from": "2026-12-15",
-      "to": "2026-12-31",
-      "enabled": true
-    },
-    {
-      "id": "newyear-2027",
-      "theme": "newyear",
-      "from": "2027-01-01",
-      "to": "2027-01-03",
-      "enabled": true
-    },
-    {
-      "id": "pongal-2027",
-      "theme": "pongal",
-      "from": "2027-01-13",
-      "to": "2027-01-17",
-      "enabled": true
-    }
+  "deletedStayIds": [
+    "volgo-homestay-dummy"
   ],
-  "deletedStayIds": ["volgo-homestay-dummy"]
+  "backgroundImages": []
 }
