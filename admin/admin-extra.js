@@ -410,6 +410,42 @@
     const roomsMode = stay.bookingMode === 'rooms' && (stay.rooms || []).length > 0;
 
     if (roomsMode) {
+      const roomCustomDraft = clone(stay.pricing?.roomCustomDates || {});
+      const roomSel = h('select', { class: 'ax-input', id: 'axCustomRoomSelect', style: 'max-width:260px' },
+        ...(stay.rooms || []).map(r => h('option', { value: r.id }, r.name))
+      );
+      const dateIn = h('input', { type: 'date', class: 'ax-input', style: 'max-width:170px' });
+      const priceIn = numberInput('', { placeholder: 'Price ₹', style: 'max-width:130px' });
+      const listBox = h('div', { style: 'margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;' });
+      const renderRoomCustomList = () => {
+        listBox.innerHTML = '';
+        const rid = roomSel.value;
+        const map = roomCustomDraft[rid] || {};
+        Object.keys(map).sort().forEach(dt => {
+          listBox.appendChild(h('span', { class: 'ax-chip', style: 'display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#1e2230;border:1px solid #32384d;font-size:12px;' },
+            `${dt}: ₹${map[dt]}`,
+            h('button', { type: 'button', style: 'color:#f87171;font-weight:700;cursor:pointer;', onclick: () => { delete map[dt]; renderRoomCustomList(); } }, '×')
+          ));
+        });
+      };
+      roomSel.addEventListener('change', renderRoomCustomList);
+      const addCustomBtn = h('button', {
+        type: 'button',
+        class: 'ax-btn',
+        onclick: () => {
+          const rid = roomSel.value;
+          const dt = dateIn.value;
+          const pr = num(priceIn.value);
+          if (!rid || !dt || !pr) return;
+          roomCustomDraft[rid] ||= {};
+          roomCustomDraft[rid][dt] = pr;
+          priceIn.value = '';
+          renderRoomCustomList();
+        }
+      }, '+ Set Date Price');
+      renderRoomCustomList();
+      window.__getRoomCustomDates = () => roomCustomDraft;
+
       const sw = h('input', { type: 'checkbox', id: 'axWeekendRooms', checked: Boolean(stay.roomBooking?.allowOnWeekends) });
       const datesInput = text((stay.roomBooking?.allowedWeekendDates || []).join(', '), {
         id: 'axWeekendRoomDates',
@@ -428,7 +464,12 @@
             h('span', {}, 'Allow single-room bookings on Friday & Saturday nights (off-season)')),
           field('Or allow single rooms on specific Friday / Saturday dates', datesInput, 'Comma-separated YYYY-MM-DD dates (e.g. 2026-12-25, 2026-12-26)'),
           h('div', { class: 'ax-hint' }, 'Off by default, so one small room can’t block a weekend whole-villa booking.')
-        ] : [])));
+        ] : []),
+        h('div', { style: 'margin-top:18px;padding-top:14px;border-top:1px solid #272b3a;' },
+          h('div', { class: 'card-title', style: 'margin-bottom:6px;font-size:14px;' }, 'Per-Room Future Date Custom Pricing'),
+          h('div', { class: 'ax-row', style: 'gap:8px;flex-wrap:wrap;align-items:center;' }, roomSel, dateIn, priceIn, addCustomBtn),
+          listBox
+        )));
     }
 
     seasonsDraft = clone(stay.seasons || []);
@@ -479,6 +520,7 @@
       if (sw) extra.allowRoomsOnWeekends = sw.checked;
       const dEl = document.getElementById('axWeekendRoomDates');
       if (dEl) extra.allowedWeekendDates = dEl.value.split(',').map(s => s.trim()).filter(Boolean);
+      if (typeof window.__getRoomCustomDates === 'function') extra.roomCustomDates = window.__getRoomCustomDates();
     }
     const bad = seasonsDraft.find(se => !se.name.trim() || !se.from || !se.to);
     if (bad) throw new Error('Each price period needs a name, a first night and a last night.');
