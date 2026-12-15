@@ -333,6 +333,11 @@
                       <input type="hidden" id="bookingLocation" value="Heritage Town, Pondicherry" />
                     </div>
                     
+                    <div class="unit-picker full-width" id="unitPicker" hidden style="grid-column: 1 / -1;">
+                      <label>What would you like to book?</label>
+                      <div class="unit-options" id="unitOptions" role="group" aria-label="Whole villa or single rooms"></div>
+                      <p class="unit-rule" id="unitRule"></p>
+                    </div>
                     <div class="input-group">
                       <label for="checkInDate">Check In</label>
                       <div style="position: relative;">
@@ -379,12 +384,6 @@
                           </div>
                         </div>
                       </div>
-                    </div>
-
-                    <div class="unit-picker full-width" id="unitPicker" hidden style="grid-column: 1 / -1;">
-                      <label>What would you like to book?</label>
-                      <div class="unit-options" id="unitOptions" role="group" aria-label="Whole villa or single rooms"></div>
-                      <p class="unit-rule" id="unitRule"></p>
                     </div>
 
                     <!-- Morning Breakfast Add-on (Only for Ariyankuppam Stay) -->
