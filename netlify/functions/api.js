@@ -459,6 +459,7 @@ const pricingSchema = z.object({
   weekday: z.number().nonnegative(),
   weekend: z.number().nonnegative(),
   minWeekday: z.number().nonnegative().optional().nullable(),
+  roomCustomDates: z.record(z.string(), z.record(z.string(), z.number().nonnegative())).optional(),
   minWeekend: z.number().nonnegative().optional().nullable(),
   minWeekly: z.number().nonnegative().optional().nullable(),
   dateOverrides: z.record(z.string(), z.number().nonnegative()).optional().nullable(),
