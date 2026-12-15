@@ -1,1 +1,1 @@
-import './netlify/functions/api.js';
+import './api/app.js';
