@@ -435,7 +435,7 @@
       viewDate.setDate(1);
       const monthLabel = h('span', { style: 'font-weight:700;font-size:13px;color:#f4f4f5;min-width:130px;text-align:center;' });
       const calGrid = h('div', { style: 'display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px;' });
-      const priceIn = numberInput('', { placeholder: 'Custom Price ₹', style: 'max-width:140px' });
+      const priceIn = numberInput('', { placeholder: 'Custom Price (₹)', style: 'min-width:190px;max-width:220px;' });
       const pad = n => String(n).padStart(2, '0');
       const todayStr = (() => { const t = new Date(); return `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`; })();
 
@@ -479,7 +479,7 @@
       const nextBtn = h('button', { type: 'button', class: 'ax-btn', onclick: () => { viewDate.setMonth(viewDate.getMonth() + 1); renderRoomCal(); } }, '▶');
       const applyBtn = h('button', {
         type: 'button',
-        class: 'ax-btn',
+        style: 'padding:9px 18px;border-radius:10px;background:#eab308;color:#0f172a;font-weight:700;font-size:13px;cursor:pointer;border:none;',
         onclick: () => {
           const rid = roomSel.value;
           const pr = num(priceIn.value);
@@ -493,7 +493,7 @@
       }, 'Apply to Selected Dates');
       const clearBtn = h('button', {
         type: 'button',
-        class: 'ax-btn',
+        style: 'padding:9px 16px;border-radius:10px;background:#1e2230;color:#e4e4e7;font-weight:600;font-size:13px;cursor:pointer;border:1px solid #32384d;',
         onclick: () => {
           const rid = roomSel.value;
           if (!rid || !selectedDates.size || !roomCustomDraft[rid]) return;
