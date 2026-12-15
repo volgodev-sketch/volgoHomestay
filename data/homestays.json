@@ -218,7 +218,7 @@
     ],
     "published": true,
     "bookingMode": "rooms",
-    "thumbnail": "assets/images/le_milan_cover.jpg",
+    "thumbnail": "https://res.cloudinary.com/u83jvt4g/image/upload/v1797239325/volgo-stays/wl2kqpwrnohxm7sgofl9.webp",
     "nearbyPlaces": [
       {
         "name": "Rock Beach (Promenade)",
@@ -254,7 +254,7 @@
     "name": "Pondicherry Villa Homestay",
     "published": true,
     "bookingMode": "rooms",
-    "thumbnail": "assets/images/le_milan_cover.jpg",
+    "thumbnail": "https://res.cloudinary.com/u83jvt4g/image/upload/v1797239325/volgo-stays/wl2kqpwrnohxm7sgofl9.webp",
     "city": "Pondicherry",
     "tagline": "Ideal for families & group stays (18-20 members) · Spacious 3BHK in Ariyankuppam",
     "area": "3,200 sq ft",
@@ -485,7 +485,7 @@
     "location": "French Quarter, Pondicherry",
     "published": true,
     "bookingMode": "rooms",
-    "thumbnail": "assets/images/le_milan_cover.jpg",
+    "thumbnail": "https://res.cloudinary.com/u83jvt4g/image/upload/v1797239325/volgo-stays/wl2kqpwrnohxm7sgofl9.webp",
     "coordinates": { "lat": 11.950194, "lng": 79.827444 },
     "description": "A comfortable stay for families and groups, with multiple room configurations, kitchen facilities and convenient access to popular tourist attractions.",
     "rooms": [
