@@ -3495,6 +3495,9 @@ app.get('/admin', async (req, res) => {
         });
       }
 
+      if (!isSuper && typeof window.onAdminPropertyChange === 'function') {
+        window.onAdminPropertyChange();
+      }
       // Hide nav buttons not allowed for this admin
       document.querySelectorAll('[onclick*="switchAdminTab("]').forEach((btn) => {
         const m = (btn.getAttribute('onclick') || '').match(/switchAdminTab\('([^']+)'\)/);
