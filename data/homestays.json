@@ -486,7 +486,7 @@
     "published": true,
     "bookingMode": "rooms",
     "thumbnail": "assets/images/le_milan_cover.jpg",
-    "coordinates": { "lat": 11.9308, "lng": 79.8355 },
+    "coordinates": { "lat": 11.950194, "lng": 79.827444 },
     "description": "A comfortable stay for families and groups, with multiple room configurations, kitchen facilities and convenient access to popular tourist attractions.",
     "rooms": [
       {

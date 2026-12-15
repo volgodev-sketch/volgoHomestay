@@ -643,7 +643,7 @@ document.addEventListener('DOMContentLoaded', () => {
       areaName: 'French Quarter',
       price: 'from 1,199',
       thumb: 'https://res.cloudinary.com/u83jvt4g/image/upload/v1797239325/volgo-stays/wl2kqpwrnohxm7sgofl9.webp',
-      lngLat: [79.8355, 11.9308],
+      lngLat: [79.827444, 11.950194],
       beach: {
         name: 'Promenade Beach',
         icon: '🏖️',
