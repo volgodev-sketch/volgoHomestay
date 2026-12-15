@@ -374,7 +374,7 @@
     const wdGrid = document.getElementById('weekdayPrice')?.closest('.grid');
     if (wdGrid) wdGrid.style.display = hideWhole ? 'none' : '';
     const floorBox = document.getElementById('minWeekdayPrice')?.closest('.border-t');
-    if (floorBox) floorBox.style.display = hideWhole ? 'none' : '';
+    if (floorBox) floorBox.style.display = 'none';
     if (!force && !confirm(`Delete "${stay.name}" from the website?\n\nThis can't be undone. To take it down for now, untick "Show this stay on the website" instead.`)) return;
     try {
       await api('/api/admin/homestays/' + encodeURIComponent(stay.id) + (force ? '?force=true' : ''), 'DELETE');
@@ -418,7 +418,7 @@
     const wdGrid = document.getElementById('weekdayPrice')?.closest('.grid');
     if (wdGrid) wdGrid.style.display = hideWhole ? 'none' : '';
     const floorBox = document.getElementById('minWeekdayPrice')?.closest('.border-t');
-    if (floorBox) floorBox.style.display = hideWhole ? 'none' : '';
+    if (floorBox) floorBox.style.display = 'none';
     const roomsMode = stay.bookingMode === 'rooms' && (stay.rooms || []).length > 0;
 
     if (roomsMode) {
@@ -600,7 +600,7 @@
     const wdGrid = document.getElementById('weekdayPrice')?.closest('.grid');
     if (wdGrid) wdGrid.style.display = hideWhole ? 'none' : '';
     const floorBox = document.getElementById('minWeekdayPrice')?.closest('.border-t');
-    if (floorBox) floorBox.style.display = hideWhole ? 'none' : '';
+    if (floorBox) floorBox.style.display = 'none';
     if (body.roomPrices && stay.rooms) stay.rooms.forEach(r => { if (body.roomPrices[r.id]) r.price = body.roomPrices[r.id]; });
     if (typeof body.allowRoomsOnWeekends === 'boolean') stay.roomBooking = { ...(stay.roomBooking || {}), allowOnWeekends: body.allowRoomsOnWeekends };
     if (body.seasons) stay.seasons = body.seasons;
