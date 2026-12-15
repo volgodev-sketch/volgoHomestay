@@ -243,3 +243,18 @@ textarea:focus {
 @media (max-width: 768px) {
   .ax-grid2, .ax-grid3 { grid-template-columns: 1fr; }
 }
+
+/* Make Availability Map calendar text & month/year clearly visible on dark /admin background */
+#adminCalendarOverviewHost .cal-header,
+#adminCalendarOverviewHost .cal-title,
+#adminCalendarOverviewHost .cal-month-label {
+  color: #f4f4f5 !important;
+  font-weight: 700 !important;
+}
+#adminCalendarOverviewHost .cal-weekdays span,
+#adminCalendarOverviewHost .cal-dow {
+  color: #a1a1aa !important;
+}
+#adminCalendarOverviewHost .cal-day:not(.booked):not(.past):not(.disabled) {
+  color: #e4e4e7 !important;
+}
