@@ -594,10 +594,29 @@
   }
 
   /* ── wiring ─────────────────────────────────────────────────────────── */
+  async function refreshOverviewCalendar() {
+    const host = document.getElementById('adminCalendarOverviewHost');
+    const sel = document.getElementById('propertySelect');
+    if (!host || !sel || !sel.value) return;
+    try {
+      const res = await fetch('/api/availability?propertyId=' + encodeURIComponent(sel.value) + '&_t=' + Date.now());
+      if (!res.ok) return;
+      const data = await res.json();
+      if (typeof BookingCalendar === 'function') {
+        host.innerHTML = '';
+        new BookingCalendar(host, {
+          bookedDates: data.bookedDates || data.unavailableDates || [],
+          readOnly: true
+        });
+      }
+    } catch (e) {}
+  }
+
   window.onAdminPropertyChange = function () {
     renderEditor();
     renderPricingExtras();
     renderBlockUnits();
+    refreshOverviewCalendar();
     if (typeof loadPeriods === 'function') loadPeriods();
     if (typeof loadExternalIcal === 'function') loadExternalIcal();
     if (typeof loadPricing === 'function') loadPricing();
@@ -609,5 +628,6 @@
     renderPricingExtras();
     renderBlockUnits();
     renderSettings();
+    refreshOverviewCalendar();
   };
 })();
