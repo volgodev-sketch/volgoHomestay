@@ -409,6 +409,8 @@
   function renderPricingExtras() {
     const host = document.getElementById('pricingExtras');
     if (!host) return;
+    const promoEl = document.getElementById('promoCodesList')?.closest('.border-t');
+    if (promoEl && promoEl.parentElement) promoEl.parentElement.insertBefore(host, promoEl);
     host.innerHTML = '';
     const stay = currentStay();
     if (!stay) return;
