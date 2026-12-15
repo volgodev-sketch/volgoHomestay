@@ -2826,7 +2826,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (!calendarInstance || !calendarInstance.checkIn || !calendarInstance.checkOut) {
         alert('Please select your Check-In and Check-Out dates first.');
-        if (checkInInput) checkInInput.click();
+        document.getElementById('checkInDate')?.click();
         return;
       }
       const sel = Rules.normalizeSelection(currentHomestay, bookingSelection);
