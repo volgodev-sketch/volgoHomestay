@@ -1954,10 +1954,12 @@ document.addEventListener('DOMContentLoaded', () => {
           const activeStay = homestays.find(h => h.id === currentId) || homestays[0];
           if (activeStay) loadHomestay(activeStay);
           renderStayChips();
+          if (typeof window.updatePriceDisplay === 'function') window.updatePriceDisplay();
         }
       }
     } catch (_) {}
   }
+  setInterval(syncLiveUpdates, 15000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) syncLiveUpdates(); });
 
   function applySiteSettings() {
