@@ -515,24 +515,6 @@
         "weekdayPrice": 2799,
         "weekendPrice": 5499,
         "description": "Spacious hall, 1 bedroom + large living room with attached bathrooms, kitchen accessories · Sleeps 4–6"
-      },
-      {
-        "id": "second-floor-1bhk-studio",
-        "name": "2nd Floor • 1BHK Studio",
-        "capacity": 3,
-        "price": { "weekday": 1199, "weekend": 2999 },
-        "weekdayPrice": 1199,
-        "weekendPrice": 2999,
-        "description": "Large spacious living room with large attached bathroom, kitchen accessories · Sleeps 2–3"
-      },
-      {
-        "id": "second-floor-2bhk",
-        "name": "2nd Floor • 2BHK",
-        "capacity": 6,
-        "price": { "weekday": 2799, "weekend": 5499 },
-        "weekdayPrice": 2799,
-        "weekendPrice": 5499,
-        "description": "Spacious hall, 2 bedrooms with attached bathrooms, kitchen accessories & large dining space · Sleeps 4–6"
       }
     ],
     "roomTypes": [
