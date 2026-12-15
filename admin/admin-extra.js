@@ -602,13 +602,18 @@
       const res = await fetch('/api/periods/' + encodeURIComponent(sel.value) + '?_t=' + Date.now());
       if (!res.ok) return;
       const data = await res.json();
-      const dates = new Set(data.bookedDates || []);
+      const dates = new Set();
+      const pad = n => String(n).padStart(2, '0');
+      (data.bookedDates || []).forEach(d => {
+        const s = typeof d === 'string' ? d : (d && (d.date || d.from));
+        if (s) dates.add(String(s).slice(0, 10));
+      });
       (data.periods || []).forEach(p => {
         if (!p || !p.from || !p.to) return;
-        const cur = new Date(p.from + 'T00:00:00');
-        const end = new Date(p.to + 'T00:00:00');
+        const cur = new Date(p.from + 'T12:00:00');
+        const end = new Date(p.to + 'T12:00:00');
         while (cur < end) {
-          dates.add(cur.toISOString().slice(0, 10));
+          dates.add(`${cur.getFullYear()}-${pad(cur.getMonth() + 1)}-${pad(cur.getDate())}`);
           cur.setDate(cur.getDate() + 1);
         }
       });
