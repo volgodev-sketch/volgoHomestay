@@ -411,6 +411,10 @@
 
     if (roomsMode) {
       const sw = h('input', { type: 'checkbox', id: 'axWeekendRooms', checked: Boolean(stay.roomBooking?.allowOnWeekends) });
+      const datesInput = text((stay.roomBooking?.allowedWeekendDates || []).join(', '), {
+        id: 'axWeekendRoomDates',
+        placeholder: 'Specific Fri/Sat dates (YYYY-MM-DD, comma-separated)'
+      });
       const roomRows = (stay.rooms || []).map(r => h('div', { class: 'ax-row' },
         h('div', { style: 'flex:2; font-size:14px' }, r.name),
         numberInput(r.price?.weekday || '', { 'data-room': r.id, 'data-kind': 'weekday', placeholder: 'Weekday ₹' }),
@@ -421,6 +425,7 @@
         ...roomRows,
         h('label', { class: 'ax-switch', style: 'margin-top:12px' }, sw,
           h('span', {}, 'Allow single-room bookings on Friday & Saturday nights (off-season)')),
+        field('Or allow single rooms on specific Friday / Saturday dates', datesInput, 'Comma-separated YYYY-MM-DD dates (e.g. 2026-12-25, 2026-12-26)'),
         h('div', { class: 'ax-hint' }, 'Off by default, so one small room can’t block a weekend whole-villa booking.')));
     }
 
@@ -470,6 +475,8 @@
       });
       const sw = document.getElementById('axWeekendRooms');
       if (sw) extra.allowRoomsOnWeekends = sw.checked;
+      const dEl = document.getElementById('axWeekendRoomDates');
+      if (dEl) extra.allowedWeekendDates = dEl.value.split(',').map(s => s.trim()).filter(Boolean);
     }
     const bad = seasonsDraft.find(se => !se.name.trim() || !se.from || !se.to);
     if (bad) throw new Error('Each price period needs a name, a first night and a last night.');
