@@ -7737,17 +7737,6 @@ h3 {
 
 /* Vertical scroll restored */
 
-/* Scale down Elfsight Google Rating badge so it stays compact */
-.elfsight-app-a76eabd0-f519-4848-9d92-bff0fe32c447 {
-  position: fixed !important;
-  left: 16px !important;
-  bottom: 10px !important;
-  z-index: 45 !important;
-  transform: scale(0.55);
-  transform-origin: bottom left;
-  margin: 0 !important;
-}
-
 /* Keep all 3 stay cards in a single row on desktop */
 @media (min-width: 768px) {
   #stayCards.stay-cards {
