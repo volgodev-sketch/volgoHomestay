@@ -424,11 +424,11 @@
     if (floorBox) floorBox.style.display = 'none';
     const roomsMode = stay.bookingMode === 'rooms' && (stay.rooms || []).length > 0;
 
-    if (roomsMode) {
+    if (roomsMode || !roomsMode) {
       const roomCustomDraft = clone(stay.pricing?.roomCustomDates || {});
       const roomSel = h('select', { class: 'ax-input', id: 'axCustomRoomSelect', style: 'max-width:260px' },
-        ...(stay.roomBooking?.wholeVilla !== false ? [h('option', { value: 'whole' }, 'Whole Villa')] : []),
-        ...(stay.rooms || []).map(r => h('option', { value: r.id }, r.name))
+        ...(stay.roomBooking?.wholeVilla !== false ? [h('option', { value: 'whole' }, roomsMode ? 'Whole Villa' : 'Entire Stay')] : []),
+        ...(roomsMode ? (stay.rooms || []).map(r => h('option', { value: r.id }, r.name)) : [])
       );
       const selectedDates = new Set();
       let viewDate = new Date();
@@ -511,7 +511,7 @@
         placeholder: 'Specific Fri/Sat dates (YYYY-MM-DD, comma-separated)'
       });
       const wholeRow = stay.roomBooking?.wholeVilla !== false ? [h('div', { class: 'ax-row' },
-        h('div', { style: 'flex:2; font-size:14px; font-weight:700;' }, 'Whole Villa'),
+        h('div', { style: 'flex:2; font-size:14px; font-weight:700;' }, roomsMode ? 'Whole Villa' : 'Entire Stay'),
         numberInput(stay.pricing?.weekday || '', {
           placeholder: 'Weekday ₹',
           oninput: e => { const el = document.getElementById('weekdayPrice'); if (el) el.value = e.target.value; }
@@ -522,23 +522,23 @@
         }))] : [];
       const roomRows = [
         ...wholeRow,
-        ...(stay.rooms || []).map(r => h('div', { class: 'ax-row' },
+        ...(roomsMode ? (stay.rooms || []).map(r => h('div', { class: 'ax-row' },
           h('div', { style: 'flex:2; font-size:14px' }, r.name),
           numberInput(r.price?.weekday || '', { 'data-room': r.id, 'data-kind': 'weekday', placeholder: 'Weekday ₹' }),
-          numberInput(r.price?.weekend || '', { 'data-room': r.id, 'data-kind': 'weekend', placeholder: 'Fri/Sat ₹ (if allowed)' })))
+          numberInput(r.price?.weekend || '', { 'data-room': r.id, 'data-kind': 'weekend', placeholder: 'Fri/Sat ₹ (if allowed)' }))) : [])
       ];
       host.appendChild(h('div', { class: 'ax-block' },
-        h('div', { class: 'card-title', style: 'margin-bottom:8px' }, stay.roomBooking?.wholeVilla !== false ? 'Whole Villa & Room Prices (per night)' : 'Room Prices (per night)'),
-        h('div', { class: 'ax-hint', style: 'margin-bottom:12px' }, 'The Weekday / Weekend prices above are for the whole villa.'),
+        h('div', { class: 'card-title', style: 'margin-bottom:8px' }, !roomsMode ? 'Entire Stay Price (per night)' : (stay.roomBooking?.wholeVilla !== false ? 'Whole Villa & Room Prices (per night)' : 'Room Prices (per night)')),
+        ...(roomsMode ? [h('div', { class: 'ax-hint', style: 'margin-bottom:12px' }, 'The Weekday / Weekend prices above are for the whole villa.')] : []),
         ...roomRows,
-        ...(stay.roomBooking?.wholeVilla !== false ? [
+        ...((roomsMode && stay.roomBooking?.wholeVilla !== false) ? [
           h('label', { class: 'ax-switch', style: 'margin-top:12px' }, sw,
             h('span', {}, 'Allow single-room bookings on Friday & Saturday nights (off-season)')),
           field('Or allow single rooms on specific Friday / Saturday dates', datesInput, 'Comma-separated YYYY-MM-DD dates (e.g. 2026-12-25, 2026-12-26)'),
           h('div', { class: 'ax-hint' }, 'Off by default, so one small room can’t block a weekend whole-villa booking.')
         ] : []),
         h('div', { style: 'margin-top:18px;padding-top:14px;border-top:1px solid #272b3a;' },
-          h('div', { class: 'card-title', style: 'margin-bottom:6px;font-size:14px;' }, 'Per-Room Future Date Custom Pricing'),
+          h('div', { class: 'card-title', style: 'margin-bottom:6px;font-size:14px;' }, roomsMode ? 'Per-Room Future Date Custom Pricing' : 'Future Date Custom Pricing'),
           h('div', { class: 'ax-row', style: 'gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;' },
             roomSel,
             h('div', { style: 'display:flex;align-items:center;gap:6px;' }, prevBtn, monthLabel, nextBtn)
