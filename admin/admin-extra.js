@@ -615,8 +615,8 @@
       if (sw) extra.allowRoomsOnWeekends = sw.checked;
       const dEl = document.getElementById('axWeekendRoomDates');
       if (dEl) extra.allowedWeekendDates = dEl.value.split(',').map(s => s.trim()).filter(Boolean);
-      if (typeof window.__getRoomCustomDates === 'function') extra.roomCustomDates = window.__getRoomCustomDates();
     }
+    if (typeof window.__getRoomCustomDates === 'function') extra.roomCustomDates = window.__getRoomCustomDates();
     const bad = seasonsDraft.find(se => !se.name.trim() || !se.from || !se.to);
     if (bad) throw new Error('Each price period needs a name, a first night and a last night.');
     extra.seasons = seasonsDraft.map(se => ({
