@@ -2611,7 +2611,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const sel = Rules.normalizeSelection(stay, bookingSelection);
     const booked = [...Rules.blockedNightsFor(stay, currentPeriods, sel)];
     const weekendLocked = Rules.weekendRuleApplies(stay, sel);
-    const isRestricted = weekendLocked ? (d) => Rules.isWeekendNight(d) : null;
+    const isRestricted = weekendLocked ? (d) => Rules.isWeekendRestrictedFor(stay, sel, d) : null;
     const label = 'Fri & Sat nights: whole villa only';
 
     if (calendarInstance) {
