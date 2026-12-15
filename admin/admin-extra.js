@@ -423,10 +423,12 @@
         h('div', { class: 'card-title', style: 'margin-bottom:8px' }, 'Single-room prices (per night)'),
         h('div', { class: 'ax-hint', style: 'margin-bottom:12px' }, 'The Weekday / Weekend prices above are for the whole villa.'),
         ...roomRows,
-        h('label', { class: 'ax-switch', style: 'margin-top:12px' }, sw,
-          h('span', {}, 'Allow single-room bookings on Friday & Saturday nights (off-season)')),
-        field('Or allow single rooms on specific Friday / Saturday dates', datesInput, 'Comma-separated YYYY-MM-DD dates (e.g. 2026-12-25, 2026-12-26)'),
-        h('div', { class: 'ax-hint' }, 'Off by default, so one small room can’t block a weekend whole-villa booking.')));
+        ...(stay.roomBooking?.wholeVilla !== false ? [
+          h('label', { class: 'ax-switch', style: 'margin-top:12px' }, sw,
+            h('span', {}, 'Allow single-room bookings on Friday & Saturday nights (off-season)')),
+          field('Or allow single rooms on specific Friday / Saturday dates', datesInput, 'Comma-separated YYYY-MM-DD dates (e.g. 2026-12-25, 2026-12-26)'),
+          h('div', { class: 'ax-hint' }, 'Off by default, so one small room can’t block a weekend whole-villa booking.')
+        ] : [])));
     }
 
     seasonsDraft = clone(stay.seasons || []);
