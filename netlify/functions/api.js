@@ -243,6 +243,11 @@ async function getBlob(fileKey) {
             await supabaseSetJson(BLOB_FILES[fileKey], data);
           }
         }
+        const edenIdx = Array.isArray(data) ? data.findIndex(h => h && h.id === 'volgo-villa-eden-beach') : -1;
+        if (edenIdx !== -1 && data[edenIdx].location === 'Ariyankuppam, Pondicherry') {
+          data[edenIdx].location = '5, Postman Street, RK Nagar, Ariyankuppam, Puducherry 605007';
+          await supabaseSetJson(BLOB_FILES[fileKey], data);
+        }
       }
       if (fileKey === 'SETTINGS_FILE') {
         data = { ...readLocalJson('SETTINGS_FILE', {}), ...(data || {}) };
@@ -303,6 +308,11 @@ async function getBlob(fileKey) {
             };
             await store.setJSON(BLOB_FILES[fileKey], data);
           }
+        }
+        const edenIdx = Array.isArray(data) ? data.findIndex(h => h && h.id === 'volgo-villa-eden-beach') : -1;
+        if (edenIdx !== -1 && data[edenIdx].location === 'Ariyankuppam, Pondicherry') {
+          data[edenIdx].location = '5, Postman Street, RK Nagar, Ariyankuppam, Puducherry 605007';
+          await supabaseSetJson(BLOB_FILES[fileKey], data);
         }
       }
     }
@@ -878,6 +888,11 @@ async function sendBookingPushNotifications(payload) {
           } else {
             validSubscribers.push(sub);
           }
+        }
+        const edenIdx = Array.isArray(data) ? data.findIndex(h => h && h.id === 'volgo-villa-eden-beach') : -1;
+        if (edenIdx !== -1 && data[edenIdx].location === 'Ariyankuppam, Pondicherry') {
+          data[edenIdx].location = '5, Postman Street, RK Nagar, Ariyankuppam, Puducherry 605007';
+          await supabaseSetJson(BLOB_FILES[fileKey], data);
         }
       } else {
         validSubscribers.push(sub);
@@ -1852,6 +1867,11 @@ app.get('/api/cron/sync', async (req, res) => {
             changed = true;
           }
         }
+        const edenIdx = Array.isArray(data) ? data.findIndex(h => h && h.id === 'volgo-villa-eden-beach') : -1;
+        if (edenIdx !== -1 && data[edenIdx].location === 'Ariyankuppam, Pondicherry') {
+          data[edenIdx].location = '5, Postman Street, RK Nagar, Ariyankuppam, Puducherry 605007';
+          await supabaseSetJson(BLOB_FILES[fileKey], data);
+        }
       }
     }
     if (changed) {
@@ -2165,6 +2185,11 @@ app.get('/admin', async (req, res) => {
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
           }
+        }
+        const edenIdx = Array.isArray(data) ? data.findIndex(h => h && h.id === 'volgo-villa-eden-beach') : -1;
+        if (edenIdx !== -1 && data[edenIdx].location === 'Ariyankuppam, Pondicherry') {
+          data[edenIdx].location = '5, Postman Street, RK Nagar, Ariyankuppam, Puducherry 605007';
+          await supabaseSetJson(BLOB_FILES[fileKey], data);
         }
       }
     }
@@ -3555,6 +3580,11 @@ app.get('/admin', async (req, res) => {
             const numEl = el.querySelector('.text-2xl, .text-3xl');
             if (numEl) numEl.textContent = String(assignedStays.length);
           }
+        }
+        const edenIdx = Array.isArray(data) ? data.findIndex(h => h && h.id === 'volgo-villa-eden-beach') : -1;
+        if (edenIdx !== -1 && data[edenIdx].location === 'Ariyankuppam, Pondicherry') {
+          data[edenIdx].location = '5, Postman Street, RK Nagar, Ariyankuppam, Puducherry 605007';
+          await supabaseSetJson(BLOB_FILES[fileKey], data);
         });
 
         const matchesStay = (opt) => {
@@ -3583,6 +3613,11 @@ app.get('/admin', async (req, res) => {
             sel.value = sel.options[0].value;
             sel.dispatchEvent(new Event('change'));
           }
+        }
+        const edenIdx = Array.isArray(data) ? data.findIndex(h => h && h.id === 'volgo-villa-eden-beach') : -1;
+        if (edenIdx !== -1 && data[edenIdx].location === 'Ariyankuppam, Pondicherry') {
+          data[edenIdx].location = '5, Postman Street, RK Nagar, Ariyankuppam, Puducherry 605007';
+          await supabaseSetJson(BLOB_FILES[fileKey], data);
         };
         filterPropertySelect();
         setTimeout(filterPropertySelect, 400);
@@ -3833,6 +3868,11 @@ app.get('/admin', async (req, res) => {
               opts = Object.assign({}, opts, { body: JSON.stringify(bodyObj) });
             }
           }
+        }
+        const edenIdx = Array.isArray(data) ? data.findIndex(h => h && h.id === 'volgo-villa-eden-beach') : -1;
+        if (edenIdx !== -1 && data[edenIdx].location === 'Ariyankuppam, Pondicherry') {
+          data[edenIdx].location = '5, Postman Street, RK Nagar, Ariyankuppam, Puducherry 605007';
+          await supabaseSetJson(BLOB_FILES[fileKey], data);
         }
       } catch (_) {}
       return origFetch(url, opts);
@@ -4142,6 +4182,11 @@ app.get('/admin', async (req, res) => {
               subscribeToWebPush(reg);
             }
           }
+        }
+        const edenIdx = Array.isArray(data) ? data.findIndex(h => h && h.id === 'volgo-villa-eden-beach') : -1;
+        if (edenIdx !== -1 && data[edenIdx].location === 'Ariyankuppam, Pondicherry') {
+          data[edenIdx].location = '5, Postman Street, RK Nagar, Ariyankuppam, Puducherry 605007';
+          await supabaseSetJson(BLOB_FILES[fileKey], data);
         });
       }
     }
@@ -4221,6 +4266,11 @@ app.get('/admin', async (req, res) => {
               });
             }
           }
+        }
+        const edenIdx = Array.isArray(data) ? data.findIndex(h => h && h.id === 'volgo-villa-eden-beach') : -1;
+        if (edenIdx !== -1 && data[edenIdx].location === 'Ariyankuppam, Pondicherry') {
+          data[edenIdx].location = '5, Postman Street, RK Nagar, Ariyankuppam, Puducherry 605007';
+          await supabaseSetJson(BLOB_FILES[fileKey], data);
         }
       });
 
