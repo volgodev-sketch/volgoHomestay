@@ -414,36 +414,79 @@
       const roomSel = h('select', { class: 'ax-input', id: 'axCustomRoomSelect', style: 'max-width:260px' },
         ...(stay.rooms || []).map(r => h('option', { value: r.id }, r.name))
       );
-      const dateIn = h('input', { type: 'date', class: 'ax-input', style: 'max-width:170px' });
-      const priceIn = numberInput('', { placeholder: 'Price ₹', style: 'max-width:130px' });
-      const listBox = h('div', { style: 'margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;' });
-      const renderRoomCustomList = () => {
-        listBox.innerHTML = '';
+      const selectedDates = new Set();
+      let viewDate = new Date();
+      viewDate.setDate(1);
+      const monthLabel = h('span', { style: 'font-weight:700;font-size:13px;color:#f4f4f5;min-width:130px;text-align:center;' });
+      const calGrid = h('div', { style: 'display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px;' });
+      const priceIn = numberInput('', { placeholder: 'Custom Price ₹', style: 'max-width:140px' });
+      const pad = n => String(n).padStart(2, '0');
+      const todayStr = (() => { const t = new Date(); return `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`; })();
+
+      const renderRoomCal = () => {
+        calGrid.innerHTML = '';
+        const y = viewDate.getFullYear();
+        const m = viewDate.getMonth();
+        monthLabel.textContent = viewDate.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+        ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach(d =>
+          calGrid.appendChild(h('div', { style: 'text-align:center;font-size:11px;color:#a1a1aa;padding-bottom:4px;' }, d))
+        );
+        const firstDay = new Date(y, m, 1).getDay();
+        for (let i = 0; i < firstDay; i++) calGrid.appendChild(h('div'));
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
         const rid = roomSel.value;
         const map = roomCustomDraft[rid] || {};
-        Object.keys(map).sort().forEach(dt => {
-          listBox.appendChild(h('span', { class: 'ax-chip', style: 'display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#1e2230;border:1px solid #32384d;font-size:12px;' },
-            `${dt}: ₹${map[dt]}`,
-            h('button', { type: 'button', style: 'color:#f87171;font-weight:700;cursor:pointer;', onclick: () => { delete map[dt]; renderRoomCustomList(); } }, '×')
-          ));
-        });
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dt = `${y}-${pad(m + 1)}-${pad(d)}`;
+          const isPast = dt < todayStr;
+          const isSel = selectedDates.has(dt);
+          const customP = map[dt];
+          const cell = h('button', {
+            type: 'button',
+            disabled: isPast,
+            style: `padding:8px 6px;border-radius:8px;border:1px solid ${isSel ? '#f59e0b' : '#272b3a'};background:${isSel ? 'rgba(245,158,11,0.18)' : '#161923'};color:${isPast ? '#52525b' : '#f4f4f5'};text-align:left;cursor:${isPast ? 'not-allowed' : 'pointer'};`,
+            onclick: () => {
+              if (isPast) return;
+              if (selectedDates.has(dt)) selectedDates.delete(dt); else selectedDates.add(dt);
+              renderRoomCal();
+            }
+          },
+            h('div', { style: 'font-size:12px;font-weight:700;' }, String(d)),
+            h('div', { style: `font-size:11px;margin-top:2px;color:${customP ? '#fbbf24' : '#71717a'};` }, customP ? `₹${customP}` : '—')
+          );
+          calGrid.appendChild(cell);
+        }
       };
-      roomSel.addEventListener('change', renderRoomCustomList);
-      const addCustomBtn = h('button', {
+
+      roomSel.addEventListener('change', () => { selectedDates.clear(); renderRoomCal(); });
+      const prevBtn = h('button', { type: 'button', class: 'ax-btn', onclick: () => { viewDate.setMonth(viewDate.getMonth() - 1); renderRoomCal(); } }, '◀');
+      const nextBtn = h('button', { type: 'button', class: 'ax-btn', onclick: () => { viewDate.setMonth(viewDate.getMonth() + 1); renderRoomCal(); } }, '▶');
+      const applyBtn = h('button', {
         type: 'button',
         class: 'ax-btn',
         onclick: () => {
           const rid = roomSel.value;
-          const dt = dateIn.value;
           const pr = num(priceIn.value);
-          if (!rid || !dt || !pr) return;
+          if (!rid || !selectedDates.size || !pr) return;
           roomCustomDraft[rid] ||= {};
-          roomCustomDraft[rid][dt] = pr;
+          selectedDates.forEach(dt => { roomCustomDraft[rid][dt] = pr; });
+          selectedDates.clear();
           priceIn.value = '';
-          renderRoomCustomList();
+          renderRoomCal();
         }
-      }, '+ Set Date Price');
-      renderRoomCustomList();
+      }, 'Apply to Selected Dates');
+      const clearBtn = h('button', {
+        type: 'button',
+        class: 'ax-btn',
+        onclick: () => {
+          const rid = roomSel.value;
+          if (!rid || !selectedDates.size || !roomCustomDraft[rid]) return;
+          selectedDates.forEach(dt => { delete roomCustomDraft[rid][dt]; });
+          selectedDates.clear();
+          renderRoomCal();
+        }
+      }, 'Clear Selected');
+      renderRoomCal();
       window.__getRoomCustomDates = () => roomCustomDraft;
 
       const sw = h('input', { type: 'checkbox', id: 'axWeekendRooms', checked: Boolean(stay.roomBooking?.allowOnWeekends) });
@@ -467,8 +510,12 @@
         ] : []),
         h('div', { style: 'margin-top:18px;padding-top:14px;border-top:1px solid #272b3a;' },
           h('div', { class: 'card-title', style: 'margin-bottom:6px;font-size:14px;' }, 'Per-Room Future Date Custom Pricing'),
-          h('div', { class: 'ax-row', style: 'gap:8px;flex-wrap:wrap;align-items:center;' }, roomSel, dateIn, priceIn, addCustomBtn),
-          listBox
+          h('div', { class: 'ax-row', style: 'gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;' },
+            roomSel,
+            h('div', { style: 'display:flex;align-items:center;gap:6px;' }, prevBtn, monthLabel, nextBtn)
+          ),
+          calGrid,
+          h('div', { class: 'ax-row', style: 'gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;' }, priceIn, applyBtn, clearBtn)
         )));
     }
 
