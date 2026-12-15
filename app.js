@@ -1958,7 +1958,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     } catch (_) {}
   }
-  setInterval(syncLiveUpdates, 3000);
+  setInterval(syncLiveUpdates, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) syncLiveUpdates(); });
 
   function applySiteSettings() {
