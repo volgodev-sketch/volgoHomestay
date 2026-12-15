@@ -266,3 +266,18 @@ textarea:focus {
   border-radius: 9999px !important;
   font-weight: 700 !important;
 }
+#adminCalendarOverviewHost .calendar-day.other-month {
+  color: #52525b !important;
+  opacity: 0.45 !important;
+}
+#adminCalendarOverviewHost .calendar-day.booked {
+  background: #ef4444 !important;
+  color: #ffffff !important;
+  border-radius: 9999px !important;
+  font-weight: 700 !important;
+}
+#pricingExtras > .ax-block:first-child {
+  margin-top: 0 !important;
+  padding-top: 8px !important;
+  border-top: none !important;
+}
