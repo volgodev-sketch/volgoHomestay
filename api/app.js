@@ -20,7 +20,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import nodemailer from 'nodemailer';
 import crypto, { randomUUID } from 'crypto';
-import * as Rules from '../../lib/booking-rules.js';
+import * as Rules from '../lib/booking-rules.js';
 import * as wp from 'web-push';
 const webpush = wp.default || wp;
 
