@@ -2753,7 +2753,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       if (data.current && typeof data.current.temperature_2m === 'number') {
-        const temp = Math.round(data.current.temperature_2m);
+        const temp = Number(data.current.temperature_2m).toFixed(1);
         const { svg, label } = describeWeatherCode(data.current.weather_code);
         pill.innerHTML = `<span class="weather-clipart">${svg}</span><div class="weather-body"><div class="weather-top-row"><span class="weather-temp">${temp}°C</span><span class="weather-cond">${esc(label)}</span></div><div class="weather-meta">Live Weather · ${esc(areaLabel)}</div></div>`;
         pill.hidden = false;
