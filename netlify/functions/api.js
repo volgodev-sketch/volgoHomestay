@@ -2692,7 +2692,7 @@ app.get('/admin', async (req, res) => {
           </div>
 
           <!-- Future Date Multi-Select Pricing Calendar -->
-          <div class="border-t border-zinc-800/80 pt-5 mb-6">
+          <div class="border-t border-zinc-800/80 pt-5 mb-6" hidden style="display:none">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
                 <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">Future Date Custom Pricing</h3>
