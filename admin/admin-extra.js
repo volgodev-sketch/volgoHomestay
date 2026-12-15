@@ -599,13 +599,23 @@
     const sel = document.getElementById('propertySelect');
     if (!host || !sel || !sel.value) return;
     try {
-      const res = await fetch('/api/availability?propertyId=' + encodeURIComponent(sel.value) + '&_t=' + Date.now());
+      const res = await fetch('/api/periods/' + encodeURIComponent(sel.value) + '?_t=' + Date.now());
       if (!res.ok) return;
       const data = await res.json();
+      const dates = new Set(data.bookedDates || []);
+      (data.periods || []).forEach(p => {
+        if (!p || !p.from || !p.to) return;
+        const cur = new Date(p.from + 'T00:00:00');
+        const end = new Date(p.to + 'T00:00:00');
+        while (cur < end) {
+          dates.add(cur.toISOString().slice(0, 10));
+          cur.setDate(cur.getDate() + 1);
+        }
+      });
       if (typeof HomestayCalendar === 'function') {
         host.innerHTML = '';
         new HomestayCalendar('adminCalendarOverviewHost', {
-          bookedDates: data.bookedDates || data.unavailableDates || [],
+          bookedDates: Array.from(dates),
           readOnly: true
         });
       }
