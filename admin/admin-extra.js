@@ -409,8 +409,11 @@
   function renderPricingExtras() {
     const host = document.getElementById('pricingExtras');
     if (!host) return;
-    const promoEl = document.getElementById('promoCodesList')?.closest('.border-t');
-    if (promoEl && promoEl.parentElement) promoEl.parentElement.insertBefore(host, promoEl);
+    const card = document.getElementById('pricingSettingsCard');
+    if (card && host.parentElement !== card) {
+      const firstChild = card.children[1] || null;
+      card.insertBefore(host, firstChild);
+    }
     host.innerHTML = '';
     const stay = currentStay();
     if (!stay) return;
@@ -507,10 +510,23 @@
         id: 'axWeekendRoomDates',
         placeholder: 'Specific Fri/Sat dates (YYYY-MM-DD, comma-separated)'
       });
-      const roomRows = (stay.rooms || []).map(r => h('div', { class: 'ax-row' },
-        h('div', { style: 'flex:2; font-size:14px' }, r.name),
-        numberInput(r.price?.weekday || '', { 'data-room': r.id, 'data-kind': 'weekday', placeholder: 'Weekday ₹' }),
-        numberInput(r.price?.weekend || '', { 'data-room': r.id, 'data-kind': 'weekend', placeholder: 'Fri/Sat ₹ (if allowed)' })));
+      const wholeRow = stay.roomBooking?.wholeVilla !== false ? [h('div', { class: 'ax-row' },
+        h('div', { style: 'flex:2; font-size:14px; font-weight:700;' }, 'Whole Villa'),
+        numberInput(stay.pricing?.weekday || '', {
+          placeholder: 'Weekday ₹',
+          oninput: e => { const el = document.getElementById('weekdayPrice'); if (el) el.value = e.target.value; }
+        }),
+        numberInput(stay.pricing?.weekend || '', {
+          placeholder: 'Weekend ₹',
+          oninput: e => { const el = document.getElementById('weekendPrice'); if (el) el.value = e.target.value; }
+        }))] : [];
+      const roomRows = [
+        ...wholeRow,
+        ...(stay.rooms || []).map(r => h('div', { class: 'ax-row' },
+          h('div', { style: 'flex:2; font-size:14px' }, r.name),
+          numberInput(r.price?.weekday || '', { 'data-room': r.id, 'data-kind': 'weekday', placeholder: 'Weekday ₹' }),
+          numberInput(r.price?.weekend || '', { 'data-room': r.id, 'data-kind': 'weekend', placeholder: 'Fri/Sat ₹ (if allowed)' })))
+      ];
       host.appendChild(h('div', { class: 'ax-block' },
         h('div', { class: 'card-title', style: 'margin-bottom:8px' }, stay.roomBooking?.wholeVilla !== false ? 'Whole Villa & Room Prices (per night)' : 'Room Prices (per night)'),
         h('div', { class: 'ax-hint', style: 'margin-bottom:12px' }, 'The Weekday / Weekend prices above are for the whole villa.'),
