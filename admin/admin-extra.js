@@ -370,6 +370,11 @@
   async function deleteStay(force = false) {
     const stay = currentStay();
     if (!stay) return;
+    const hideWhole = stay.roomBooking?.wholeVilla === false;
+    const wdGrid = document.getElementById('weekdayPrice')?.closest('.grid');
+    if (wdGrid) wdGrid.style.display = hideWhole ? 'none' : '';
+    const floorBox = document.getElementById('minWeekdayPrice')?.closest('.border-t');
+    if (floorBox) floorBox.style.display = hideWhole ? 'none' : '';
     if (!force && !confirm(`Delete "${stay.name}" from the website?\n\nThis can't be undone. To take it down for now, untick "Show this stay on the website" instead.`)) return;
     try {
       await api('/api/admin/homestays/' + encodeURIComponent(stay.id) + (force ? '?force=true' : ''), 'DELETE');
@@ -407,6 +412,11 @@
     host.innerHTML = '';
     const stay = currentStay();
     if (!stay) return;
+    const hideWhole = stay.roomBooking?.wholeVilla === false;
+    const wdGrid = document.getElementById('weekdayPrice')?.closest('.grid');
+    if (wdGrid) wdGrid.style.display = hideWhole ? 'none' : '';
+    const floorBox = document.getElementById('minWeekdayPrice')?.closest('.border-t');
+    if (floorBox) floorBox.style.display = hideWhole ? 'none' : '';
     const roomsMode = stay.bookingMode === 'rooms' && (stay.rooms || []).length > 0;
 
     if (roomsMode) {
@@ -583,6 +593,11 @@
   window.afterPricingSaved = function (body) {
     const stay = currentStay();
     if (!stay) return;
+    const hideWhole = stay.roomBooking?.wholeVilla === false;
+    const wdGrid = document.getElementById('weekdayPrice')?.closest('.grid');
+    if (wdGrid) wdGrid.style.display = hideWhole ? 'none' : '';
+    const floorBox = document.getElementById('minWeekdayPrice')?.closest('.border-t');
+    if (floorBox) floorBox.style.display = hideWhole ? 'none' : '';
     if (body.roomPrices && stay.rooms) stay.rooms.forEach(r => { if (body.roomPrices[r.id]) r.price = body.roomPrices[r.id]; });
     if (typeof body.allowRoomsOnWeekends === 'boolean') stay.roomBooking = { ...(stay.roomBooking || {}), allowOnWeekends: body.allowRoomsOnWeekends };
     if (body.seasons) stay.seasons = body.seasons;
