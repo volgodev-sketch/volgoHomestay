@@ -431,6 +431,7 @@
         ...(roomsMode ? (stay.rooms || []).map(r => h('option', { value: r.id }, r.name)) : [])
       );
       const selectedDates = new Set();
+      const bookedSet = new Set();
       let viewDate = new Date();
       viewDate.setDate(1);
       const monthLabel = h('span', { style: 'font-weight:700;font-size:13px;color:#f4f4f5;min-width:130px;text-align:center;' });
@@ -456,19 +457,23 @@
           const dt = `${y}-${pad(m + 1)}-${pad(d)}`;
           const isPast = dt < todayStr;
           const isSel = selectedDates.has(dt);
+          const isBooked = bookedSet.has(dt);
           const customP = map[dt];
           const cell = h('button', {
             type: 'button',
             disabled: isPast,
-            style: `padding:8px 6px;border-radius:8px;border:1px solid ${isSel ? '#f59e0b' : '#272b3a'};background:${isSel ? 'rgba(245,158,11,0.18)' : '#161923'};color:${isPast ? '#52525b' : '#f4f4f5'};text-align:left;cursor:${isPast ? 'not-allowed' : 'pointer'};`,
+            style: `padding:8px 6px;border-radius:8px;border:1px solid ${isSel ? '#f59e0b' : (isBooked ? '#ef4444' : '#272b3a')};background:${isSel ? 'rgba(245,158,11,0.18)' : (isBooked ? 'rgba(239,68,68,0.12)' : '#161923')};color:${isPast ? '#52525b' : '#f4f4f5'};text-align:left;cursor:${isPast ? 'not-allowed' : 'pointer'};`,
             onclick: () => {
               if (isPast) return;
               if (selectedDates.has(dt)) selectedDates.delete(dt); else selectedDates.add(dt);
               renderRoomCal();
             }
           },
-            h('div', { style: 'font-size:12px;font-weight:700;' }, String(d)),
-            h('div', { style: `font-size:11px;margin-top:2px;color:${customP ? '#fbbf24' : '#71717a'};` }, customP ? `₹${customP}` : '—')
+            h('div', { style: 'display:flex;justify-content:space-between;align-items:center;' },
+              h('span', { style: 'font-size:12px;font-weight:700;' }, String(d)),
+              isBooked ? h('span', { style: 'font-size:9px;color:#f87171;font-weight:700;' }, 'Blocked') : null
+            ),
+            h('div', { style: `font-size:11px;margin-top:2px;color:${customP ? '#4ade80' : '#71717a'};` }, customP ? `₹${customP}` : '—')
           );
           calGrid.appendChild(cell);
         }
@@ -503,6 +508,20 @@
         }
       }, 'Clear Selected');
       renderRoomCal();
+      fetch('/api/periods/' + encodeURIComponent(stay.id) + '?_t=' + Date.now())
+        .then(r => r.ok ? r.json() : [])
+        .then(list => {
+          (Array.isArray(list) ? list : (list.periods || [])).forEach(p => {
+            if (!p || !p.from || !p.to) return;
+            const cur = new Date(p.from + 'T12:00:00');
+            const end = new Date(p.to + 'T12:00:00');
+            while (cur < end) {
+              bookedSet.add(`${cur.getFullYear()}-${pad(cur.getMonth() + 1)}-${pad(cur.getDate())}`);
+              cur.setDate(cur.getDate() + 1);
+            }
+          });
+          renderRoomCal();
+        }).catch(() => {});
       window.__getRoomCustomDates = () => roomCustomDraft;
 
       const sw = h('input', { type: 'checkbox', id: 'axWeekendRooms', checked: Boolean(stay.roomBooking?.allowOnWeekends) });
