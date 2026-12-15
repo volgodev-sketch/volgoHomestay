@@ -604,7 +604,7 @@
       const data = await res.json();
       if (typeof HomestayCalendar === 'function') {
         host.innerHTML = '';
-        new HomestayCalendar(host, {
+        new HomestayCalendar('adminCalendarOverviewHost', {
           bookedDates: data.bookedDates || data.unavailableDates || [],
           readOnly: true
         });
