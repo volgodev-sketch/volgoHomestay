@@ -602,9 +602,9 @@
       const res = await fetch('/api/availability?propertyId=' + encodeURIComponent(sel.value) + '&_t=' + Date.now());
       if (!res.ok) return;
       const data = await res.json();
-      if (typeof BookingCalendar === 'function') {
+      if (typeof HomestayCalendar === 'function') {
         host.innerHTML = '';
-        new BookingCalendar(host, {
+        new HomestayCalendar(host, {
           bookedDates: data.bookedDates || data.unavailableDates || [],
           readOnly: true
         });
