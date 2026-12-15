@@ -410,7 +410,7 @@
     const host = document.getElementById('pricingExtras');
     if (!host) return;
     const card = document.getElementById('pricingSettingsCard');
-    if (card && host.parentElement !== card) {
+    if (card) {
       const firstChild = card.children[1] || null;
       card.insertBefore(host, firstChild);
     }
