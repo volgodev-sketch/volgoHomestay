@@ -1687,6 +1687,30 @@ async function syncIcalTextToProperty(text, propertyId, feedId, feedName) {
   return warning;
 }
 
+app.get('/api/external-ical/sync-all', async (req, res) => {
+  try {
+    const feeds = (await getBlob('EXTERNAL_ICAL_FILE')) || [];
+    if (!Array.isArray(feeds) || !feeds.length) return res.json({ ok: true, synced: 0 });
+    let synced = 0;
+    for (const feed of feeds) {
+      if (!feed || !feed.url || !feed.propertyId) continue;
+      try {
+        const resp = await fetch(feed.url, { headers: { 'User-Agent': 'VolGO-Stays-iCal-Sync/1.0' } });
+        if (resp.ok) {
+          const text = await resp.text();
+          await syncIcalTextToProperty(text, feed.propertyId, feed.id, feed.name || 'External iCal');
+          synced++;
+        }
+      } catch (e) {
+        console.error('Cron iCal sync error for', feed.id, e.message);
+      }
+    }
+    res.json({ ok: true, synced });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'iCal sync-all failed' });
+  }
+});
+
 app.get('/api/external-ical/:propertyId', async (req, res) => {
   const _tEXTERNAL_ICAL_FILE = await getBlob('EXTERNAL_ICAL_FILE'); if (!_tEXTERNAL_ICAL_FILE || _tEXTERNAL_ICAL_FILE.length===0) return res.json({ feeds: [] });
   const data = (await getBlob('EXTERNAL_ICAL_FILE'));
