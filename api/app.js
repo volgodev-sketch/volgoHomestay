@@ -2971,6 +2971,7 @@ app.get('/admin', async (req, res) => {
 
   async function loadPeriods() {
     const pid = getPropertyId();
+    if (!pid) return;
     const res = await fetch('/api/periods/' + pid);
     const periods = await res.json();
     const list = document.getElementById('periodsList');
@@ -3139,6 +3140,7 @@ app.get('/admin', async (req, res) => {
 
   async function loadExternalIcal() {
     const pid = getPropertyId();
+    if (!pid) return;
     const res = await fetch('/api/external-ical/' + pid);
     const list = document.getElementById('feedsList');
     if (!res.ok) { list.innerHTML = '<div class="empty-state">Failed to load</div>'; return; }
