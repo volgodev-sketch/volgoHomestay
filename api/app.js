@@ -4479,8 +4479,11 @@ const ASSETS_DIR = path.join(ROOT_DIR, 'assets');
 // NOTE: /data is intentionally NOT served as static to protect JSON files (#15)
 app.use('/assets', express.static(ASSETS_DIR));
 
-// Fallback for SPA routing
+// Fallback for SPA routing (never return HTML for unmatched /api/* routes)
 app.get(/.*/, (req, res) => {
+  if (req.path.startsWith('/api/')) {
+    return res.status(404).json({ error: 'Not found' });
+  }
   const distIndex = path.join(DIST_DIR, 'index.html');
   if (fs.existsSync(distIndex)) {
     return res.sendFile(distIndex);
