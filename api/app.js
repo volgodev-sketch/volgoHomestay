@@ -1346,8 +1346,9 @@ function regenerateIcal() {
   // No-op: iCal is now generated dynamically via GET /api/calendar/:propertyId.ics
 }
 
+const UNIT_ALIASES = { '3bhk-a': 'ground-floor-3bhk', '2bhk-a': 'first-floor-2bhk-a', '2bhk-b': 'first-floor-2bhk-b' };
 app.get('/api/calendar/:propertyId/:unit.ics', (req, res, next) => {
-  req.query.unit = req.params.unit;
+  req.query.unit = UNIT_ALIASES[req.params.unit] || req.params.unit;
   req.url = `/api/calendar/${encodeURIComponent(req.params.propertyId)}.ics`;
   next();
 });
