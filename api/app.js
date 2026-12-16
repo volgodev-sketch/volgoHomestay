@@ -3035,6 +3035,9 @@ app.get('/admin', async (req, res) => {
     const calHost = document.getElementById('adminCalendarOverviewHost');
     const calRoomSel = document.getElementById('adminCalRoomSelect');
     if (calRoomSel) calRoomSel.classList.add('hidden');
+    if (!(window.homestaysData && window.homestaysData.length)) {
+      try { window.homestaysData = await (await fetch('/api/homestays')).json(); } catch (_) {}
+    }
     const curStay = (window.homestaysData || window.allHomestays || []).find(s => s.id === currentStayId);
     const rooms = Array.isArray(curStay?.rooms) ? curStay.rooms : [];
     const feedRoomWrap = document.getElementById('feedRoomWrap');
