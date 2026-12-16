@@ -2537,8 +2537,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const roomPrice = ciDateStr
           ? Rules.nightPrice(stay, { type: 'rooms', rooms: [r.id] }, ciDateStr)
           : (isWknd ? (r.price?.weekend || r.price?.weekday) : r.price?.weekday);
+        const singleOnly = stay.id === 'volgo-le-milan';
         return opt(r.id, r.name, `${r.description ? r.description + ((r.description || '').toLowerCase().includes('sleeps') ? '' : ` · sleeps ${r.capacity}`) : `sleeps ${r.capacity}`}`,
-          roomPrice, activeSel.type === 'rooms' && activeSel.rooms.includes(r.id), 'checkbox');
+          roomPrice, activeSel.type === 'rooms' && activeSel.rooms.includes(r.id), singleOnly ? 'radio' : 'checkbox');
       }).join('');
 
     optionsEl.querySelectorAll('.unit-option').forEach(btn => {
@@ -2546,6 +2547,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const id = btn.dataset.unit;
         if (id === 'whole') {
           bookingSelection = { type: 'whole' };
+        } else if (stay.id === 'volgo-le-milan') {
+          bookingSelection = { type: 'rooms', rooms: [id] };
         } else {
           const rooms = bookingSelection.type === 'rooms' ? [...bookingSelection.rooms] : [];
           const i = rooms.indexOf(id);
