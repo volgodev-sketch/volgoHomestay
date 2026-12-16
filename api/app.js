@@ -3038,7 +3038,7 @@ app.get('/admin', async (req, res) => {
     if (!(window.homestaysData && window.homestaysData.length)) {
       try { window.homestaysData = await (await fetch('/api/homestays')).json(); } catch (_) {}
     }
-    const curStay = (window.homestaysData || window.allHomestays || []).find(s => s.id === currentStayId);
+    const curStay = (window.homestaysData || window.allHomestays || []).find(s => s.id === pid);
     const rooms = Array.isArray(curStay?.rooms) ? curStay.rooms : [];
     const feedRoomWrap = document.getElementById('feedRoomWrap');
     const feedRoomSel = document.getElementById('feedRoom');
