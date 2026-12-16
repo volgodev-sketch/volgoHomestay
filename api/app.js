@@ -2877,6 +2877,20 @@ app.get('/admin', async (req, res) => {
   }
 
   function getPropertyId() { return document.getElementById('propertySelect').value; }
+  (async function ensurePropertyOptions() {
+    const sel = document.getElementById('propertySelect');
+    if (sel && sel.options.length === 0) {
+      try {
+        const res = await fetch('/api/homestays');
+        const list = await res.json();
+        if (Array.isArray(list) && list.length) {
+          sel.innerHTML = list.map(p => '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>').join('');
+          window.allHomestays = list;
+          if (typeof window.onAdminPropertyChange === 'function') window.onAdminPropertyChange();
+        }
+      } catch (_) {}
+    }
+  })();
   function esc(str) {
     return String(str ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
