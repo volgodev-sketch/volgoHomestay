@@ -2464,12 +2464,12 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="villa-room">
         <div class="villa-room-name">${esc(r.name)}</div>
         <div class="villa-room-meta">${esc(r.description || '')}${r.description ? ((r.description || '').toLowerCase().includes('sleeps') ? '' : ` · sleeps ${Number(r.capacity) || 2}`) : `sleeps ${Number(r.capacity) || 2}`}</div>
-        ${Number(r.price?.weekday) > 0 ? `<div class="villa-room-price">${inr(r.price.weekday)} <span>/ night, Sun–Thu</span></div>` : ''}
+        ${Number(r.price?.weekday) > 0 ? `<div class="villa-room-price">${inr(Rules.nightPrice(stay, { type: 'rooms', rooms: [r.id] }, toDateStr(new Date())) || r.price.weekday)} <span>/ night</span></div>` : ''}
       </div>`).join('') + (stay.roomBooking?.wholeVilla !== false && Number(stay.pricing?.weekday) > 0 ? `
       <div class="villa-room villa-room-whole">
         <div class="villa-room-name">${esc(stay.wholeLabel || 'Whole villa')}</div>
         <div class="villa-room-meta">All ${stay.rooms.length} bedrooms · sleeps ${Number(stay.capacity) || ''}</div>
-        <div class="villa-room-price">${inr(stay.pricing.weekday)} <span>/ night${Number(stay.pricing.weekend) && stay.pricing.weekend !== stay.pricing.weekday ? `, Fri & Sat ${inr(stay.pricing.weekend)}` : ''}</span></div>
+        <div class="villa-room-price">${inr(Rules.nightPrice(stay, { type: 'whole' }, toDateStr(new Date())) || stay.pricing.weekday)} <span>/ night${Number(stay.pricing.weekend) && stay.pricing.weekend !== stay.pricing.weekday ? `, Fri & Sat ${inr(stay.pricing.weekend)}` : ''}</span></div>
       </div>` : '') : '';
     fillList(document.getElementById('villaLayoutList'), stay.layoutDetails);
 
