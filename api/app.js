@@ -26,7 +26,6 @@ import { neon } from '@neondatabase/serverless';
 const webpush = wp.default || wp;
 
 const neonSql = process.env.DATABASE_URL ? neon(process.env.DATABASE_URL) : null;
-const NEON_FILES = new Set(['HOMESTAYS_FILE', 'SETTINGS_FILE']);
 let neonTableReady = false;
 async function ensureNeonTable() {
   if (!neonSql || neonTableReady) return;
@@ -229,29 +228,17 @@ async function supabaseSetJson(filename, data) {
 }
 
 async function getBlob(fileKey) {
-  if (neonSql && NEON_FILES.has(fileKey)) {
-    try {
-      let data = await neonGetJson(BLOB_FILES[fileKey]);
-      if (data === null) {
-        data = readLocalJson(fileKey, OBJECT_FILES.has(fileKey) ? {} : []);
-        await neonSetJson(BLOB_FILES[fileKey], data);
-      }
-      if (fileKey === 'HOMESTAYS_FILE') {
-        const settings = (await neonGetJson(BLOB_FILES.SETTINGS_FILE)) || {};
-        const withNew = syncFromRepo(data, settings.deletedStayIds);
-        if (withNew) {
-          data = withNew;
-          await neonSetJson(BLOB_FILES.HOMESTAYS_FILE, data);
-        }
-      }
-      memoryCache.set(fileKey, data);
-      return data;
-    } catch (err) {
-      console.error(`Neon getBlob failed for ${fileKey}:`, err.message);
-    }
-  }
   if (!useSupabaseProd() && memoryCache.has(fileKey)) {
-    return memoryCache.get(fileKey);
+    const cached = memoryCache.get(fileKey);
+    if (fileKey === 'HOMESTAYS_FILE' && neonSql && Array.isArray(cached)) {
+      try {
+        const customMap = await neonGetJson('custom-pricing.json');
+        if (customMap && typeof customMap === 'object') {
+          return cached.map(s => customMap[s.id] ? { ...s, pricing: { ...(s.pricing || {}), roomCustomDates: customMap[s.id] } } : s);
+        }
+      } catch (_) {}
+    }
+    return cached;
   }
 
   // Production on Vercel: read from Supabase Storage so all serverless instances share live data
@@ -369,11 +356,13 @@ async function setBlob(fileKey, data) {
   // Always update in-memory cache immediately for 0ms reads
   memoryCache.set(fileKey, data);
 
-  if (neonSql && NEON_FILES.has(fileKey)) {
+  if (neonSql && fileKey === 'HOMESTAYS_FILE' && Array.isArray(data)) {
     try {
-      await neonSetJson(BLOB_FILES[fileKey], data);
+      const customMap = {};
+      data.forEach(s => { if (s?.id && s?.pricing?.roomCustomDates) customMap[s.id] = s.pricing.roomCustomDates; });
+      await neonSetJson('custom-pricing.json', customMap);
     } catch (err) {
-      console.error(`Neon setBlob failed for ${fileKey}:`, err.message);
+      console.error('Neon custom-pricing.json save failed:', err.message);
     }
   }
 
