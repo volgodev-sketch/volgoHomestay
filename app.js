@@ -1903,7 +1903,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!freshStays.length) {
         homestays = [];
         try { localStorage.removeItem(CACHE_KEY_HOMESTAYS); } catch (_) {}
-        if (mainLayout) mainLayout.style.display = 'none';
         return;
       }
       if (mainLayout) mainLayout.style.display = '';
@@ -1946,7 +1945,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const mainLayout = document.querySelector('.viewport-layout');
         if (!staysRes.length) {
           try { localStorage.removeItem(CACHE_KEY_HOMESTAYS); } catch (_) {}
-          if (mainLayout) mainLayout.style.display = 'none';
         } else {
           if (mainLayout) mainLayout.style.display = '';
           try { localStorage.setItem(CACHE_KEY_HOMESTAYS, JSON.stringify(staysRes)); } catch (_) {}
