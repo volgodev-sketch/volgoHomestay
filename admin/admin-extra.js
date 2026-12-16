@@ -495,7 +495,7 @@
           priceIn.value = '';
           renderRoomCal();
           try {
-            await api(`/api/admin/homestays/${stay.id}`, 'PUT', { pricing: { ...(stay.pricing || {}), roomCustomDates: clone(roomCustomDraft) } });
+            await api(`/api/admin/homestays/${stay.id}`, 'PUT', { ...stay, pricing: { ...(stay.pricing || {}), roomCustomDates: clone(roomCustomDraft) } });
             showToast('Custom price saved!');
           } catch (err) { showToast(err.message || 'Save failed', 'error'); }
         }
