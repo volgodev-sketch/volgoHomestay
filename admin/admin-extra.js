@@ -780,6 +780,10 @@
   }
 
   window.onAdminPropertyChange = function () {
+    const sel = document.getElementById('propertySelect');
+    if (sel && sel.value) {
+      try { localStorage.setItem('volgo_admin_selected_stay', sel.value); } catch (_) {}
+    }
     renderEditor();
     renderPricingExtras();
     renderBlockUnits();

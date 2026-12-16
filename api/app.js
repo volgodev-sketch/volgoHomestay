@@ -2877,6 +2877,15 @@ app.get('/admin', async (req, res) => {
   }
 
   function getPropertyId() { return document.getElementById('propertySelect').value; }
+  (function restoreSelectedStay() {
+    try {
+      const saved = localStorage.getItem('volgo_admin_selected_stay');
+      const sel = document.getElementById('propertySelect');
+      if (saved && sel && Array.from(sel.options).some(o => o.value === saved)) {
+        sel.value = saved;
+      }
+    } catch (_) {}
+  })();
   (async function ensurePropertyOptions() {
     const sel = document.getElementById('propertySelect');
     if (sel && sel.options.length === 0) {
