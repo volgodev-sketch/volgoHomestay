@@ -22,7 +22,28 @@ import nodemailer from 'nodemailer';
 import crypto, { randomUUID } from 'crypto';
 import * as Rules from '../lib/booking-rules.js';
 import * as wp from 'web-push';
+import { neon } from '@neondatabase/serverless';
 const webpush = wp.default || wp;
+
+const neonSql = process.env.DATABASE_URL ? neon(process.env.DATABASE_URL) : null;
+let neonTableReady = false;
+async function ensureNeonTable() {
+  if (!neonSql || neonTableReady) return;
+  await neonSql`CREATE TABLE IF NOT EXISTS app_data (key TEXT PRIMARY KEY, value JSONB NOT NULL, updated_at TIMESTAMPTZ DEFAULT NOW())`;
+  neonTableReady = true;
+}
+async function neonGetJson(filename) {
+  if (!neonSql) return null;
+  await ensureNeonTable();
+  const rows = await neonSql`SELECT value FROM app_data WHERE key = ${filename} LIMIT 1`;
+  return rows.length ? rows[0].value : null;
+}
+async function neonSetJson(filename, data) {
+  if (!neonSql) return;
+  await ensureNeonTable();
+  const json = JSON.stringify(data);
+  await neonSql`INSERT INTO app_data (key, value, updated_at) VALUES (${filename}, ${json}::jsonb, NOW()) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW()`;
+}
 
 if (typeof process.loadEnvFile === 'function' && fs.existsSync(path.join(process.cwd(), '.env'))) {
   try { process.loadEnvFile(path.join(process.cwd(), '.env')); } catch (_) {}
@@ -207,6 +228,27 @@ async function supabaseSetJson(filename, data) {
 }
 
 async function getBlob(fileKey) {
+  if (neonSql) {
+    try {
+      let data = await neonGetJson(BLOB_FILES[fileKey]);
+      if (data === null) {
+        data = readLocalJson(fileKey, OBJECT_FILES.has(fileKey) ? {} : []);
+        await neonSetJson(BLOB_FILES[fileKey], data);
+      }
+      if (fileKey === 'HOMESTAYS_FILE') {
+        const settings = (await neonGetJson(BLOB_FILES.SETTINGS_FILE)) || {};
+        const withNew = syncFromRepo(data, settings.deletedStayIds);
+        if (withNew) {
+          data = withNew;
+          await neonSetJson(BLOB_FILES.HOMESTAYS_FILE, data);
+        }
+      }
+      memoryCache.set(fileKey, data);
+      return data;
+    } catch (err) {
+      console.error(`Neon getBlob failed for ${fileKey}:`, err.message);
+    }
+  }
   if (!useSupabaseProd() && memoryCache.has(fileKey)) {
     return memoryCache.get(fileKey);
   }
@@ -325,6 +367,14 @@ async function getBlob(fileKey) {
 async function setBlob(fileKey, data) {
   // Always update in-memory cache immediately for 0ms reads
   memoryCache.set(fileKey, data);
+
+  if (neonSql) {
+    try {
+      await neonSetJson(BLOB_FILES[fileKey], data);
+    } catch (err) {
+      console.error(`Neon setBlob failed for ${fileKey}:`, err.message);
+    }
+  }
 
   // Always update local files so development server and builds stay synchronized
   try {
