@@ -485,7 +485,7 @@
       const applyBtn = h('button', {
         type: 'button',
         style: 'padding:9px 18px;border-radius:10px;background:#eab308;color:#0f172a;font-weight:700;font-size:13px;cursor:pointer;border:none;',
-        onclick: () => {
+        onclick: async () => {
           const rid = roomSel.value;
           const pr = num(priceIn.value);
           if (!rid || !selectedDates.size || !pr) return;
@@ -494,6 +494,10 @@
           selectedDates.clear();
           priceIn.value = '';
           renderRoomCal();
+          try {
+            await api(`/api/admin/homestays/${stay.id}`, 'PUT', { pricing: { ...(stay.pricing || {}), roomCustomDates: clone(roomCustomDraft) } });
+            showToast('Custom price saved!');
+          } catch (err) { showToast(err.message || 'Save failed', 'error'); }
         }
       }, 'Apply to Selected Dates');
       const clearBtn = h('button', {
