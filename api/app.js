@@ -26,6 +26,7 @@ import { neon } from '@neondatabase/serverless';
 const webpush = wp.default || wp;
 
 const neonSql = process.env.DATABASE_URL ? neon(process.env.DATABASE_URL) : null;
+const NEON_FILES = new Set(['HOMESTAYS_FILE', 'SETTINGS_FILE']);
 let neonTableReady = false;
 async function ensureNeonTable() {
   if (!neonSql || neonTableReady) return;
@@ -228,7 +229,7 @@ async function supabaseSetJson(filename, data) {
 }
 
 async function getBlob(fileKey) {
-  if (neonSql) {
+  if (neonSql && NEON_FILES.has(fileKey)) {
     try {
       let data = await neonGetJson(BLOB_FILES[fileKey]);
       if (data === null) {
@@ -368,7 +369,7 @@ async function setBlob(fileKey, data) {
   // Always update in-memory cache immediately for 0ms reads
   memoryCache.set(fileKey, data);
 
-  if (neonSql) {
+  if (neonSql && NEON_FILES.has(fileKey)) {
     try {
       await neonSetJson(BLOB_FILES[fileKey], data);
     } catch (err) {
