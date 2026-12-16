@@ -3029,8 +3029,30 @@ app.get('/admin', async (req, res) => {
         feedRoomSel.innerHTML = '<option value="whole">Whole Property</option>' +
           rooms.map(r => '<option value="' + r.id + '">' + r.name + '</option>').join('');
         feedRoomWrap.classList.remove('hidden');
+        let perRoomSyncHost = document.getElementById('perRoomSyncSections');
+        if (!perRoomSyncHost) {
+          perRoomSyncHost = document.createElement('div');
+          perRoomSyncHost.id = 'perRoomSyncSections';
+          perRoomSyncHost.className = 'space-y-4 mt-4';
+          const syncView = document.getElementById('view-sync');
+          if (syncView) syncView.appendChild(perRoomSyncHost);
+        }
+        perRoomSyncHost.innerHTML = rooms.map(r =>
+          '<div class="bg-[#12141c] border border-zinc-800/90 rounded-2xl p-6 shadow-xl space-y-4">' +
+            '<div class="border-b border-zinc-800/80 pb-3">' +
+              '<h3 class="text-sm font-bold text-amber-400">' + r.name + ' — External Calendar Sync (iCal)</h3>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">' +
+              '<div><label>Platform Name</label><input type="text" id="feedName_' + r.id + '" placeholder="e.g. Airbnb"></div>' +
+              '<div class="md:col-span-2"><label>iCal Feed URL</label><input type="text" id="feedUrl_' + r.id + '" placeholder="https://www.airbnb.com/calendar/ical/..."></div>' +
+            '</div>' +
+            '<button class="btn-primary" onclick="addExternalIcal(\'' + r.id + '\')">⊕ Add & Sync ' + r.name + ' Feed</button>' +
+          '</div>'
+        ).join('');
       } else {
         feedRoomWrap.classList.add('hidden');
+        const perRoomSyncHost = document.getElementById('perRoomSyncSections');
+        if (perRoomSyncHost) perRoomSyncHost.innerHTML = '';
       }
     }
     if (calHost && window.HomestayCalendar) {
@@ -3169,12 +3191,12 @@ app.get('/admin', async (req, res) => {
     }
   }
 
-  async function addExternalIcal() {
+  async function addExternalIcal(roomUnit) {
     const pid = getPropertyId();
-    const name = document.getElementById('feedName').value;
-    const url = document.getElementById('feedUrl').value;
+    const name = document.getElementById(roomUnit ? 'feedName_' + roomUnit : 'feedName').value;
+    const url = document.getElementById(roomUnit ? 'feedUrl_' + roomUnit : 'feedUrl').value;
     const unitEl = document.getElementById('feedRoom');
-    const unit = (unitEl && !document.getElementById('feedRoomWrap')?.classList.contains('hidden')) ? unitEl.value : 'whole';
+    const unit = roomUnit || ((unitEl && !document.getElementById('feedRoomWrap')?.classList.contains('hidden')) ? unitEl.value : 'whole');
     if (!name || !url) return showToast('Please enter a name and URL', 'error');
     
     const btn = event.currentTarget;
