@@ -666,7 +666,7 @@
   };
 
   /* ══════════════════════════════════════════════════════════════════════
-     WEBSITE SETTINGS: contact number + festive themes
+     WEBSITE SETTINGS: background images + contact details
      ══════════════════════════════════════════════════════════════════════ */
   async function renderSettings() {
     const host = document.getElementById('siteSettingsBody');
