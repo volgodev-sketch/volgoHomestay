@@ -1397,7 +1397,18 @@ app.get('/api/calendar/:propertyId.ics', async (req, res) => {
 // ─────────────────────────────────────────────────────────────────────────────
 //  API: get blocked periods
 // ─────────────────────────────────────────────────────────────────────────────
+let lastAutoIcalSyncMs = 0;
+function maybeAutoSyncIcals() {
+  const now = Date.now();
+  if (now - lastAutoIcalSyncMs < 15 * 60 * 1000) return;
+  lastAutoIcalSyncMs = now;
+  if (typeof syncAllExternalIcals === 'function') {
+    Promise.resolve().then(() => syncAllExternalIcals()).catch(err => console.error('[Auto iCal Sync] Error:', err.message));
+  }
+}
+
 app.get('/api/periods/:propertyId', async (req, res) => {
+  maybeAutoSyncIcals();
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
   res.setHeader('Pragma', 'no-cache');
   res.setHeader('Expires', '0');
