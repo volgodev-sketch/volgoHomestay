@@ -3046,7 +3046,7 @@ app.get('/admin', async (req, res) => {
               '<div><label>Platform Name</label><input type="text" id="feedName_' + r.id + '" placeholder="e.g. Airbnb"></div>' +
               '<div class="md:col-span-2"><label>iCal Feed URL</label><input type="text" id="feedUrl_' + r.id + '" placeholder="https://www.airbnb.com/calendar/ical/..."></div>' +
             '</div>' +
-            '<button class="btn-primary" onclick="addExternalIcal(\'' + r.id + '\')">⊕ Add & Sync ' + r.name + ' Feed</button>' +
+            '<button class="btn-primary" data-unit="' + r.id + '" onclick="addExternalIcal(this.dataset.unit)">⊕ Add & Sync ' + r.name + ' Feed</button>' +
           '</div>'
         ).join('');
       } else {
