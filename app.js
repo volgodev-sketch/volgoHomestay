@@ -2525,7 +2525,7 @@ document.addEventListener('DOMContentLoaded', () => {
       : (document.getElementById('checkIn')?.value ? new Date(document.getElementById('checkIn').value) : null);
     const ciDay = (ciDate && !isNaN(ciDate)) ? ciDate.getDay() : -1;
     const isWknd = ciDay === 5 || ciDay === 6;
-    const ciDateStr = (ciDate && !isNaN(ciDate)) ? toDateStr(ciDate) : null;
+    const ciDateStr = (ciDate && !isNaN(ciDate)) ? toDateStr(ciDate) : toDateStr(new Date());
     const wholePrice = ciDateStr
       ? Rules.nightPrice(stay, { type: 'whole' }, ciDateStr)
       : (isWknd ? (stay.pricing?.weekend || stay.pricing?.weekday) : stay.pricing?.weekday);
