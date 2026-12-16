@@ -2997,7 +2997,6 @@ app.get('/admin', async (req, res) => {
 
     if (!periods.length) {
       list.innerHTML = '<div class="empty-state">No dates blocked yet.</div>';
-      return;
     }
 
     // Group identical periods for display
