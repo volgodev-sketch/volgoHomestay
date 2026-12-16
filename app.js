@@ -2624,10 +2624,18 @@ document.addEventListener('DOMContentLoaded', () => {
         isRestricted: isRestricted || undefined,
         restrictedLabel: label,
         maxGuests: Rules.capacityFor(stay, sel),
+
+       // Custom pricing for the first homestay only 
         getDayPrice: (dateStr) => {
-          if (!currentHomestay || currentHomestay.id !== 'volgo-homestay-first') return null;
-          const custom = Number(currentHomestay?.pricing?.roomCustomDates?.whole?.[dateStr]);
-          return custom > 0 ? custom : null;
+          if (!currentHomestay) return null;
+          const customMap = currentHomestay?.pricing?.roomCustomDates;
+          if (!customMap) return null;
+          if (sel.type === 'rooms' && Array.isArray(sel.rooms) && sel.rooms.length) {
+            const hasCustom = sel.rooms.some(id => Number(customMap[id]?.[dateStr]) > 0);
+            return hasCustom ? Rules.nightPrice(currentHomestay, sel, dateStr) : null;
+          }
+          const wholeCustom = Number(customMap.whole?.[dateStr]);
+          return wholeCustom > 0 ? wholeCustom : null;
         },
         onSelectionChange: handleDateSelection
       });
