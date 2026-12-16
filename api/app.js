@@ -1346,6 +1346,11 @@ function regenerateIcal() {
   // No-op: iCal is now generated dynamically via GET /api/calendar/:propertyId.ics
 }
 
+app.get('/api/calendar/:propertyId/:unit.ics', (req, res, next) => {
+  req.query.unit = req.params.unit;
+  req.url = `/api/calendar/${encodeURIComponent(req.params.propertyId)}.ics`;
+  next();
+});
 app.get('/api/calendar/:propertyId.ics', async (req, res) => {
   const propertyId = req.params.propertyId;
   const rawProperties = (await getBlob('HOMESTAYS_FILE')) || [];
