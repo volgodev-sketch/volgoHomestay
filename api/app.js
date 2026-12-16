@@ -3046,6 +3046,9 @@ app.get('/admin', async (req, res) => {
     const feedRoomSel = document.getElementById('feedRoom');
     if (feedRoomWrap && feedRoomSel) {
       if (rooms.length) {
+        if (feedRoomWrap.parentElement) feedRoomWrap.parentElement.classList.add('hidden');
+        const mainBtn = feedRoomWrap.parentElement?.nextElementSibling;
+        if (mainBtn && mainBtn.tagName === 'BUTTON') mainBtn.classList.add('hidden');
         feedRoomSel.innerHTML = rooms.map(r => '<option value="' + r.id + '">' + r.name + '</option>').join('');
         feedRoomWrap.classList.remove('hidden');
         let perRoomSyncHost = document.getElementById('perRoomSyncSections');
@@ -3069,6 +3072,9 @@ app.get('/admin', async (req, res) => {
           '</div>'
         ).join('');
       } else {
+        if (feedRoomWrap.parentElement) feedRoomWrap.parentElement.classList.remove('hidden');
+        const mainBtn = feedRoomWrap.parentElement?.nextElementSibling;
+        if (mainBtn && mainBtn.tagName === 'BUTTON') mainBtn.classList.remove('hidden');
         feedRoomWrap.classList.add('hidden');
         const perRoomSyncHost = document.getElementById('perRoomSyncSections');
         if (perRoomSyncHost) perRoomSyncHost.innerHTML = '';
