@@ -2782,10 +2782,14 @@ app.get('/admin', async (req, res) => {
             <p class="text-xs text-zinc-400">Connect Airbnb, Vrbo, Booking.com external calendar feeds with two-way auto sync.</p>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
             <div>
               <label for="feedName">Platform Name</label>
               <input type="text" id="feedName" placeholder="e.g. Airbnb">
+            </div>
+            <div id="feedRoomWrap" class="hidden">
+              <label for="feedRoom">Room / Unit</label>
+              <select id="feedRoom" class="bg-zinc-900 border border-zinc-700 text-zinc-200 rounded-lg px-3 py-2 w-full"></select>
             </div>
             <div class="md:col-span-2">
               <label for="feedUrl">iCal Feed URL</label>
@@ -3018,6 +3022,17 @@ app.get('/admin', async (req, res) => {
     if (calRoomSel) calRoomSel.classList.add('hidden');
     const curStay = (window.allHomestays || []).find(s => s.id === currentStayId);
     const rooms = Array.isArray(curStay?.rooms) ? curStay.rooms : [];
+    const feedRoomWrap = document.getElementById('feedRoomWrap');
+    const feedRoomSel = document.getElementById('feedRoom');
+    if (feedRoomWrap && feedRoomSel) {
+      if (rooms.length) {
+        feedRoomSel.innerHTML = '<option value="whole">Whole Property</option>' +
+          rooms.map(r => '<option value="' + r.id + '">' + r.name + '</option>').join('');
+        feedRoomWrap.classList.remove('hidden');
+      } else {
+        feedRoomWrap.classList.add('hidden');
+      }
+    }
     if (calHost && window.HomestayCalendar) {
       if (rooms.length) {
         calHost.className = 'grid grid-cols-1 gap-4';
@@ -3158,6 +3173,8 @@ app.get('/admin', async (req, res) => {
     const pid = getPropertyId();
     const name = document.getElementById('feedName').value;
     const url = document.getElementById('feedUrl').value;
+    const unitEl = document.getElementById('feedRoom');
+    const unit = (unitEl && !document.getElementById('feedRoomWrap')?.classList.contains('hidden')) ? unitEl.value : 'whole';
     if (!name || !url) return showToast('Please enter a name and URL', 'error');
     
     const btn = event.currentTarget;
@@ -3167,7 +3184,7 @@ app.get('/admin', async (req, res) => {
     const res = await fetch('/api/external-ical/' + pid + '/add', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, url })
+      body: JSON.stringify({ name, url, unit })
     });
     
     btn.innerHTML = orig; btn.disabled = false;
