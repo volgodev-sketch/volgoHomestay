@@ -2582,6 +2582,7 @@ app.get('/admin', async (req, res) => {
                 Manage Blocks →
               </button>
             </div>
+            <select id="adminCalRoomSelect" class="hidden bg-zinc-900 border border-zinc-700 text-zinc-200 text-xs rounded-lg px-2.5 py-1.5 w-full"></select>
             <div id="adminCalendarOverviewHost" class="overflow-hidden flex justify-center">
               <div id="adminCalendar"></div>
             </div>
@@ -3011,21 +3012,45 @@ app.get('/admin', async (req, res) => {
       \`;
     }).join('');
 
-    // Update Visual Calendar
-    const blockedDates = [];
-    periods.forEach(p => {
-      const d = new Date(p.from);
-      const end = new Date(p.to);
-      while (d < end) {
-        blockedDates.push(d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'));
-        d.setDate(d.getDate() + 1);
+    // Update Visual Calendar (with per-room selector when stay has rooms)
+    const calRoomSel = document.getElementById('adminCalRoomSelect');
+    const curStay = (window.allHomestays || []).find(s => s.id === currentStayId);
+    const rooms = Array.isArray(curStay?.rooms) ? curStay.rooms : [];
+    if (calRoomSel) {
+      if (rooms.length) {
+        const prevVal = calRoomSel.value || 'whole';
+        calRoomSel.innerHTML = '<option value="whole">Whole Property (All Rooms)</option>' +
+          rooms.map(r => '<option value="' + r.id + '">' + r.name + '</option>').join('');
+        calRoomSel.value = rooms.some(r => r.id === prevVal) ? prevVal : 'whole';
+        calRoomSel.classList.remove('hidden');
+        calRoomSel.onchange = () => updateAdminCalendar();
+      } else {
+        calRoomSel.classList.add('hidden');
       }
-    });
-    if (window.adminCal) {
-      window.adminCal.setBookedDates(blockedDates);
-    } else if (window.HomestayCalendar) {
-      window.adminCal = new HomestayCalendar('adminCalendar', { bookedDates: blockedDates });
     }
+    function updateAdminCalendar() {
+      const selectedUnit = (calRoomSel && !calRoomSel.classList.contains('hidden')) ? calRoomSel.value : 'whole';
+      const blockedDates = [];
+      periods.forEach(p => {
+        const units = Array.isArray(p.units) ? p.units : ['whole'];
+        const applies = selectedUnit === 'whole'
+          ? true
+          : (units.includes('whole') || units.includes(selectedUnit));
+        if (!applies) return;
+        const d = new Date(p.from);
+        const end = new Date(p.to);
+        while (d < end) {
+          blockedDates.push(d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'));
+          d.setDate(d.getDate() + 1);
+        }
+      });
+      if (window.adminCal) {
+        window.adminCal.setBookedDates(blockedDates);
+      } else if (window.HomestayCalendar) {
+        window.adminCal = new HomestayCalendar('adminCalendar', { bookedDates: blockedDates });
+      }
+    }
+    updateAdminCalendar();
   }
 
   async function addPeriod(force = false) {
