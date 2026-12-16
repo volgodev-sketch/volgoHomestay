@@ -2640,9 +2640,10 @@ document.addEventListener('DOMContentLoaded', () => {
           if (!currentHomestay) return null;
           const customMap = currentHomestay?.pricing?.roomCustomDates;
           if (!customMap) return null;
-          if (sel.type === 'rooms' && Array.isArray(sel.rooms) && sel.rooms.length) {
-            const hasCustom = sel.rooms.some(id => Number(customMap[id]?.[dateStr]) > 0);
-            return hasCustom ? Rules.nightPrice(currentHomestay, sel, dateStr) : null;
+          const activeSel = bookingSelection || sel;
+          if (activeSel.type === 'rooms' && Array.isArray(activeSel.rooms) && activeSel.rooms.length) {
+            const hasCustom = activeSel.rooms.some(id => Number(customMap[id]?.[dateStr]) > 0);
+            return hasCustom ? Rules.nightPrice(currentHomestay, activeSel, dateStr) : null;
           }
           const wholeCustom = Number(customMap.whole?.[dateStr]);
           return wholeCustom > 0 ? wholeCustom : null;
