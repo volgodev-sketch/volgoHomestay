@@ -3046,8 +3046,7 @@ app.get('/admin', async (req, res) => {
     const feedRoomSel = document.getElementById('feedRoom');
     if (feedRoomWrap && feedRoomSel) {
       if (rooms.length) {
-        feedRoomSel.innerHTML = '<option value="whole">Whole Property</option>' +
-          rooms.map(r => '<option value="' + r.id + '">' + r.name + '</option>').join('');
+        feedRoomSel.innerHTML = rooms.map(r => '<option value="' + r.id + '">' + r.name + '</option>').join('');
         feedRoomWrap.classList.remove('hidden');
         let perRoomSyncHost = document.getElementById('perRoomSyncSections');
         if (!perRoomSyncHost) {
