@@ -2986,6 +2986,9 @@ app.get('/admin', async (req, res) => {
   async function loadPeriods() {
     const pid = getPropertyId();
     if (!pid) return;
+    if (!(window.homestaysData && window.homestaysData.length)) {
+      try { window.homestaysData = await (await fetch('/api/homestays')).json(); } catch (_) {}
+    }
     const res = await fetch('/api/periods/' + pid);
     const periods = await res.json();
     const list = document.getElementById('periodsList');
@@ -3024,7 +3027,7 @@ app.get('/admin', async (req, res) => {
             <div class="period-dates">\${fmtDate(p.from)} &nbsp;→&nbsp; \${fmtDate(p.to)} \${finishedBadge}</div>
             <div class="period-duration">\${nights(p.from, p.to)}</div>
             \${p.note ? \`<div class="period-note">\${esc(p.note)}</div>\` : ''}
-            \${Array.isArray(p.units) ? \`<div class="period-note" style="color:var(--text)">Rooms: \${esc(p.units.map(id => ((window.homestaysData.find(s => s.id === getPropertyId()) || {}).rooms || []).find(r => r.id === id)?.name || id).join(', '))}</div>\` : ''}
+            \${Array.isArray(p.units) ? \`<div class="period-note" style="color:var(--text)">Rooms: \${esc(p.units.map(id => (((window.homestaysData || []).find(s => s.id === getPropertyId()) || {}).rooms || []).find(r => r.id === id)?.name || id).join(', '))}</div>\` : ''}
           </div>
           \${p.external ? '<span style="font-size:12px; color:var(--muted); font-style:italic;">External</span>' : (p.pending ? '<span style="font-size:12px; color:var(--muted); font-style:italic;">Pending request</span>' : \`<button class="btn-delete" onclick="removePeriod(\${p.originalIndex})">Remove</button>\`)}
         </div>
