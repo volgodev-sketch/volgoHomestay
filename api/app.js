@@ -389,7 +389,8 @@ app.use(helmet({
 
 // CORS Configuration
 const allowedOrigins = [
-  'https://volgohomestay.netlify.app',
+  'https://www.volgo-stays.com',
+  'https://volgo-stays.com',
   'https://homestay-silk.vercel.app'
 ];
 app.use(cors({
