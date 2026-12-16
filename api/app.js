@@ -28,7 +28,7 @@ if (typeof process.loadEnvFile === 'function' && fs.existsSync(path.join(process
   try { process.loadEnvFile(path.join(process.cwd(), '.env')); } catch (_) {}
 }
 
-// Netlify Blobs Helpers
+// Data Storage File Map (Supabase Storage on Vercel / local data/ on localhost)
 const BLOB_FILES = {
   BOOKINGS_FILE: 'direct-bookings.json',
   PENDING_FILE: 'pending-requests.json',
@@ -800,58 +800,21 @@ app.get('/api/site-settings', async (req, res) => {
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-//  PUSH NOTIFICATIONS SERVICE (Mobile Expo App & Browser Web Push)
+//  PUSH NOTIFICATIONS SERVICE (Browser Web Push)
 // ─────────────────────────────────────────────────────────────────────────────
 
-// Send real-time push notification to both mobile admin app & browsers
+// Send real-time push notification to registered browsers
 async function sendBookingPushNotifications(payload) {
   try {
     const subscribers = (await getBlob('PUSH_SUBSCRIPTIONS_FILE')) || [];
     if (!subscribers || !subscribers.length) {
-      console.log("[Push Notification] No devices or browsers registered yet.");
+      console.log("[Push Notification] No browsers registered yet.");
       return;
     }
 
     const title = `🎉 New Booking: ${payload.homestayName || 'Homestay'}`;
     const amountFormatted = payload.totalAmount ? `₹${Number(payload.totalAmount).toLocaleString('en-IN')}` : '';
     const body = `${payload.guestName || 'Guest'} (${payload.guestPhone || ''}) booked ${payload.unitsLabel || 'Stay'} for ${amountFormatted} (${payload.checkIn} to ${payload.checkOut})`;
-
-    // 1. Dispatch to Mobile Admin App (Expo Push Notifications)
-    const expoTokens = subscribers
-      .filter(s => s.type === 'expo' && s.token)
-      .map(s => s.token);
-
-    if (expoTokens.length > 0) {
-      const expoMessages = expoTokens.map(token => ({
-        to: token,
-        sound: 'default',
-        channelId: 'booking-alerts',
-        title,
-        body,
-        data: {
-          url: '/admin',
-          id: payload.id,
-          guestName: payload.guestName,
-          homestayName: payload.homestayName,
-          checkIn: payload.checkIn,
-          checkOut: payload.checkOut
-        },
-        priority: 'high',
-        badge: 1
-      }));
-
-      fetch('https://exp.host/--/api/v2/push/send', {
-        method: 'POST',
-        headers: {
-          'Accept': 'application/json',
-          'Accept-Encoding': 'gzip, deflate',
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(expoMessages),
-      }).then(res => res.json())
-        .then(resData => console.log("[Expo Mobile Push] Dispatched successfully:", resData))
-        .catch(err => console.error("[Expo Mobile Push] Send error:", err));
-    }
 
     // 2. Dispatch to Web Push Subscriptions (Browser Admin)
     const validSubscribers = [];
