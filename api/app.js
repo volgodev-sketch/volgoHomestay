@@ -4476,6 +4476,7 @@ app.get('/admin', async (req, res) => {
 // Serve static assets
 app.use(express.static(DIST_DIR));
 app.use(express.static(PUBLIC_DIR));
+app.use('/admin', express.static(path.join(ROOT_DIR, 'admin')));
 
 const ASSETS_DIR = path.join(ROOT_DIR, 'assets');
 // NOTE: /data is intentionally NOT served as static to protect JSON files (#15)
