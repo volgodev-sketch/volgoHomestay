@@ -1,4 +1,4 @@
-[
+﻿[
   {
     "id": "volgo-homestay-first",
     "name": "VolGO White Town Stay",
@@ -491,7 +491,7 @@
     "rooms": [
       {
         "id": "ground-floor-3bhk",
-        "name": "Ground Floor • 3BHK",
+        "name": "Le Milan - 3BHK-A",
         "capacity": 10,
         "price": { "weekday": 5799, "weekend": 11899 },
         "weekdayPrice": 5799,
@@ -500,7 +500,7 @@
       },
       {
         "id": "first-floor-2bhk-a",
-        "name": "1st Floor • 2BHK",
+        "name": "Le Milan - 2BHK-A",
         "capacity": 6,
         "price": { "weekday": 2799, "weekend": 5499 },
         "weekdayPrice": 2799,
@@ -509,7 +509,7 @@
       },
       {
         "id": "first-floor-2bhk-b",
-        "name": "1st Floor • 2BHK (Living + Bedroom)",
+        "name": "Le Milan - 2BHK-B",
         "capacity": 6,
         "price": { "weekday": 2799, "weekend": 5499 },
         "weekdayPrice": 2799,
@@ -520,7 +520,7 @@
     "roomTypes": [
       {
         "id": "ground-floor-3bhk",
-        "name": "Ground Floor • 3BHK",
+        "name": "Le Milan - 3BHK-A",
         "capacity": "8–10 persons",
         "weekdayPrice": 5799,
         "weekendPrice": 11899,
@@ -528,7 +528,7 @@
       },
       {
         "id": "first-floor-2bhk-a",
-        "name": "1st Floor • 2BHK",
+        "name": "Le Milan - 2BHK-A",
         "capacity": "4–6 persons",
         "weekdayPrice": 2799,
         "weekendPrice": 5499,
@@ -536,7 +536,7 @@
       },
       {
         "id": "first-floor-2bhk-b",
-        "name": "1st Floor • 2BHK (Living + Bedroom)",
+        "name": "Le Milan - 2BHK-B",
         "capacity": "4–6 persons",
         "weekdayPrice": 2799,
         "weekendPrice": 5499,
@@ -607,8 +607,8 @@
     "images": [],
     "imageCategories": [
       { "category": "Exterior & Parking", "images": [] },
-      { "category": "Ground Floor • 3BHK", "images": [] },
-      { "category": "1st Floor • 2BHK", "images": [] },
+      { "category": "Le Milan - 3BHK-A", "images": [] },
+      { "category": "Le Milan - 2BHK-A", "images": [] },
       { "category": "2nd Floor • 1BHK Studio", "images": [] },
       { "category": "2nd Floor • 2BHK", "images": [] }
     ],
