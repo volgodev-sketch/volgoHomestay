@@ -783,7 +783,6 @@
     renderEditor();
     renderPricingExtras();
     renderBlockUnits();
-    refreshOverviewCalendar();
     if (typeof loadPeriods === 'function') loadPeriods();
     if (typeof loadExternalIcal === 'function') loadExternalIcal();
     if (typeof loadPricing === 'function') loadPricing();
