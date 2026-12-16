@@ -2624,7 +2624,11 @@ document.addEventListener('DOMContentLoaded', () => {
         isRestricted: isRestricted || undefined,
         restrictedLabel: label,
         maxGuests: Rules.capacityFor(stay, sel),
-        getDayPrice: () => null,
+        getDayPrice: (dateStr) => {
+          if (!currentHomestay || currentHomestay.id !== 'volgo-homestay-first') return null;
+          const custom = Number(currentHomestay?.pricing?.roomCustomDates?.whole?.[dateStr]);
+          return custom > 0 ? custom : null;
+        },
         onSelectionChange: handleDateSelection
       });
     }
