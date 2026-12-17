@@ -1864,6 +1864,7 @@ app.get('/api/cron/sync', async (req, res) => {
         tasks.push((async () => {
           try {
             const response = await fetch(feed.url, { signal: AbortSignal.timeout(5000) });
+            feed.httpStatus = response.status;
             if (!response.ok) throw new Error('Bad status');
             const warning = await syncIcalTextToProperty(await response.text(), rec.propertyId, feed.id, feed.name, feed.unit);
             feed.status = 'Success';
@@ -3262,14 +3263,20 @@ app.get('/admin', async (req, res) => {
           const fr = await fetch('/api/external-ical/' + encodeURIComponent(s.id) + '?_t=' + Date.now(), { cache: 'no-store' });
           if (fr.ok) feeds = (await fr.json()).feeds || [];
         } catch (_) {}
-        return feeds.map(f => {
+        if (!feeds.length) return '';
+        const items = feeds.map(f => {
           const ts = f.lastSync ? new Date(f.lastSync).toLocaleTimeString() : 'Never';
           const ok = f.status === 'Success';
+          const httpTag = f.httpStatus ? 'HTTP ' + f.httpStatus : 'HTTP ' + syncRes.status;
           return '<div class="flex items-center justify-between bg-zinc-900/60 border border-zinc-800 rounded-lg px-3 py-2">' +
-            '<span class="font-semibold text-zinc-100">' + esc(s.name) + ' — ' + esc(f.name) + '</span>' +
-            '<span>Last Sync: ' + ts + ' · <b style="color:' + (ok ? '#4ade80' : '#f87171') + '">' + esc(f.status || 'Pending') + '</b></span>' +
+            '<span class="font-medium text-zinc-200">' + esc(f.name) + '</span>' +
+            '<span>Last Sync: ' + ts + ' · <span class="text-zinc-400">' + httpTag + '</span> · <b style="color:' + (ok ? '#4ade80' : '#f87171') + '">' + esc(f.status || 'Pending') + '</b></span>' +
           '</div>';
         }).join('');
+        return '<div class="space-y-1.5">' +
+          '<div class="text-xs font-bold uppercase tracking-wider text-amber-400 pt-2">' + esc(s.name) + '</div>' +
+          items +
+        '</div>';
       }));
       body.innerHTML = rows.join('') || '<div class="empty-state">No stays found.</div>';
       if (lastRun) lastRun.textContent = 'Last checked: ' + new Date().toLocaleTimeString() + ' (HTTP ' + syncRes.status + ')';
