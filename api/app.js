@@ -3258,16 +3258,31 @@ app.get('/admin', async (req, res) => {
         : await (await fetch('/api/homestays')).json();
       const rows = await Promise.all((stays || []).map(async (s) => {
         let pCount = 0;
+        let feeds = [];
         try {
-          const pr = await fetch('/api/periods/' + encodeURIComponent(s.id));
+          const [pr, fr] = await Promise.all([
+            fetch('/api/periods/' + encodeURIComponent(s.id)),
+            fetch('/api/external-ical/' + encodeURIComponent(s.id))
+          ]);
           if (pr.ok) pCount = (await pr.json()).length;
+          if (fr.ok) feeds = (await fr.json()).feeds || [];
         } catch (_) {}
         const badge = syncOk
           ? '<span style="color:#4ade80;font-weight:700;">Synced</span>'
           : '<span style="color:#f87171;font-weight:700;">Not Synced</span>';
-        return '<div class="flex items-center justify-between bg-zinc-900/60 border border-zinc-800 rounded-lg px-3 py-2">' +
-          '<span class="font-semibold text-zinc-100">' + esc(s.name) + '</span>' +
-          '<span>' + badge + ' · ' + pCount + ' blocked period(s)</span>' +
+        const feedRows = feeds.map(f => {
+          const ts = f.lastSync ? new Date(f.lastSync).toLocaleTimeString() : 'Never';
+          const ok = f.status === 'Success';
+          return '<div class="flex items-center justify-between text-[11px] text-zinc-400 pl-3 pt-1 border-t border-zinc-800/60">' +
+            '<span>' + esc(f.name) + '</span>' +
+            '<span>Last Sync: ' + ts + ' · <b style="color:' + (ok ? '#4ade80' : '#f87171') + '">' + esc(f.status || 'Pending') + '</b></span>' +
+          '</div>';
+        }).join('');
+        return '<div class="bg-zinc-900/60 border border-zinc-800 rounded-lg px-3 py-2 space-y-1">' +
+          '<div class="flex items-center justify-between">' +
+            '<span class="font-semibold text-zinc-100">' + esc(s.name) + '</span>' +
+            '<span>' + badge + ' · ' + pCount + ' blocked period(s)</span>' +
+          '</div>' + feedRows +
         '</div>';
       }));
       body.innerHTML = rows.join('') || '<div class="empty-state">No stays found.</div>';
