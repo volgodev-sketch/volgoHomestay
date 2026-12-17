@@ -2867,6 +2867,20 @@ app.get('/admin', async (req, res) => {
             </div>
           </div>
         </div>
+
+        <!-- Live 1-Minute Auto-Sync Report -->
+        <div id="icalSyncReportCard" class="bg-[#12141c] border border-zinc-800/90 rounded-2xl p-6 shadow-xl space-y-3">
+          <div class="flex items-center justify-between border-b border-zinc-800/80 pb-3">
+            <div>
+              <h3 class="text-sm font-bold text-zinc-100">Live Auto-Sync Report (Every 1 Minute)</h3>
+              <p class="text-xs text-zinc-400">Tracks whether each stay's external iCal feeds synced successfully.</p>
+            </div>
+            <span id="icalReportLastRun" class="text-xs text-amber-400 font-semibold">Waiting...</span>
+          </div>
+          <div id="icalSyncReportBody" class="space-y-2 text-xs text-zinc-300">
+            <div class="empty-state">Running initial sync check...</div>
+          </div>
+        </div>
       </div>
 
       <!-- VIEW: SETTINGS -->
@@ -3227,6 +3241,39 @@ app.get('/admin', async (req, res) => {
       loadPeriods();
     }
   }
+
+  async function runAutoIcalSyncReport() {
+    const body = document.getElementById('icalSyncReportBody');
+    const lastRun = document.getElementById('icalReportLastRun');
+    if (!body) return;
+    try {
+      const syncRes = await fetch('/api/external-ical/sync-all');
+      const syncOk = syncRes.ok;
+      const stays = window.homestaysData && window.homestaysData.length
+        ? window.homestaysData
+        : await (await fetch('/api/homestays')).json();
+      const rows = await Promise.all((stays || []).map(async (s) => {
+        let pCount = 0;
+        try {
+          const pr = await fetch('/api/periods/' + encodeURIComponent(s.id));
+          if (pr.ok) pCount = (await pr.json()).length;
+        } catch (_) {}
+        const badge = syncOk
+          ? '<span style="color:#4ade80;font-weight:700;">Synced</span>'
+          : '<span style="color:#f87171;font-weight:700;">Not Synced</span>';
+        return '<div class="flex items-center justify-between bg-zinc-900/60 border border-zinc-800 rounded-lg px-3 py-2">' +
+          '<span class="font-semibold text-zinc-100">' + esc(s.name) + '</span>' +
+          '<span>' + badge + ' · ' + pCount + ' blocked period(s)</span>' +
+        '</div>';
+      }));
+      body.innerHTML = rows.join('') || '<div class="empty-state">No stays found.</div>';
+      if (lastRun) lastRun.textContent = 'Last checked: ' + new Date().toLocaleTimeString();
+    } catch (err) {
+      body.innerHTML = '<div class="text-red-400">Sync error: ' + esc(err.message) + '</div>';
+    }
+  }
+  runAutoIcalSyncReport();
+  setInterval(runAutoIcalSyncReport, 60000);
 
   async function loadExternalIcal() {
     const pid = getPropertyId();
