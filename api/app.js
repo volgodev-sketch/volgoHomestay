@@ -2911,7 +2911,7 @@ app.get('/admin', async (req, res) => {
           <div class="border-t border-zinc-800/80 pt-6">
             <div class="flex items-center justify-between mb-4">
               <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">Configured Calendars</h3>
-              <span class="text-xs text-zinc-500">Auto-syncs every 15 minutes</span>
+              <span class="text-xs text-zinc-500">Auto-syncs every 5 minutes</span>
             </div>
             <div id="feedsList" class="space-y-2">
               <div class="empty-state">Loading external feeds...</div>
