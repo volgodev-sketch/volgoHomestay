@@ -1758,7 +1758,7 @@ app.post('/api/external-ical/:propertyId/add', async (req, res) => {
   if (!rec.feeds) rec.feeds = [];
   
   const feedId = 'feed-' + Date.now();
-  const newFeed = { id: feedId, name, url, enabled: true, lastSync: null, status: 'Pending' };
+  const newFeed = { id: feedId, name, url, enabled: true, lastSync: null, status: 'Pending', ...(req.body.unit && req.body.unit !== 'whole' ? { unit: req.body.unit } : {}) };
   rec.feeds.push(newFeed);
   await setBlob('EXTERNAL_ICAL_FILE', data);
   
