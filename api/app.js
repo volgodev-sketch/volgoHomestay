@@ -3261,8 +3261,8 @@ app.get('/admin', async (req, res) => {
         let feeds = [];
         try {
           const [pr, fr] = await Promise.all([
-            fetch('/api/periods/' + encodeURIComponent(s.id)),
-            fetch('/api/external-ical/' + encodeURIComponent(s.id))
+            fetch('/api/periods/' + encodeURIComponent(s.id) + '?_t=' + Date.now(), { cache: 'no-store' }),
+            fetch('/api/external-ical/' + encodeURIComponent(s.id) + '?_t=' + Date.now(), { cache: 'no-store' })
           ]);
           if (pr.ok) pCount = (await pr.json()).length;
           if (fr.ok) feeds = (await fr.json()).feeds || [];
@@ -3298,7 +3298,7 @@ app.get('/admin', async (req, res) => {
   async function loadExternalIcal() {
     const pid = getPropertyId();
     if (!pid) return;
-    const res = await fetch('/api/external-ical/' + pid);
+    const res = await fetch('/api/external-ical/' + pid + '?_t=' + Date.now(), { cache: 'no-store' });
     const list = document.getElementById('feedsList');
     if (!res.ok) { list.innerHTML = '<div class="empty-state">Failed to load</div>'; return; }
     const data = await res.json();
