@@ -1883,7 +1883,7 @@ app.get('/api/cron/sync', async (req, res) => {
     if (changed) {
       await setBlob('EXTERNAL_ICAL_FILE', data);
     }
-    res.json({ success: true, syncExecuted: changed });
+    res.json({ success: true, syncExecuted: changed, data });
   } catch (err) {
     console.error("Scheduled sync execution failed:", err);
     res.status(500).json({ error: err.message });
