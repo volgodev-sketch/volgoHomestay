@@ -3251,7 +3251,7 @@ app.get('/admin', async (req, res) => {
     const lastRun = document.getElementById('icalReportLastRun');
     if (!body) return;
     try {
-      const syncRes = await fetch('/api/external-ical/sync-all');
+      const syncRes = await fetch('/api/external-ical/sync-all?_t=' + Date.now(), { cache: 'no-store' });
       const syncOk = syncRes.ok;
       const stays = window.homestaysData && window.homestaysData.length
         ? window.homestaysData
