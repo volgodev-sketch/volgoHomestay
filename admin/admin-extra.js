@@ -655,11 +655,13 @@
     const stay = currentStay();
     if (!stay || stay.bookingMode !== 'rooms' || !(stay.rooms || []).length) return;
     host.appendChild(h('label', {}, 'What to block'));
+    const allowWhole = stay.roomBooking?.wholeVilla !== false;
     const opts = h('div', { class: 'ax-chips' },
-      h('label', {}, h('input', { type: 'radio', name: 'axBlockUnit', value: 'whole', checked: true }), ' ', stay.wholeLabel || 'Whole villa'),
-      ...(stay.rooms || []).map(r => h('label', {}, h('input', { type: 'checkbox', name: 'axBlockRoom', value: r.id }), ' ', r.name)));
+      ...(allowWhole ? [h('label', {}, h('input', { type: 'radio', name: 'axBlockUnit', value: 'whole', checked: true }), ' ', stay.wholeLabel || 'Whole villa')] : []),
+      ...(stay.rooms || []).map((r, idx) => h('label', {}, h('input', { type: 'checkbox', name: 'axBlockRoom', value: r.id, checked: !allowWhole && idx === 0 }), ' ', r.name)));
     opts.addEventListener('change', e => {
-      if (e.target.name === 'axBlockRoom') opts.querySelector('input[value="whole"]').checked = !opts.querySelector('input[name="axBlockRoom"]:checked');
+      const wholeIn = opts.querySelector('input[value="whole"]');
+      if (e.target.name === 'axBlockRoom' && wholeIn) wholeIn.checked = !opts.querySelector('input[name="axBlockRoom"]:checked');
       if (e.target.value === 'whole') opts.querySelectorAll('input[name="axBlockRoom"]').forEach(c => { c.checked = false; });
     });
     host.appendChild(opts);
