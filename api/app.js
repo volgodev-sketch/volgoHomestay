@@ -1406,7 +1406,7 @@ app.get('/api/calendar/:propertyId.ics', async (req, res) => {
 let lastAutoIcalSyncMs = 0;
 function maybeAutoSyncIcals() {
   const now = Date.now();
-  if (now - lastAutoIcalSyncMs < 15 * 60 * 1000) return;
+  if (now - lastAutoIcalSyncMs < 60 * 1000) return;
   lastAutoIcalSyncMs = now;
   if (typeof syncAllExternalIcals === 'function') {
     Promise.resolve().then(() => syncAllExternalIcals()).catch(err => console.error('[Auto iCal Sync] Error:', err.message));
@@ -3270,6 +3270,7 @@ app.get('/admin', async (req, res) => {
       }));
       body.innerHTML = rows.join('') || '<div class="empty-state">No stays found.</div>';
       if (lastRun) lastRun.textContent = 'Last checked: ' + new Date().toLocaleTimeString();
+      if (syncOk && typeof loadExternalIcal === 'function') loadExternalIcal();
     } catch (err) {
       body.innerHTML = '<div class="text-red-400">Sync error: ' + esc(err.message) + '</div>';
     }
