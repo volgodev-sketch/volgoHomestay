@@ -4350,6 +4350,7 @@ app.get('/admin', async (req, res) => {
     loadPeriods();
     loadPricing();
     loadExternalIcal();
+    if (typeof runAutoIcalSyncReport === 'function') runAutoIcalSyncReport();
     loadPendingRequests();
     initPushNotifications();
     if (window.initAdminExtras) window.initAdminExtras();
