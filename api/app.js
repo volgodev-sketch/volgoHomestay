@@ -3156,6 +3156,7 @@ app.get('/admin', async (req, res) => {
         displayGroups.push({ ...p, originalIndex: index });
       }
     });
+    if (statPeriods) statPeriods.textContent = displayGroups.length;
 
     list.innerHTML = displayGroups.map(p => {
       const isFinished = new Date(p.to).getTime() < Date.now();
