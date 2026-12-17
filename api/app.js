@@ -2867,8 +2867,10 @@ app.get('/admin', async (req, res) => {
             </div>
           </div>
         </div>
+      </div>
 
-        <!-- Live 1-Minute Auto-Sync Report -->
+      <!-- VIEW: AUTO-SYNC REPORT -->
+      <div id="view-sync-report" class="hidden space-y-6">
         <div id="icalSyncReportCard" class="bg-[#12141c] border border-zinc-800/90 rounded-2xl p-6 shadow-xl space-y-3">
           <div class="flex items-center justify-between border-b border-zinc-800/80 pb-3">
             <div>
@@ -3621,6 +3623,7 @@ app.get('/admin', async (req, res) => {
 
   function switchAdminTab(tabKey) {
     if (!ADMIN_TABS.admins) ADMIN_TABS.admins = { view: 'tab-admins', title: 'Manage Admins' };
+    if (!ADMIN_TABS['sync-report']) ADMIN_TABS['sync-report'] = { view: 'view-sync-report', title: 'Auto-Sync Report' };
     const config = ADMIN_TABS[tabKey] || ADMIN_TABS.overview;
     Object.keys(ADMIN_TABS).forEach(k => {
       const el = document.getElementById(ADMIN_TABS[k].view);
@@ -3701,6 +3704,16 @@ app.get('/admin', async (req, res) => {
           adminBtn.innerHTML = '<span>🛡️</span> <span>Manage Admins</span>';
           sampleBtn.parentElement.appendChild(adminBtn);
         }
+      if (!document.querySelector('[onclick*="sync-report"]')) {
+        const sampleBtn2 = document.querySelector('[onclick*="settings"]');
+        if (sampleBtn2 && sampleBtn2.parentElement) {
+          const syncRepBtn = sampleBtn2.cloneNode(true);
+          syncRepBtn.classList.remove('active');
+          syncRepBtn.setAttribute('onclick', "switchAdminTab('sync-report')");
+          syncRepBtn.innerHTML = '<span>🔄</span> <span>Auto-Sync Report</span>';
+          sampleBtn2.parentElement.appendChild(syncRepBtn);
+        }
+      }
         const settingsTab = document.getElementById((ADMIN_TABS.settings && ADMIN_TABS.settings.view) || 'view-settings');
         if (settingsTab && settingsTab.parentElement) {
           const adminsTab = document.createElement('div');
