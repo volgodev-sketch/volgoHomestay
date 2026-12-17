@@ -804,7 +804,7 @@ app.put('/api/admin/admins/:id', authMiddleware, async (req, res) => {
     }
     settings.admins = admins;
     await setBlob('SETTINGS_FILE', settings);
-    res.json({ success: true });
+    res.json({ success: true, data });
   } catch (err) {
     res.status(500).json({ error: 'Failed to update admin.' });
   }
@@ -819,7 +819,7 @@ app.delete('/api/admin/admins/:id', authMiddleware, async (req, res) => {
     const admins = Array.isArray(settings.admins) ? settings.admins : [];
     settings.admins = admins.filter((a) => a.id !== req.params.id);
     await setBlob('SETTINGS_FILE', settings);
-    res.json({ success: true });
+    res.json({ success: true, data });
   } catch (err) {
     res.status(500).json({ error: 'Failed to delete admin.' });
   }
@@ -1295,7 +1295,7 @@ app.post('/api/admin/verify-otp', applyRateLimit, async (req, res) => {
       maxAge: 2 * 60 * 60 * 1000 // 2 hours
     });
 
-    res.json({ success: true });
+    res.json({ success: true, data });
   } catch (err) {
     res.status(500).json({ error: 'MFA verification failed.' });
   }
@@ -3254,15 +3254,20 @@ app.get('/admin', async (req, res) => {
     try {
       const syncRes = await fetch('/api/external-ical/sync-all?_t=' + Date.now(), { cache: 'no-store' });
       const syncOk = syncRes.ok;
+      const syncJson = syncOk ? await syncRes.json().catch(() => ({})) : {};
+      const syncList = Array.isArray(syncJson.data) ? syncJson.data : [];
       const stays = window.homestaysData && window.homestaysData.length
         ? window.homestaysData
         : await (await fetch('/api/homestays')).json();
       const rows = await Promise.all((stays || []).map(async (s) => {
-        let feeds = [];
-        try {
-          const fr = await fetch('/api/external-ical/' + encodeURIComponent(s.id) + '?_t=' + Date.now(), { cache: 'no-store' });
-          if (fr.ok) feeds = (await fr.json()).feeds || [];
-        } catch (_) {}
+        const fromSync = syncList.find(x => x.propertyId === s.id);
+        let feeds = fromSync?.feeds || [];
+        if (!feeds.length) {
+          try {
+            const fr = await fetch('/api/external-ical/' + encodeURIComponent(s.id) + '?_t=' + Date.now(), { cache: 'no-store' });
+            if (fr.ok) feeds = (await fr.json()).feeds || [];
+          } catch (_) {}
+        }
         if (!feeds.length) return '';
         const checkedAt = new Date().toLocaleTimeString();
         const items = feeds.map(f => {
