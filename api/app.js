@@ -3312,9 +3312,8 @@ app.get('/admin', async (req, res) => {
             if (fr.ok) feeds = (await fr.json()).feeds || [];
           } catch (_) {}
         }
-        if (!feeds.length) return '';
         const checkedAt = new Date().toLocaleTimeString();
-        const items = feeds.map(f => {
+        const items = feeds.length ? feeds.map(f => {
           const ts = f.lastSync ? new Date(f.lastSync).toLocaleTimeString() : 'Never';
           const ok = f.status === 'Success';
           const httpTag = f.httpStatus ? 'HTTP ' + f.httpStatus : 'HTTP ' + syncRes.status;
@@ -3322,7 +3321,7 @@ app.get('/admin', async (req, res) => {
             '<span class="font-medium text-zinc-200">' + esc(f.name) + '</span>' +
             '<span>Last Check: ' + checkedAt + ' · Last Sync: ' + ts + ' · <span class="text-zinc-400">' + httpTag + '</span> · <b style="color:' + (ok ? '#4ade80' : '#f87171') + '">' + esc(f.status || 'Pending') + '</b></span>' +
           '</div>';
-        }).join('');
+        }).join('') : '<div class="text-xs text-zinc-500 bg-zinc-900/40 border border-zinc-800/60 rounded-lg px-3 py-2">No external iCal feeds configured.</div>';
         return '<div class="space-y-1.5">' +
           '<div class="text-xs font-bold uppercase tracking-wider text-amber-400 pt-2">' + esc(s.name) + '</div>' +
           items +
