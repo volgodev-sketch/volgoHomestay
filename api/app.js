@@ -3264,13 +3264,14 @@ app.get('/admin', async (req, res) => {
           if (fr.ok) feeds = (await fr.json()).feeds || [];
         } catch (_) {}
         if (!feeds.length) return '';
+        const checkedAt = new Date().toLocaleTimeString();
         const items = feeds.map(f => {
           const ts = f.lastSync ? new Date(f.lastSync).toLocaleTimeString() : 'Never';
           const ok = f.status === 'Success';
           const httpTag = f.httpStatus ? 'HTTP ' + f.httpStatus : 'HTTP ' + syncRes.status;
           return '<div class="flex items-center justify-between bg-zinc-900/60 border border-zinc-800 rounded-lg px-3 py-2">' +
             '<span class="font-medium text-zinc-200">' + esc(f.name) + '</span>' +
-            '<span>Last Sync: ' + ts + ' · <span class="text-zinc-400">' + httpTag + '</span> · <b style="color:' + (ok ? '#4ade80' : '#f87171') + '">' + esc(f.status || 'Pending') + '</b></span>' +
+            '<span>Last Check: ' + checkedAt + ' · Last Sync: ' + ts + ' · <span class="text-zinc-400">' + httpTag + '</span> · <b style="color:' + (ok ? '#4ade80' : '#f87171') + '">' + esc(f.status || 'Pending') + '</b></span>' +
           '</div>';
         }).join('');
         return '<div class="space-y-1.5">' +
