@@ -3156,7 +3156,16 @@ app.get('/admin', async (req, res) => {
         displayGroups.push({ ...p, originalIndex: index });
       }
     });
-    if (statPeriods) statPeriods.textContent = displayGroups.length;
+    const uniqueDays = new Set();
+    periods.forEach(p => {
+      const d = new Date(p.from);
+      const end = new Date(p.to);
+      while (d < end) {
+        uniqueDays.add(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'));
+        d.setDate(d.getDate() + 1);
+      }
+    });
+    if (statPeriods) statPeriods.textContent = uniqueDays.size;
 
     list.innerHTML = displayGroups.map(p => {
       const isFinished = new Date(p.to).getTime() < Date.now();
