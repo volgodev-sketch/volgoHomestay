@@ -1856,27 +1856,29 @@ app.get('/api/cron/sync', async (req, res) => {
     }
     
     let changed = false;
+    const tasks = [];
     for (const rec of data) {
-      if (rec.feeds) {
-        for (const feed of rec.feeds) {
-          if (feed.enabled) {
-            try {
-              const response = await fetch(feed.url);
-              if (!response.ok) throw new Error('Bad status');
-              const warning = await syncIcalTextToProperty(await response.text(), rec.propertyId, feed.id, feed.name, feed.unit);
-              feed.status = 'Success';
-              feed.warning = warning || null;
-              feed.lastSync = new Date().toISOString();
-            } catch(e) {
-              console.error(`Sync failed for feed ${feed.name}:`, e.message);
-              feed.status = 'Failed';
-              feed.lastSync = new Date().toISOString();
-            }
-            changed = true;
+      if (!rec.feeds) continue;
+      for (const feed of rec.feeds) {
+        if (!feed.enabled) continue;
+        tasks.push((async () => {
+          try {
+            const response = await fetch(feed.url, { signal: AbortSignal.timeout(5000) });
+            if (!response.ok) throw new Error('Bad status');
+            const warning = await syncIcalTextToProperty(await response.text(), rec.propertyId, feed.id, feed.name, feed.unit);
+            feed.status = 'Success';
+            feed.warning = warning || null;
+            feed.lastSync = new Date().toISOString();
+          } catch (e) {
+            console.error(`Sync failed for feed ${feed.name}:`, e.message);
+            feed.status = 'Failed';
+            feed.lastSync = new Date().toISOString();
           }
-        }
+          changed = true;
+        })());
       }
     }
+    await Promise.allSettled(tasks);
     if (changed) {
       await setBlob('EXTERNAL_ICAL_FILE', data);
     }
