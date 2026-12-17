@@ -1671,7 +1671,7 @@ app.delete('/api/decline-request/:id', authMiddleware, async (req, res) => {
 // ─────────────────────────────────────────────────────────────────────────────
 //  API: External Calendar Sync
 // ─────────────────────────────────────────────────────────────────────────────
-async function syncIcalTextToProperty(text, propertyId, feedId, feedName) {
+async function syncIcalTextToProperty(text, propertyId, feedId, feedName, feedUnit) {
   const events = text.match(/BEGIN:VEVENT[\s\S]*?END:VEVENT/g) || [];
   
   const data = (await getBlob('BOOKINGS_FILE'));
@@ -1698,7 +1698,7 @@ async function syncIcalTextToProperty(text, propertyId, feedId, feedName) {
       } else {
         // Don't import our own generated iCals back (infinite loop safety)
         if (!ev.includes('@volgo.in') && !ev.includes('@volgohomestay')) {
-          record.blockedPeriods.push({ from, to, note: `[Auto] ${feedName}`, external: true, source: feedId });
+          record.blockedPeriods.push({ from, to, note: `[Auto] ${feedName}`, external: true, source: feedId, ...(feedUnit && feedUnit !== 'whole' ? { units: [feedUnit] } : {}) });
         }
       }
     }
@@ -1721,7 +1721,7 @@ app.get('/api/external-ical/sync-all', async (req, res) => {
         const resp = await fetch(feed.url, { headers: { 'User-Agent': 'VolGO-Stays-iCal-Sync/1.0' } });
         if (resp.ok) {
           const text = await resp.text();
-          await syncIcalTextToProperty(text, feed.propertyId, feed.id, feed.name || 'External iCal');
+          await syncIcalTextToProperty(text, feed.propertyId, feed.id, feed.name || 'External iCal', feed.unit);
           synced++;
         }
       } catch (e) {
@@ -1766,7 +1766,7 @@ app.post('/api/external-ical/:propertyId/add', async (req, res) => {
   try {
     const response = await fetch(url);
     if (!response.ok) throw new Error('Bad status');
-    await syncIcalTextToProperty(await response.text(), req.params.propertyId, feedId, name);
+    await syncIcalTextToProperty(await response.text(), req.params.propertyId, feedId, name, req.body.unit);
     newFeed.status = 'Success';
     newFeed.lastSync = new Date().toISOString();
   } catch(e) {
@@ -1830,7 +1830,7 @@ app.post('/api/external-ical/:propertyId/sync/:feedId', async (req, res) => {
   try {
     const response = await fetch(feed.url);
     if (!response.ok) throw new Error('Bad status');
-    await syncIcalTextToProperty(await response.text(), req.params.propertyId, feed.id, feed.name);
+    await syncIcalTextToProperty(await response.text(), req.params.propertyId, feed.id, feed.name, feed.unit);
     feed.status = 'Success';
     feed.lastSync = new Date().toISOString();
   } catch(e) {
@@ -1863,7 +1863,7 @@ app.get('/api/cron/sync', async (req, res) => {
             try {
               const response = await fetch(feed.url);
               if (!response.ok) throw new Error('Bad status');
-              const warning = await syncIcalTextToProperty(await response.text(), rec.propertyId, feed.id, feed.name);
+              const warning = await syncIcalTextToProperty(await response.text(), rec.propertyId, feed.id, feed.name, feed.unit);
               feed.status = 'Success';
               feed.warning = warning || null;
               feed.lastSync = new Date().toISOString();
