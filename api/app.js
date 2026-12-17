@@ -661,6 +661,27 @@ function authMiddleware(req, res, next) {
   }
 }
 
+function hasAdminPerm(perms, perm) {
+  if (!perm) return true;
+  if (perm === 'stays' || perm === 'details') return perms.includes('stays') || perms.includes('details');
+  return perms.includes(perm);
+}
+
+function checkAdminAccess(req, res, perm, propertyId) {
+  if (req.adminRole === 'superadmin') return true;
+  const perms = Array.isArray(req.adminPermissions) ? req.adminPermissions : [];
+  if (perm && !hasAdminPerm(perms, perm)) {
+    res.status(403).json({ error: 'Forbidden: missing permission ' + perm });
+    return false;
+  }
+  const stays = Array.isArray(req.adminStays) ? req.adminStays : [];
+  if (propertyId && stays.length > 0 && !stays.includes('*') && !stays.includes(propertyId)) {
+    res.status(403).json({ error: 'Forbidden: stay not assigned' });
+    return false;
+  }
+  return true;
+}
+
 
 // #9: Public rate limiter applied to all routes before auth
 const publicRateLimit = {};
@@ -915,7 +936,7 @@ app.get('/api/admin/push/vapid-public-key', (req, res) => {
 });
 
 // Register Mobile Expo Push Token or Web Push Subscription
-app.post('/api/admin/push/register', async (req, res) => {
+app.post('/api/admin/push/register', authMiddleware, async (req, res) => {
   try {
     const { type, token, subscription, deviceName, platform } = req.body || {};
     if (!type || (!token && !subscription)) {
@@ -964,7 +985,7 @@ app.post('/api/admin/push/register', async (req, res) => {
 });
 
 // Test trigger for push notification (rings both mobile app and browser)
-app.post('/api/admin/push/test', async (req, res) => {
+app.post('/api/admin/push/test', authMiddleware, async (req, res) => {
   try {
     await sendBookingPushNotifications({
       id: 'TEST-' + Date.now(),
@@ -1347,12 +1368,7 @@ function regenerateIcal() {
 }
 
 const UNIT_ALIASES = { '3bhk-a': 'ground-floor-3bhk', '2bhk-a': 'first-floor-2bhk-a', '2bhk-b': 'first-floor-2bhk-b' };
-app.get('/api/calendar/:propertyId/:unit.ics', (req, res, next) => {
-  req.query.unit = UNIT_ALIASES[req.params.unit] || req.params.unit;
-  req.url = `/api/calendar/${encodeURIComponent(req.params.propertyId)}.ics`;
-  next();
-});
-app.get('/api/calendar/:propertyId.ics', async (req, res) => {
+async function handleCalendarIcs(req, res, forcedUnit) {
   const propertyId = req.params.propertyId;
   const rawProperties = (await getBlob('HOMESTAYS_FILE')) || [];
   const properties = Array.isArray(rawProperties)
@@ -1365,13 +1381,13 @@ app.get('/api/calendar/:propertyId.ics', async (req, res) => {
   
   if (!prop) return res.status(404).send('Property not found');
   
-  let allBlocked = [];
-  if (true) {
-    allBlocked = (await getBlob('BOOKINGS_FILE'));
-  }
-  
+  const allBlocked = (await getBlob('BOOKINGS_FILE'));
   const record = allBlocked.find(b => b.propertyId === propertyId);
-  const periods = record ? record.blockedPeriods : [];
+  const rawPeriods = record ? record.blockedPeriods : [];
+  const unit = forcedUnit || (typeof req.query.unit === 'string' ? req.query.unit : '');
+  const periods = unit
+    ? rawPeriods.filter(p => !Array.isArray(p.units) || p.units.includes('whole') || p.units.includes(unit))
+    : rawPeriods;
   const now = icalNow();
 
   const lines = [
@@ -1396,9 +1412,14 @@ app.get('/api/calendar/:propertyId.ics', async (req, res) => {
   const icsContent = lines.map(foldLine).join('\r\n') + '\r\n';
   
   res.setHeader('Content-Type', 'text/calendar');
-  res.setHeader('Content-Disposition', `attachment; filename="${propertyId}.ics"`);
+  res.setHeader('Content-Disposition', `attachment; filename="${propertyId}${unit ? '-' + unit : ''}.ics"`);
   res.send(icsContent);
+}
+app.get('/api/calendar/:propertyId/:unit.ics', (req, res) => {
+  const unit = UNIT_ALIASES[req.params.unit] || req.params.unit;
+  return handleCalendarIcs(req, res, unit);
 });
+app.get('/api/calendar/:propertyId.ics', (req, res) => handleCalendarIcs(req, res, ''));
 
 // ─────────────────────────────────────────────────────────────────────────────
 //  API: get blocked periods
@@ -1615,6 +1636,20 @@ app.post('/api/approve-request/:id', authMiddleware, async (req, res) => {
   
   if (!reqObj) return res.status(404).json({error: 'Request not found'});
   
+  if (typeof syncAllExternalIcals === 'function') {
+    await syncAllExternalIcals().catch(() => {});
+  }
+  if (!req.body?.force) {
+    const icals = (await getBlob('EXTERNAL_ICAL_FILE')) || [];
+    const rec = icals.find(d => d.propertyId === reqObj.homestayId);
+    const failed = (rec?.feeds || []).filter(f => f.enabled && f.status === 'Failed');
+    if (failed.length) {
+      return res.status(409).json({
+        error: 'ICAL_SYNC_WARNING',
+        msg: `Warning: External iCal sync failed for ${failed.map(f => f.name).join(', ')}. Approve anyway?`
+      });
+    }
+  }
   // Add to direct-bookings.json
   const data = (await getBlob('BOOKINGS_FILE'));
   let record = data.find(b => b.propertyId === reqObj.homestayId);
@@ -3050,11 +3085,20 @@ app.get('/admin', async (req, res) => {
     
     const orig = btn.textContent;
     btn.textContent = '...'; btn.disabled = true;
-    const res = await fetch('/api/approve-request/' + id, { method: 'POST' });
+    const res = await fetch('/api/approve-request/' + id, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ force: !!window._forceApproveReq })
+    });
+    window._forceApproveReq = false;
     if (res.ok) { showToast('Approved!'); loadPendingRequests(); loadPeriods(); }
     else { 
       const err = await res.json();
       btn.textContent = orig; btn.disabled = false; 
+      if (err.error === 'ICAL_SYNC_WARNING' && confirm(err.msg)) {
+        window._forceApproveReq = true;
+        return approveRequest(id, btn);
+      }
       alert(err.error || 'Error'); 
     }
   }
@@ -3844,8 +3888,13 @@ app.get('/admin', async (req, res) => {
           '</div>' +
           '<div class="flex flex-wrap gap-4 text-sm text-zinc-200 pt-1 border-t border-zinc-800">' +
             '<span class="text-xs font-semibold text-zinc-400 uppercase tracking-wider w-full">Assigned Stays:</span>' +
-            '<label class="flex items-center gap-2"><input type="checkbox" class="new-adm-stay" value="volgo-homestay-first" checked /> VolGO White Town Stay</label>' +
-            '<label class="flex items-center gap-2"><input type="checkbox" class="new-adm-stay" value="volgo-homestay-eden" checked /> Princess Villa (Eden 3BHK)</label>' +
+            ((window.homestaysData || []).length ? window.homestaysData : [
+              { id: 'volgo-homestay-first', name: 'VolGO White Town Stay' },
+              { id: 'volgo-villa-eden-beach', name: 'Princess Villa Homestay' },
+              { id: 'volgo-le-milan', name: 'Le Milan' }
+            ]).map(function(s) {
+              return '<label class="flex items-center gap-2"><input type="checkbox" class="new-adm-stay" value="' + esc(s.id) + '" checked /> ' + esc(s.name) + '</label>';
+            }).join('') +
           '</div>' +
           '<button type="button" onclick="window.createSubAdmin()" class="px-4 py-2 rounded-lg bg-amber-400 text-zinc-950 font-bold text-sm hover:bg-amber-300">Create Admin</button>' +
         '</div>' +

@@ -1955,10 +1955,33 @@ document.addEventListener('DOMContentLoaded', () => {
           if (typeof window.updatePriceDisplay === 'function') window.updatePriceDisplay();
         }
       }
+      if (currentHomestay?.id) {
+        const pr = await fetch('/api/periods/' + encodeURIComponent(currentHomestay.id) + '?_t=' + Date.now(), { cache: 'no-store' });
+        if (pr.ok) {
+          const freshPeriods = await pr.json();
+          if (Array.isArray(freshPeriods) && JSON.stringify(freshPeriods) !== JSON.stringify(currentPeriods)) {
+            currentPeriods = freshPeriods;
+            const prevIn = calendarInstance?.checkIn ? new Date(calendarInstance.checkIn) : null;
+            const prevOut = calendarInstance?.checkOut ? new Date(calendarInstance.checkOut) : null;
+            const sel = Rules.normalizeSelection(currentHomestay, bookingSelection);
+            if (typeof setupCalendar === 'function') setupCalendar(currentHomestay, sel);
+            if (prevIn && prevOut && calendarInstance) {
+              const problem = Rules.validateBooking(currentHomestay, currentPeriods, sel, toDateStr(prevIn), toDateStr(prevOut));
+              if (!problem) {
+                calendarInstance.checkIn = prevIn;
+                calendarInstance.checkOut = prevOut;
+                calendarInstance.render?.();
+                handleDateSelection({ checkIn: prevIn, checkOut: prevOut }, { quiet: true });
+              }
+            }
+          }
+        }
+      }
     } catch (_) {}
   }
-  setInterval(syncLiveUpdates, 15000);
+  setInterval(syncLiveUpdates, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) syncLiveUpdates(); });
+  window.addEventListener('focus', () => syncLiveUpdates());
 
   function applySiteSettings() {
     const phone = siteSettings.contact?.phone;
@@ -2842,7 +2865,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (bookingNextBtn) {
-    bookingNextBtn.addEventListener('click', () => {
+    bookingNextBtn.addEventListener('click', async () => {
       const citySelect = document.getElementById('locationCitySelect');
       const city = citySelect ? citySelect.value : 'Pondicherry';
       if (city !== 'Pondicherry') {
@@ -2853,6 +2876,15 @@ document.addEventListener('DOMContentLoaded', () => {
         alert('Please select your Check-In and Check-Out dates first.');
         document.getElementById('checkInDate')?.click();
         return;
+      }
+      if (currentHomestay?.id) {
+        try {
+          const pr = await fetch('/api/periods/' + encodeURIComponent(currentHomestay.id) + '?_t=' + Date.now(), { cache: 'no-store' });
+          if (pr.ok) {
+            currentPeriods = await pr.json();
+            if (typeof setupCalendar === 'function') setupCalendar(currentHomestay, Rules.normalizeSelection(currentHomestay, bookingSelection));
+          }
+        } catch (_) {}
       }
       const sel = Rules.normalizeSelection(currentHomestay, bookingSelection);
       const checkInDate = toDateStr(calendarInstance.checkIn);

@@ -19,6 +19,9 @@ data/pending-requests.json
 data/booking-history.json
 data/direct-bookings.json
 data/external-icals.json
+data/vapid-keys.json
+data/push-subscriptions.json
+data/site-settings.json
 
 # OS files
 .DS_Store
