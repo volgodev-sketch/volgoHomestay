@@ -245,9 +245,15 @@ async function getBlob(fileKey) {
   if (useSupabaseProd()) {
     try {
       let data = await supabaseGetJson(BLOB_FILES[fileKey]);
-      if (data === null) {
-        data = readLocalJson(fileKey, OBJECT_FILES.has(fileKey) ? {} : []);
-        await supabaseSetJson(BLOB_FILES[fileKey], data);
+      if (data === null || (fileKey === 'EXTERNAL_ICAL_FILE' && Array.isArray(data) && data.length === 0)) {
+        const neonBackup = (fileKey === 'EXTERNAL_ICAL_FILE' && neonSql) ? await neonGetJson('external-icals.json').catch(() => null) : null;
+        if (Array.isArray(neonBackup) && neonBackup.length > 0) {
+          data = neonBackup;
+          await supabaseSetJson(BLOB_FILES[fileKey], data);
+        } else if (data === null) {
+          data = readLocalJson(fileKey, OBJECT_FILES.has(fileKey) ? {} : []);
+          await supabaseSetJson(BLOB_FILES[fileKey], data);
+        }
       }
       if (fileKey === 'HOMESTAYS_FILE') {
         const settings = (await supabaseGetJson(BLOB_FILES.SETTINGS_FILE)) || {};
@@ -356,6 +362,13 @@ async function setBlob(fileKey, data) {
   // Always update in-memory cache immediately for 0ms reads
   memoryCache.set(fileKey, data);
 
+  if (neonSql && fileKey === 'EXTERNAL_ICAL_FILE' && Array.isArray(data) && data.length > 0) {
+    try {
+      await neonSetJson('external-icals.json', data);
+    } catch (err) {
+      console.error('Neon external-icals.json save failed:', err.message);
+    }
+  }
   if (neonSql && fileKey === 'HOMESTAYS_FILE' && Array.isArray(data)) {
     try {
       const customMap = {};
