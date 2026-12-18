@@ -455,12 +455,13 @@
         for (let i = 0; i < firstDay; i++) calGrid.appendChild(h('div'));
         const daysInMonth = new Date(y, m + 1, 0).getDate();
         const rid = roomSel.value;
+        const rName = roomSel.options[roomSel.selectedIndex]?.textContent || '';
         const map = roomCustomDraft[rid] || {};
         for (let d = 1; d <= daysInMonth; d++) {
           const dt = `${y}-${pad(m + 1)}-${pad(d)}`;
           const isPast = dt < todayStr;
           const isSel = selectedDates.has(dt);
-          const isBooked = allPeriods.some(p => (p.unit === rid || (!p.unit && rid === 'whole')) && dt >= p.from && dt < p.to);
+          const isBooked = allPeriods.some(p => (p.unit === rid || (rName && p.unit === rName) || (!p.unit && rid === 'whole')) && dt >= p.from && dt < p.to);
           const customP = map[dt];
           const cell = h('button', {
             type: 'button',
