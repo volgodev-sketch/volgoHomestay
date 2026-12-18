@@ -3140,7 +3140,8 @@ app.get('/admin', async (req, res) => {
     const periods = await res.json();
     const list = document.getElementById('periodsList');
     const statPeriods = document.getElementById('statPeriodsCount');
-    if (statPeriods) statPeriods.textContent = periods.length;
+    const todayIso = new Date().toISOString().slice(0, 10);
+    if (statPeriods) statPeriods.textContent = periods.filter(p => !p.end || p.end >= todayIso).length;
 
     if (!periods.length) {
       list.innerHTML = '<div class="empty-state">No dates blocked yet.</div>';
