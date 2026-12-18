@@ -374,29 +374,34 @@ async function setBlob(fileKey, data) {
       const customMap = {};
       data.forEach(s => { if (s?.id && s?.pricing?.roomCustomDates) customMap[s.id] = s.pricing.roomCustomDates; });
       await neonSetJson('custom-pricing.json', customMap);
+      await neonSetJson('homestays.json', data);
     } catch (err) {
       console.error('Neon custom-pricing.json save failed:', err.message);
     }
   }
 
-  // Always update local files so development server and builds stay synchronized
-  try {
-    if (LOCAL_FILES[fileKey]) {
-      const dir = path.dirname(LOCAL_FILES[fileKey]);
-      if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-      fs.writeFileSync(LOCAL_FILES[fileKey], JSON.stringify(data, null, 2));
+  // Always update local files so development server and builds stay synchronized (skip on read-only serverless FS)
+  if (!process.env.VERCEL && !process.env.AWS_LAMBDA_FUNCTION_NAME) {
+    try {
+      if (LOCAL_FILES[fileKey]) {
+        const dir = path.dirname(LOCAL_FILES[fileKey]);
+        if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(LOCAL_FILES[fileKey], JSON.stringify(data, null, 2));
 
-      if (fileKey === 'HOMESTAYS_FILE') {
-        const publicPath = path.join(process.cwd(), 'public', 'data', 'homestays.json');
-        const distPath = path.join(process.cwd(), 'dist', 'data', 'homestays.json');
-        try {
-          if (fs.existsSync(path.dirname(publicPath))) fs.writeFileSync(publicPath, JSON.stringify(data, null, 2));
-          if (fs.existsSync(path.dirname(distPath))) fs.writeFileSync(distPath, JSON.stringify(data, null, 2));
-        } catch (_) {}
+        if (fileKey === 'HOMESTAYS_FILE') {
+          const publicPath = path.join(process.cwd(), 'public', 'data', 'homestays.json');
+          const distPath = path.join(process.cwd(), 'dist', 'data', 'homestays.json');
+          try {
+            if (fs.existsSync(path.dirname(publicPath))) fs.writeFileSync(publicPath, JSON.stringify(data, null, 2));
+            if (fs.existsSync(path.dirname(distPath))) fs.writeFileSync(distPath, JSON.stringify(data, null, 2));
+          } catch (_) {}
+        }
+      }
+    } catch (err) {
+      if (err.code !== 'EROFS') {
+        console.error("Local file sync failed:", err.message);
       }
     }
-  } catch (err) {
-    console.error("Local file sync failed:", err.message);
   }
 
   if (useSupabaseProd()) {
@@ -3358,7 +3363,9 @@ app.get('/admin', async (req, res) => {
     }
   }
   runAutoIcalSyncReport();
-  setInterval(runAutoIcalSyncReport, 60000);
+  setInterval(() => {
+    if (!document.hidden) runAutoIcalSyncReport();
+  }, 15 * 60 * 1000);
 
   async function loadExternalIcal() {
     const pid = getPropertyId();
