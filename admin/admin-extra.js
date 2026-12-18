@@ -197,9 +197,12 @@
             field('Photo group', nameInput),
             h('button', { type: 'button', class: 'btn-delete', onclick: () => fileInput.click() }, '⤒ Upload photos'),
             h('button', { type: 'button', class: 'btn-delete', onclick: () => {
-              const url = prompt('Paste a photo link (https://…)');
-              if (url) { cat.images.push(url.trim()); renderPhotos(); }
-            } }, '🔗 Add link'),
+              const input = prompt('Paste one or more photo links (separated by spaces, commas, or new lines)');
+              if (input) {
+                const urls = input.split(/[\s,]+/).map(u => u.trim()).filter(Boolean);
+                if (urls.length) { cat.images.push(...urls); renderPhotos(); }
+              }
+            } }, '🔗 Add links'),
             h('button', { type: 'button', class: 'btn-delete', onclick: () => {
               if (!cat.images.length || confirm(`Remove the "${cat.category}" group and its ${cat.images.length} photos?`)) { draft.imageCategories.splice(ci, 1); renderPhotos(); }
             } }, 'Remove group')),
