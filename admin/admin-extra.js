@@ -461,7 +461,13 @@
           const dt = `${y}-${pad(m + 1)}-${pad(d)}`;
           const isPast = dt < todayStr;
           const isSel = selectedDates.has(dt);
-          const isBooked = allPeriods.some(p => (p.unit === rid || (rName && p.unit === rName) || (!p.unit && rid === 'whole')) && dt >= p.from && dt < p.to);
+          const isBooked = allPeriods.some(p => {
+            if (dt < p.from || dt >= p.to) return false;
+            const u = p.units !== undefined ? p.units : p.unit;
+            if (!u || u === 'whole') return true;
+            if (Array.isArray(u)) return u.includes(rid) || (rName && u.includes(rName));
+            return u === rid || (rName && u === rName);
+          });
           const customP = map[dt];
           const cell = h('button', {
             type: 'button',
