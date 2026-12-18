@@ -434,7 +434,7 @@
         ...(roomsMode ? (stay.rooms || []).map(r => h('option', { value: r.id }, r.name)) : [])
       );
       const selectedDates = new Set();
-      const bookedSet = new Set();
+      let allPeriods = [];
       let viewDate = new Date();
       viewDate.setDate(1);
       const monthLabel = h('span', { style: 'font-weight:700;font-size:13px;color:#f4f4f5;min-width:130px;text-align:center;' });
@@ -460,7 +460,7 @@
           const dt = `${y}-${pad(m + 1)}-${pad(d)}`;
           const isPast = dt < todayStr;
           const isSel = selectedDates.has(dt);
-          const isBooked = bookedSet.has(dt);
+          const isBooked = allPeriods.some(p => (!p.unit || p.unit === rid || rid === 'whole') && dt >= p.from && dt < p.to);
           const customP = map[dt];
           const cell = h('button', {
             type: 'button',
@@ -518,15 +518,7 @@
       fetch('/api/periods/' + encodeURIComponent(stay.id) + '?_t=' + Date.now())
         .then(r => r.ok ? r.json() : [])
         .then(list => {
-          (Array.isArray(list) ? list : (list.periods || [])).forEach(p => {
-            if (!p || !p.from || !p.to) return;
-            const cur = new Date(p.from + 'T12:00:00');
-            const end = new Date(p.to + 'T12:00:00');
-            while (cur < end) {
-              bookedSet.add(`${cur.getFullYear()}-${pad(cur.getMonth() + 1)}-${pad(cur.getDate())}`);
-              cur.setDate(cur.getDate() + 1);
-            }
-          });
+          allPeriods = (Array.isArray(list) ? list : (list.periods || [])).filter(p => p && p.from && p.to);
           renderRoomCal();
         }).catch(() => {});
       window.__getRoomCustomDates = () => roomCustomDraft;
