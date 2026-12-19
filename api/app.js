@@ -1643,7 +1643,7 @@ app.get('/api/pending-requests', async (req, res) => {
   
   // Filter pending requests by assigned stays for sub-admins
   try {
-    const token = req.cookies?.admin_session;
+    const token = req.cookies?.volgo_session;
     if (token) {
       const decoded = jwt.verify(token, JWT_SECRET);
       if (decoded.role !== 'superadmin' && Array.isArray(decoded.stays) && !decoded.stays.includes('*')) {
