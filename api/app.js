@@ -843,7 +843,15 @@ app.put('/api/admin/admins/:id', authMiddleware, async (req, res) => {
     }
     settings.admins = admins;
     await setBlob('SETTINGS_FILE', settings);
-    res.json({ success: true, data });
+    res.json({
+      success: true,
+      admin: {
+        id: admins[idx].id,
+        username: admins[idx].username,
+        permissions: admins[idx].permissions,
+        stays: admins[idx].stays
+      }
+    });
   } catch (err) {
     res.status(500).json({ error: 'Failed to update admin.' });
   }
