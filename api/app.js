@@ -3771,19 +3771,22 @@ app.get('/admin', async (req, res) => {
         });
       }
 
-      if (typeof window.onAdminPropertyChange === 'function') {
-        window.onAdminPropertyChange();
-      }
+      try {
+        if (typeof window.onAdminPropertyChange === 'function') {
+          window.onAdminPropertyChange();
+        }
+      } catch (_) {}
       // Hide nav buttons not allowed for this admin
       document.querySelectorAll('[onclick*="switchAdminTab("]').forEach((btn) => {
         const m = (btn.getAttribute('onclick') || '').match(/switchAdminTab\('([^']+)'\)/);
         if (!m) return;
         const tab = m[1];
-        if (!isSuper && (tab === 'ical' || tab === 'settings')) {
+        if (!isSuper && (tab === 'ical' || tab === 'sync' || tab === 'settings')) {
           btn.style.display = 'none';
           return;
         }
-        if (tab !== 'admins' && !perms.includes(tab)) {
+        const permKey = tab === 'stays' ? 'details' : tab;
+        if (!isSuper && tab !== 'admins' && !perms.includes(tab) && !perms.includes(permKey)) {
           btn.style.display = 'none';
         }
       });
