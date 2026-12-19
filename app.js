@@ -2060,8 +2060,10 @@ document.addEventListener('DOMContentLoaded', () => {
     tab.addEventListener('click', () => {
       const targetTab = tab.dataset.tab;
       if (['booking', 'overview', 'gallery', 'contact'].includes(targetTab)) {
-        const nextUrl = `/${targetTab}${window.location.search}`;
-        if (window.location.pathname + window.location.search !== nextUrl) {
+        const areaMap = { 'volgo-homestay-first': 'heritage-town', 'volgo-villa-eden-beach': 'ariyankuppam', 'volgo-le-milan': 'french-quarter' };
+        const areaSlug = currentHomestay ? (areaMap[currentHomestay.id] || '') : '';
+        const nextUrl = areaSlug ? `/${targetTab}/${areaSlug}` : `/${targetTab}`;
+        if (window.location.pathname !== nextUrl) {
           window.history.replaceState(null, '', nextUrl);
         }
       }
@@ -2276,6 +2278,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Load selected homestay details
   function loadHomestay(homestay, opts = {}) {
+    if (!homestay) return;
+    const areaMap = { 'volgo-homestay-first': 'heritage-town', 'volgo-villa-eden-beach': 'ariyankuppam', 'volgo-le-milan': 'french-quarter' };
+    const areaSlug = areaMap[homestay.id] || '';
+    const activeTabEl = document.querySelector('.nav-tab.active');
+    const activeTab = activeTabEl ? activeTabEl.dataset.tab : 'overview';
+    if (areaSlug && ['booking', 'overview', 'gallery', 'contact'].includes(activeTab)) {
+      const nextUrl = `/${activeTab}/${areaSlug}`;
+      if (window.location.pathname !== nextUrl) {
+        window.history.replaceState(null, '', nextUrl);
+      }
+    }
     const switching = !currentHomestay || currentHomestay.id !== homestay.id;
     currentHomestay = homestay;
     if (switching) bookingSelection = { type: 'whole' };
