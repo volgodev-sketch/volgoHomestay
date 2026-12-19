@@ -3763,11 +3763,24 @@ app.get('/admin', async (req, res) => {
       const perms = Array.isArray(me.permissions) ? me.permissions : ['requests'];
       const isSuper = me.role === 'superadmin';
 
-      // Always hide iCal Sync and Website Settings for sub-admins
+      // Always enforce exact sidebar tab visibility for sub-admins by element ID
       if (!isSuper) {
-        ['nav-sync', 'nav-ical', 'nav-settings'].forEach((id) => {
+        const tabMap = {
+          'nav-overview': 'overview',
+          'nav-requests': 'requests',
+          'nav-stays': 'details',
+          'nav-pricing': 'pricing',
+          'nav-blocks': 'blocks',
+          'nav-sync': 'sync',
+          'nav-settings': 'settings',
+          'nav-audit': 'audit'
+        };
+        Object.keys(tabMap).forEach((id) => {
           const el = document.getElementById(id);
-          if (el) el.style.display = 'none';
+          if (!el) return;
+          const key = tabMap[id];
+          const allowed = key !== 'sync' && key !== 'settings' && (perms.includes(key) || (key === 'details' && perms.includes('stays')));
+          el.style.setProperty('display', allowed ? '' : 'none', 'important');
         });
       }
 
