@@ -3793,6 +3793,18 @@ app.get('/admin', async (req, res) => {
           const allowed = key !== 'sync' && key !== 'settings' && (perms.includes(key) || (key === 'details' && perms.includes('stays')));
           el.style.setProperty('display', allowed ? '' : 'none', 'important');
         });
+        if (Array.isArray(me.stays) && !me.stays.includes('*')) {
+          const sel = document.getElementById('propertySelect');
+          if (sel) {
+            Array.from(sel.options).forEach((opt) => {
+              if (!me.stays.includes(opt.value)) opt.remove();
+            });
+            if (sel.options.length > 0 && !me.stays.includes(sel.value)) {
+              sel.value = sel.options[0].value;
+            }
+            if (typeof loadPeriods === 'function') loadPeriods();
+          }
+        }
       }
 
       try {
