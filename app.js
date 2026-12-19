@@ -2059,6 +2059,12 @@ document.addEventListener('DOMContentLoaded', () => {
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
       const targetTab = tab.dataset.tab;
+      if (['booking', 'overview', 'gallery', 'contact'].includes(targetTab)) {
+        const nextUrl = `/${targetTab}${window.location.search}`;
+        if (window.location.pathname + window.location.search !== nextUrl) {
+          window.history.replaceState(null, '', nextUrl);
+        }
+      }
       
       // Update buttons
       tabs.forEach(t => t.classList.remove('active'));
