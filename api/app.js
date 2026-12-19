@@ -3775,9 +3775,6 @@ app.get('/admin', async (req, res) => {
           btn.style.display = 'none';
           return;
         }
-        if (!isSuper && (tab === 'details' || tab === 'stay-details')) {
-          return; // Always allow Stay Details for sub-admin
-        }
         if (tab !== 'admins' && !perms.includes(tab)) {
           btn.style.display = 'none';
         }
