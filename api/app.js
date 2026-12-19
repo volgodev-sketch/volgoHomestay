@@ -1641,6 +1641,17 @@ app.get('/api/pending-requests', async (req, res) => {
   if (validPending.length !== pending.length) await setBlob('PENDING_FILE', validPending);
   pending = validPending;
   
+  // Filter pending requests by assigned stays for sub-admins
+  try {
+    const token = req.cookies?.admin_session;
+    if (token) {
+      const decoded = jwt.verify(token, JWT_SECRET);
+      if (decoded.role !== 'superadmin' && Array.isArray(decoded.stays) && !decoded.stays.includes('*')) {
+        pending = pending.filter(r => decoded.stays.includes(r.homestayId || r.propertyId));
+      }
+    }
+  } catch (_) {}
+
   // Check for overlaps among pending requests
   const requestsWithOverlap = pending.map(r => {
     const hasOverlap = pending.some(other => 
