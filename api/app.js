@@ -2561,6 +2561,9 @@ app.get('/admin', async (req, res) => {
         <img src="/assets/logo/volg-logo-main.webp" alt="VOLGO" class="h-7 w-auto object-contain filter invert opacity-90">
         <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-md">Admin</span>
       </div>
+      <button type="button" onclick="submitAdminLogout()" class="lg:hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold text-rose-400 bg-rose-500/10 border border-rose-500/20">
+        🚪 Sign Out
+      </button>
     </div>
 
     <!-- Navigation Tabs -->
