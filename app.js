@@ -1916,13 +1916,18 @@ document.addEventListener('DOMContentLoaded', () => {
       homestays = freshStays;
 
       if (!hydratedFromCache || staysChanged) {
-        // ?stay=<id> opens a particular stay (handy for sharing a link)
-        const wanted = new URLSearchParams(location.search).get('stay');
+        // ?stay=<id> or /<tab>/<area-slug> opens a particular stay and tab
+        const pathParts = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase().split('/');
+        const slugToId = { 'heritage-town': 'volgo-homestay-first', 'ariyankuppam': 'volgo-villa-eden-beach', 'french-quarter': 'volgo-le-milan' };
+        const wanted = new URLSearchParams(location.search).get('stay') || slugToId[pathParts[1]] || null;
         const first = homestays.find(h => h.id === wanted) || homestays[0];
         initStaysMap();
         loadHomestay(first);
         setupAreaSwitcher();
         renderStayChips();
+        if (['booking', 'overview', 'gallery', 'contact'].includes(pathParts[0])) {
+          showTab(pathParts[0]);
+        }
       }
     })
     .catch(err => console.error("Error loading homestay data:", err));
