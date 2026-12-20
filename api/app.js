@@ -1793,33 +1793,76 @@ async function syncIcalTextToProperty(text, propertyId, feedId, feedName, feedUn
 async function syncAllExternalIcals() {
   const records = (await getBlob('EXTERNAL_ICAL_FILE')) || [];
   if (!Array.isArray(records) || !records.length) return { ok: true, synced: 0 };
-  let synced = 0;
-  let dirty = false;
+
+  const tasks = [];
   for (const rec of records) {
     if (!rec || !rec.propertyId || !Array.isArray(rec.feeds)) continue;
     for (const feed of rec.feeds) {
       if (!feed || !feed.enabled || !feed.url) continue;
-      try {
-        const resp = await fetch(feed.url, { headers: { 'User-Agent': 'VolGO-Stays-iCal-Sync/1.0' } });
-        if (resp.ok) {
-          const text = await resp.text();
-          await syncIcalTextToProperty(text, rec.propertyId, feed.id, feed.name || 'External iCal', feed.unit);
-          feed.status = 'Success';
-          synced++;
-        } else {
-          feed.status = 'Failed';
-        }
-      } catch (e) {
-        feed.status = 'Failed';
-        console.error('iCal sync error for', feed.id, e.message);
-      }
-      feed.lastSync = new Date().toISOString();
-      dirty = true;
+      tasks.push({ propertyId: rec.propertyId, feed });
     }
   }
-  if (dirty) {
-    await setBlob('EXTERNAL_ICAL_FILE', records).catch(() => {});
+  if (!tasks.length) return { ok: true, synced: 0 };
+
+  const results = await Promise.allSettled(
+    tasks.map(async ({ propertyId, feed }) => {
+      const resp = await fetch(feed.url, { headers: { 'User-Agent': 'VolGO-Stays-iCal-Sync/1.0' } });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const text = await resp.text();
+      return { propertyId, feed, text };
+    })
+  );
+
+  const bookingsData = (await getBlob('BOOKINGS_FILE')) || [];
+  let synced = 0;
+  let bookingsDirty = false;
+  const nowIso = new Date().toISOString();
+
+  results.forEach((res, idx) => {
+    const { propertyId, feed } = tasks[idx];
+    feed.lastSync = nowIso;
+    if (res.status === 'fulfilled') {
+      const { text } = res.value;
+      const events = text.match(/BEGIN:VEVENT[\s\S]*?END:VEVENT/g) || [];
+      let record = bookingsData.find(b => b.propertyId === propertyId);
+      if (!record) { record = { propertyId, blockedPeriods: [] }; bookingsData.push(record); }
+      record.blockedPeriods = (record.blockedPeriods || []).filter(p => p.source !== feed.id);
+
+      events.forEach(ev => {
+        const startMatch = ev.match(/DTSTART(?:;[^:]+)?:(\d{8})/);
+        const endMatch = ev.match(/DTEND(?:;[^:]+)?:(\d{8})/);
+        if (startMatch && endMatch) {
+          const s = startMatch[1];
+          const e = endMatch[1];
+          const from = `${s.substring(0,4)}-${s.substring(4,6)}-${s.substring(6,8)}`;
+          const to = `${e.substring(0,4)}-${e.substring(4,6)}-${e.substring(6,8)}`;
+          const days = (new Date(to) - new Date(from)) / 86400000;
+          if (days <= 90 && !ev.includes('@volgo.in') && !ev.includes('@volgohomestay')) {
+            record.blockedPeriods.push({
+              from,
+              to,
+              note: `[Auto] ${feed.name || 'External iCal'}`,
+              external: true,
+              source: feed.id,
+              ...(feed.unit && feed.unit !== 'whole' ? { units: [feed.unit] } : {})
+            });
+          }
+        }
+      });
+      record.blockedPeriods.sort((a, b) => a.from.localeCompare(b.from));
+      feed.status = 'Success';
+      bookingsDirty = true;
+      synced++;
+    } else {
+      feed.status = 'Failed';
+      console.error('iCal sync error for', feed.id, res.reason?.message || res.reason);
+    }
+  });
+
+  if (bookingsDirty) {
+    await setBlob('BOOKINGS_FILE', bookingsData);
   }
+  await setBlob('EXTERNAL_ICAL_FILE', records).catch(() => {});
   return { ok: true, synced };
 }
 
