@@ -1782,25 +1782,43 @@ async function syncIcalTextToProperty(text, propertyId, feedId, feedName, feedUn
   return warning;
 }
 
-app.get('/api/external-ical/sync-all', async (req, res) => {
-  try {
-    const feeds = (await getBlob('EXTERNAL_ICAL_FILE')) || [];
-    if (!Array.isArray(feeds) || !feeds.length) return res.json({ ok: true, synced: 0 });
-    let synced = 0;
-    for (const feed of feeds) {
-      if (!feed || !feed.url || !feed.propertyId) continue;
+async function syncAllExternalIcals() {
+  const records = (await getBlob('EXTERNAL_ICAL_FILE')) || [];
+  if (!Array.isArray(records) || !records.length) return { ok: true, synced: 0 };
+  let synced = 0;
+  let dirty = false;
+  for (const rec of records) {
+    if (!rec || !rec.propertyId || !Array.isArray(rec.feeds)) continue;
+    for (const feed of rec.feeds) {
+      if (!feed || !feed.enabled || !feed.url) continue;
       try {
         const resp = await fetch(feed.url, { headers: { 'User-Agent': 'VolGO-Stays-iCal-Sync/1.0' } });
         if (resp.ok) {
           const text = await resp.text();
-          await syncIcalTextToProperty(text, feed.propertyId, feed.id, feed.name || 'External iCal', feed.unit);
+          await syncIcalTextToProperty(text, rec.propertyId, feed.id, feed.name || 'External iCal', feed.unit);
+          feed.status = 'Success';
           synced++;
+        } else {
+          feed.status = 'Failed';
         }
       } catch (e) {
-        console.error('Cron iCal sync error for', feed.id, e.message);
+        feed.status = 'Failed';
+        console.error('iCal sync error for', feed.id, e.message);
       }
+      feed.lastSync = new Date().toISOString();
+      dirty = true;
     }
-    res.json({ ok: true, synced });
+  }
+  if (dirty) {
+    await setBlob('EXTERNAL_ICAL_FILE', records).catch(() => {});
+  }
+  return { ok: true, synced };
+}
+
+app.get('/api/external-ical/sync-all', async (req, res) => {
+  try {
+    const result = await syncAllExternalIcals();
+    res.json(result);
   } catch (err) {
     res.status(500).json({ error: err.message || 'iCal sync-all failed' });
   }
