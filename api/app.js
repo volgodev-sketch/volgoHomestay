@@ -1451,17 +1451,25 @@ app.get('/api/calendar/:propertyId.ics', (req, res) => handleCalendarIcs(req, re
 //  API: get blocked periods
 // ─────────────────────────────────────────────────────────────────────────────
 let lastAutoIcalSyncMs = 0;
-function maybeAutoSyncIcals() {
+let activeAutoIcalSync = null;
+async function maybeAutoSyncIcals() {
   const now = Date.now();
+  if (activeAutoIcalSync) {
+    return activeAutoIcalSync.catch(() => {});
+  }
   if (now - lastAutoIcalSyncMs < 60 * 1000) return;
   lastAutoIcalSyncMs = now;
   if (typeof syncAllExternalIcals === 'function') {
-    Promise.resolve().then(() => syncAllExternalIcals()).catch(err => console.error('[Auto iCal Sync] Error:', err.message));
+    activeAutoIcalSync = Promise.race([
+      syncAllExternalIcals().catch(err => console.error('[Auto iCal Sync] Error:', err.message)),
+      new Promise(resolve => setTimeout(resolve, 12000))
+    ]).finally(() => { activeAutoIcalSync = null; });
+    await activeAutoIcalSync;
   }
 }
 
 app.get('/api/periods/:propertyId', async (req, res) => {
-  maybeAutoSyncIcals();
+  await maybeAutoSyncIcals();
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
   res.setHeader('Pragma', 'no-cache');
   res.setHeader('Expires', '0');
