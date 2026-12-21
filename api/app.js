@@ -1424,9 +1424,11 @@ async function handleCalendarIcs(req, res, forcedUnit) {
     'X-WR-TIMEZONE:Asia/Kolkata',
   ];
 
-  periods.forEach((p, i) => {
+  periods.forEach((p) => {
+    const unitKey = Array.isArray(p.units) ? [...p.units].sort().join('_') : (p.units || 'whole');
+    const stableUid = `booking-${prop.id}-${p.from}-${p.to}-${unitKey}@volgo.in`.replace(/[^a-zA-Z0-9._@-]/g, '-');
     lines.push('BEGIN:VEVENT',
-      `UID:booking-${i + 1}-${prop.id}@volgo.in`,
+      `UID:${stableUid}`,
       `DTSTAMP:${now}`,
       `DTSTART;VALUE=DATE:${icalDate(p.from)}`,
       `DTEND;VALUE=DATE:${icalDate(p.to)}`,
@@ -1437,7 +1439,10 @@ async function handleCalendarIcs(req, res, forcedUnit) {
 
   const icsContent = lines.map(foldLine).join('\r\n') + '\r\n';
   
-  res.setHeader('Content-Type', 'text/calendar');
+  res.setHeader('Content-Type', 'text/calendar; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  res.setHeader('Pragma', 'no-cache');
+  res.setHeader('Expires', '0');
   res.setHeader('Content-Disposition', `attachment; filename="${propertyId}${unit ? '-' + unit : ''}.ics"`);
   res.send(icsContent);
 }
