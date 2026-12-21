@@ -1374,7 +1374,10 @@ app.use([
   '/api/decline-request',
   '/api/external-ical',
   '/api/homestay/:propertyId/pricing'
-], authMiddleware);
+], (req, res, next) => {
+  if (req.baseUrl === '/api/external-ical' && req.path === '/sync-all') return next();
+  return authMiddleware(req, res, next);
+});
 
 // ─────────────────────────────────────────────────────────────────────────────
 //  iCal generator
