@@ -798,6 +798,8 @@
     if (typeof loadPeriods === 'function') loadPeriods();
     if (typeof loadExternalIcal === 'function') loadExternalIcal();
     if (typeof loadPricing === 'function') loadPricing();
+    if (typeof loadPendingRequests === 'function') loadPendingRequests();
+    if (typeof runAutoIcalSyncReport === 'function') runAutoIcalSyncReport();
   };
 
   window.initAdminExtras = function () {

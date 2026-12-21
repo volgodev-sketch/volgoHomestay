@@ -1457,7 +1457,7 @@ async function maybeAutoSyncIcals() {
   if (activeAutoIcalSync) {
     return activeAutoIcalSync.catch(() => {});
   }
-  if (now - lastAutoIcalSyncMs < 60 * 1000) return;
+  if (now - lastAutoIcalSyncMs < 15 * 1000) return;
   lastAutoIcalSyncMs = now;
   if (typeof syncAllExternalIcals === 'function') {
     activeAutoIcalSync = Promise.race([
@@ -3457,7 +3457,7 @@ app.get('/admin', async (req, res) => {
   runAutoIcalSyncReport();
   setInterval(() => {
     if (!document.hidden) runAutoIcalSyncReport();
-  }, 15 * 60 * 1000);
+  }, 2 * 60 * 1000);
 
   async function loadExternalIcal() {
     const pid = getPropertyId();
@@ -4501,10 +4501,10 @@ app.get('/admin', async (req, res) => {
     initPushNotifications();
     if (window.initAdminExtras) window.initAdminExtras();
     
-    // Background polling for new requests every 8 seconds (uninterrupted by background tabs)
+    // Background polling for new requests every 4 seconds (uninterrupted by background tabs)
     setInterval(() => {
       pollForNewRequests();
-    }, 8000);
+    }, 4000);
   }
 
   // --- Browser Notifications & Audio Alert System ---
