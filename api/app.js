@@ -1909,18 +1909,22 @@ app.post('/api/external-ical/:propertyId/add', async (req, res) => {
   await setBlob('EXTERNAL_ICAL_FILE', data);
   
   // Try immediate sync
+  let syncError = null;
   try {
-    const response = await fetch(url);
-    if (!response.ok) throw new Error('Bad status');
+    const response = await fetch(url, { headers: { 'User-Agent': 'VolGO-Stays-iCal-Sync/1.0' } });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
     await syncIcalTextToProperty(await response.text(), req.params.propertyId, feedId, name, req.body.unit);
     newFeed.status = 'Success';
+    newFeed.lastError = null;
     newFeed.lastSync = new Date().toISOString();
   } catch(e) {
+    syncError = e.message || 'Fetch failed';
     newFeed.status = 'Failed';
+    newFeed.lastError = syncError;
     newFeed.lastSync = new Date().toISOString();
   }
   await setBlob('EXTERNAL_ICAL_FILE', data);
-  res.json({success: true});
+  res.json({ success: true, status: newFeed.status, error: syncError });
 });
 
 app.post('/api/external-ical/:propertyId/toggle/:feedId', async (req, res) => {
@@ -1974,17 +1978,22 @@ app.post('/api/external-ical/:propertyId/sync/:feedId', async (req, res) => {
   if (!feed) return res.status(404).json({error:'Feed not found'});
   
   try {
-    const response = await fetch(feed.url);
-    if (!response.ok) throw new Error('Bad status');
+    const response = await fetch(feed.url, { headers: { 'User-Agent': 'VolGO-Stays-iCal-Sync/1.0' } });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
     await syncIcalTextToProperty(await response.text(), req.params.propertyId, feed.id, feed.name, feed.unit);
     feed.status = 'Success';
+    feed.lastError = null;
     feed.lastSync = new Date().toISOString();
+    await setBlob('EXTERNAL_ICAL_FILE', data);
+    res.json({ success: true, status: 'Success', lastSync: feed.lastSync });
   } catch(e) {
+    const errMsg = e.message || 'Failed to fetch iCal feed';
     feed.status = 'Failed';
+    feed.lastError = errMsg;
     feed.lastSync = new Date().toISOString();
+    await setBlob('EXTERNAL_ICAL_FILE', data);
+    res.status(502).json({ success: false, status: 'Failed', error: errMsg, lastSync: feed.lastSync });
   }
-  await setBlob('EXTERNAL_ICAL_FILE', data);
-  res.json({success: true});
 });
 
 // GET /api/cron/sync - Triggered by scheduled Netlify Function
