@@ -1769,6 +1769,7 @@ async function syncIcalTextToProperty(text, propertyId, feedId, feedName, feedUn
   let warning = null;
 
   events.forEach(ev => {
+    if (/STATUS\s*:\s*CANCELLED/i.test(ev)) return;
     const startMatch = ev.match(/DTSTART(?:;[^:]+)?:(\d{8})/);
     const endMatch = ev.match(/DTEND(?:;[^:]+)?:(\d{8})/);
     if (startMatch && endMatch) {
