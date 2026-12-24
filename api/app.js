@@ -245,8 +245,9 @@ async function getBlob(fileKey) {
   if (useSupabaseProd()) {
     try {
       let data = await supabaseGetJson(BLOB_FILES[fileKey]);
-      if (data === null || (fileKey === 'EXTERNAL_ICAL_FILE' && Array.isArray(data) && data.length === 0)) {
-        const neonBackup = (fileKey === 'EXTERNAL_ICAL_FILE' && neonSql) ? await neonGetJson('external-icals.json').catch(() => null) : null;
+      if (data === null || ((fileKey === 'EXTERNAL_ICAL_FILE' || fileKey === 'BOOKINGS_FILE') && Array.isArray(data) && data.length === 0)) {
+        const neonKey = fileKey === 'EXTERNAL_ICAL_FILE' ? 'external-icals.json' : (fileKey === 'BOOKINGS_FILE' ? 'direct-bookings.json' : null);
+        const neonBackup = (neonKey && neonSql) ? await neonGetJson(neonKey).catch(() => null) : null;
         if (Array.isArray(neonBackup) && neonBackup.length > 0) {
           data = neonBackup;
           await supabaseSetJson(BLOB_FILES[fileKey], data);
@@ -367,6 +368,13 @@ async function setBlob(fileKey, data) {
       await neonSetJson('external-icals.json', data);
     } catch (err) {
       console.error('Neon external-icals.json save failed:', err.message);
+    }
+  }
+  if (neonSql && fileKey === 'BOOKINGS_FILE' && Array.isArray(data)) {
+    try {
+      await neonSetJson('direct-bookings.json', data);
+    } catch (err) {
+      console.error('Neon direct-bookings.json save failed:', err.message);
     }
   }
   if (neonSql && fileKey === 'HOMESTAYS_FILE' && Array.isArray(data)) {
