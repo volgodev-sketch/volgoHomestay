@@ -792,6 +792,10 @@
     if (sel && sel.value) {
       try { localStorage.setItem('volgo_admin_selected_stay', sel.value); } catch (_) {}
     }
+    const statFeeds = document.getElementById('statFeedsCount');
+    if (statFeeds) statFeeds.textContent = '…';
+    const statBlocks = document.getElementById('statBlocksCount');
+    if (statBlocks) statBlocks.textContent = '…';
     renderEditor();
     renderPricingExtras();
     renderBlockUnits();
