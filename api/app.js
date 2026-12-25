@@ -245,6 +245,12 @@ async function getBlob(fileKey) {
   if (useSupabaseProd()) {
     try {
       let data = await supabaseGetJson(BLOB_FILES[fileKey]);
+      if (fileKey === 'BOOKINGS_FILE' && neonSql) {
+        const neonBookings = await neonGetJson('direct-bookings.json').catch(() => null);
+        if (Array.isArray(neonBookings) && neonBookings.length > 0) {
+          data = neonBookings;
+        }
+      }
       if (data === null || ((fileKey === 'EXTERNAL_ICAL_FILE' || fileKey === 'BOOKINGS_FILE') && Array.isArray(data) && data.length === 0)) {
         const neonKey = fileKey === 'EXTERNAL_ICAL_FILE' ? 'external-icals.json' : (fileKey === 'BOOKINGS_FILE' ? 'direct-bookings.json' : null);
         const neonBackup = (neonKey && neonSql) ? await neonGetJson(neonKey).catch(() => null) : null;
@@ -1790,7 +1796,7 @@ async function syncIcalTextToProperty(text, propertyId, feedId, feedName, feedUn
       const to = `${e.substring(0,4)}-${e.substring(4,6)}-${e.substring(6,8)}`;
       
       const days = (new Date(to) - new Date(from)) / 86400000;
-      if (days > 90) {
+      if (days > 30) {
         warning = `Warning: A massive block of ${days} days was detected from ${feedName} and was ignored to prevent locking your calendar.`;
       } else {
         // Don't import our own generated iCals back (infinite loop safety)
@@ -1833,6 +1839,7 @@ async function syncAllExternalIcals() {
   const bookingsData = (await getBlob('BOOKINGS_FILE')) || [];
   let synced = 0;
   let bookingsDirty = false;
+  const newExternalAlerts = [];
   const nowIso = new Date().toISOString();
 
   results.forEach((res, idx) => {
@@ -1843,6 +1850,11 @@ async function syncAllExternalIcals() {
       const events = text.match(/BEGIN:VEVENT[\s\S]*?END:VEVENT/g) || [];
       let record = bookingsData.find(b => b.propertyId === propertyId);
       if (!record) { record = { propertyId, blockedPeriods: [] }; bookingsData.push(record); }
+      const existingKeys = new Set(
+        (record.blockedPeriods || [])
+          .filter(p => p.source === feed.id)
+          .map(p => `${p.from}|${p.to}`)
+      );
       record.blockedPeriods = (record.blockedPeriods || []).filter(p => p.source !== feed.id);
 
       events.forEach(ev => {
@@ -1854,7 +1866,10 @@ async function syncAllExternalIcals() {
           const from = `${s.substring(0,4)}-${s.substring(4,6)}-${s.substring(6,8)}`;
           const to = `${e.substring(0,4)}-${e.substring(4,6)}-${e.substring(6,8)}`;
           const days = (new Date(to) - new Date(from)) / 86400000;
-          if (days <= 90 && !ev.includes('@volgo.in') && !ev.includes('@volgohomestay')) {
+          if (days <= 30 && !ev.includes('@volgo.in') && !ev.includes('@volgohomestay')) {
+            if (!existingKeys.has(`${from}|${to}`)) {
+              newExternalAlerts.push({ propertyId, feedName: feed.name || 'External iCal', unit: feed.unit || 'whole', from, to });
+            }
             record.blockedPeriods.push({
               from,
               to,
@@ -1878,6 +1893,20 @@ async function syncAllExternalIcals() {
 
   if (bookingsDirty) {
     await setBlob('BOOKINGS_FILE', bookingsData);
+  }
+  if (newExternalAlerts.length > 0 && typeof sendBookingPushNotifications === 'function') {
+    newExternalAlerts.forEach(a => {
+      sendBookingPushNotifications({
+        id: 'EXT-' + randomUUID(),
+        homestayId: a.propertyId,
+        homestayName: `${a.propertyId}${a.unit && a.unit !== 'whole' ? ` (${a.unit})` : ''}`,
+        guestName: `[Auto] ${a.feedName} Booking`,
+        checkIn: a.from,
+        checkOut: a.to,
+        type: 'external-booking',
+        external: true
+      }).catch(() => {});
+    });
   }
   await setBlob('EXTERNAL_ICAL_FILE', records).catch(() => {});
   return { ok: true, synced };
