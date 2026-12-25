@@ -1894,20 +1894,6 @@ async function syncAllExternalIcals() {
   if (bookingsDirty) {
     await setBlob('BOOKINGS_FILE', bookingsData);
   }
-  if (newExternalAlerts.length > 0 && typeof sendBookingPushNotifications === 'function') {
-    newExternalAlerts.forEach(a => {
-      sendBookingPushNotifications({
-        id: 'EXT-' + randomUUID(),
-        homestayId: a.propertyId,
-        homestayName: `${a.propertyId}${a.unit && a.unit !== 'whole' ? ` (${a.unit})` : ''}`,
-        guestName: `[Auto] ${a.feedName} Booking`,
-        checkIn: a.from,
-        checkOut: a.to,
-        type: 'external-booking',
-        external: true
-      }).catch(() => {});
-    });
-  }
   await setBlob('EXTERNAL_ICAL_FILE', records).catch(() => {});
   return { ok: true, synced };
 }
